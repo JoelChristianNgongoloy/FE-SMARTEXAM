@@ -3,6 +3,7 @@ import Header from './components/layout/Header';
 import Footer from "./components/layout/Footer";
 import Sidebar from "./components/layout/Sidebar";
 import Buttons from "./components/shared/Buttons";
+import TextInput from "./components/shared/Text_input";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus, faEye, faCircleCheck, faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
 import Table from './components/shared/Table';
@@ -23,6 +24,9 @@ interface StudentData {
 function App() {
   const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
   const [isEmpty, setIsEmpty] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [emailError, setEmailError] = useState('');
 
   // --- SETUP KOLOM TABEL ---
   const columns: TableColumn<StudentData>[] = [
@@ -145,6 +149,94 @@ function App() {
               <div className="flex flex-wrap gap-4 items-center">
                 <Buttons variant="primary" appearance="solid" disabled leftIcon={<FontAwesomeIcon icon={faPlus} />}>Button</Buttons>
                 <Buttons variant="primary" appearance="outline" disabled>Button</Buttons>
+              </div>
+            </div>
+
+            {/* TextInput Playground */}
+            <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm">
+              <h2 className="text-xl font-bold mb-4 text-black-900">TextInput Playground</h2>
+              
+              {/* Primary Variants */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <TextInput
+                  label="Email Address"
+                  type="email"
+                  placeholder="your@email.com"
+                  helperText="We will never share your email"
+                  required
+                  variant="primary"
+                  appearance="outline"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+
+                <TextInput
+                  label="Password"
+                  type="password"
+                  placeholder="Enter your password"
+                  helperText="Min 8 characters"
+                  required
+                  variant="primary"
+                  appearance="solid"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+
+              {/* With Error State */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <TextInput
+                  label="Username (with error)"
+                  placeholder="Enter username"
+                  errorMessage="Username sudah digunakan"
+                  required
+                  variant="primary"
+                  appearance="outline"
+                />
+
+                <TextInput
+                  label="Phone Number"
+                  type="tel"
+                  placeholder="+62 8xx xxxx xxxx"
+                  helperText="Format: +62 xxx xxxx xxxx"
+                  variant="secondary"
+                  appearance="outline"
+                />
+              </div>
+
+              {/* Secondary & Neutral Variants */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <TextInput
+                  label="Secondary Input (solid)"
+                  placeholder="Placeholder text"
+                  helperText="Helper text untuk input ini"
+                  variant="secondary"
+                  appearance="solid"
+                />
+
+                <TextInput
+                  label="Neutral Input (outline)"
+                  placeholder="Placeholder text"
+                  variant="neutral"
+                  appearance="outline"
+                />
+              </div>
+
+              {/* Disabled State */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <TextInput
+                  label="Disabled Input"
+                  placeholder="This field is disabled"
+                  disabled
+                  helperText="Cannot edit this field"
+                />
+
+                <TextInput
+                  label="Disabled with Value"
+                  placeholder="Placeholder"
+                  disabled
+                  value="Read-only value"
+                />
               </div>
             </div>
 
