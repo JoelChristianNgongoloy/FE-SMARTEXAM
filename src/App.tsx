@@ -3,6 +3,7 @@ import Header from './components/layout/Header';
 import Footer from "./components/layout/Footer";
 import Sidebar from "./components/layout/Sidebar";
 import Buttons from "./components/shared/Buttons";
+import Tag from "./components/shared/Tags";
 import TextInput from "./components/shared/Text_input";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus, faEye, faCircleCheck, faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
@@ -149,6 +150,65 @@ function App() {
               <div className="flex flex-wrap gap-4 items-center">
                 <Buttons variant="primary" appearance="solid" disabled leftIcon={<FontAwesomeIcon icon={faPlus} />}>Button</Buttons>
                 <Buttons variant="primary" appearance="outline" disabled>Button</Buttons>
+              </div>
+            </div>
+
+            {/* Tags Playground */}
+            <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm">
+              <h2 className="text-xl font-bold mb-4 text-black-900">Tags Playground</h2>
+              
+              {/* Outline Variant */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Outline Variant</h3>
+                <div className="flex flex-wrap gap-3">
+                  <Tag label="React" variant="outline" />
+                  <Tag label="TypeScript" variant="outline" />
+                  <Tag label="Tailwind" variant="outline" />
+                  <Tag label="Removable" variant="outline" onRemove={() => alert('Tag removed!')} />
+                </div>
+              </div>
+
+              {/* Soft Variant */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Soft Variant</h3>
+                <div className="flex flex-wrap gap-3">
+                  <Tag label="React" variant="soft" />
+                  <Tag label="TypeScript" variant="soft" />
+                  <Tag label="Tailwind" variant="soft" />
+                  <Tag label="Removable" variant="soft" onRemove={() => alert('Tag removed!')} />
+                </div>
+              </div>
+
+              {/* Solid Variant */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Solid Variant</h3>
+                <div className="flex flex-wrap gap-3">
+                  <Tag label="React" variant="solid" />
+                  <Tag label="TypeScript" variant="solid" />
+                  <Tag label="Tailwind" variant="solid" />
+                  <Tag label="Removable" variant="solid" onRemove={() => alert('Tag removed!')} />
+                </div>
+              </div>
+
+              {/* Disabled Variant */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Disabled Variant</h3>
+                <div className="flex flex-wrap gap-3">
+                  <Tag label="Disabled 1" variant="disabled" />
+                  <Tag label="Disabled 2" variant="disabled" />
+                  <Tag label="Disabled 3" variant="disabled" />
+                </div>
+              </div>
+
+              {/* With Icons */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Tags with Icons</h3>
+                <div className="flex flex-wrap gap-3">
+                  <Tag label="Frontend" variant="outline" icon={<FontAwesomeIcon icon={faPlus} />} />
+                  <Tag label="Backend" variant="soft" icon={<FontAwesomeIcon icon={faPlus} />} />
+                  <Tag label="DevOps" variant="solid" icon={<FontAwesomeIcon icon={faPlus} />} />
+                  <Tag label="Removable" variant="outline" icon={<FontAwesomeIcon icon={faPlus} />} onRemove={() => alert('Tag removed!')} />
+                </div>
               </div>
             </div>
 
