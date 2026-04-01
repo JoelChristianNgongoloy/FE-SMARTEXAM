@@ -296,18 +296,8 @@ body {
 .icon-primary { color: #3b82f6; }
 .icon-danger { color: #ef4444; }
 .icon-success { color: #22c55e; }
-.icon-muted { color: #9ca3af; }
+.icon-mut-width: 2;
 
-/* =========================
-   ICON STYLE VARIANT
-========================= */
-
-/* OUTLINE (default modern UI) */
-.icon-outline svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-}
 
 /* FILLED / SOLID */
 .icon-filled svg {
@@ -323,8 +313,21 @@ body {
   border-radius: var(--radius-md);
   background-color: #f3f4f6;
 }
+ed { color: #9ca3af; }
+
+/* =========================
+   ICON STYLE VARIANT
+========================= */
+
+/* OUTLINE (default modern UI) */
+.icon-outline svg {
+  fill: none;
+  stroke: currentColor;
+  stroke
+}
 
 
+  
 /* :root {
   --text: #6b6375;
   --text-h: #08060d;
