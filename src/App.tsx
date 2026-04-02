@@ -3,6 +3,8 @@ import Header from './components/layout/Header';
 import Footer from "./components/layout/Footer";
 import Sidebar from "./components/layout/Sidebar";
 import Buttons from "./components/shared/Buttons";
+import Tag from "./components/shared/Tags";
+import TextInput from "./components/shared/Text_input";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus, faEye, faCircleCheck, faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
 import Table from './components/shared/Table';
