@@ -1,0 +1,8 @@
+@keyframes fadeIn {
+  from {
+    @apply opacity-0 translate-y-2.5;
+  }
+  to {
+    @apply opacity-100 translate-y-0;
+  }
+}
