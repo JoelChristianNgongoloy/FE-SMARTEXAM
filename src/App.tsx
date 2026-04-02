@@ -5,6 +5,7 @@ import Sidebar from "./components/layout/Sidebar";
 import Buttons from "./components/shared/Buttons";
 import Tag from "./components/shared/Tags";
 import TextInput from "./components/shared/Text_input";
+import Tabs from "./components/shared/Tabs";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus, faEye, faCircleCheck, faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
 import Table from './components/shared/Table';
@@ -28,6 +29,9 @@ function App() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [emailError, setEmailError] = useState('');
+  const [activeTab, setActiveTab] = useState('tab1');
+  const [activeVerticalTab, setActiveVerticalTab] = useState('settings');
+  const [activeTabMessage, setActiveTabMessage] = useState('Tab 1 is active');
 
   // --- SETUP KOLOM TABEL ---
   const columns: TableColumn<StudentData>[] = [
@@ -297,6 +301,65 @@ function App() {
                   disabled
                   value="Read-only value"
                 />
+              </div>
+            </div>
+
+            {/* Tabs Playground */}
+            <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm">
+              <h2 className="text-xl font-bold mb-4 text-black-900">Tabs Playground</h2>
+              
+              {/* Horizontal Variant */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Horizontal Tabs</h3>
+                <Tabs
+                  tabs={[
+                    { label: 'Overview', key: 'tab1' },
+                    { label: 'Details', key: 'tab2' },
+                    { label: 'Settings', key: 'tab3' },
+                  ]}
+                  defaultActive="tab1"
+                  variant="horizontal"
+                  onChange={(key) => setActiveTab(key)}
+                />
+              </div>
+
+              {/* Vertical Variant */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Vertical Tabs</h3>
+                <Tabs
+                  tabs={[
+                    { label: 'Profile', key: 'profile' },
+                    { label: 'Settings', key: 'settings' },
+                    { label: 'Notifications', key: 'notifications' },
+                    { label: 'Privacy', key: 'privacy' },
+                  ]}
+                  defaultActive="settings"
+                  variant="vertical"
+                  onChange={(key) => setActiveVerticalTab(key)}
+                />
+              </div>
+
+              {/* Interactive Example with Message */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Interactive Tabs with Callback</h3>
+                <Tabs
+                  tabs={[
+                    { label: 'Features', key: 'features' },
+                    { label: 'Documentation', key: 'docs' },
+                    { label: 'Community', key: 'community' },
+                  ]}
+                  defaultActive="features"
+                  variant="horizontal"
+                  onChange={(key) => {
+                    const messages = {
+                      features: 'Showing amazing features!',
+                      docs: 'Welcome to the documentation',
+                      community: 'Join our awesome community!',
+                    };
+                    setActiveTabMessage(messages[key as keyof typeof messages] || '');
+                  }}
+                />
+                <p className="text-green-600 font-semibold mt-4">✓ {activeTabMessage}</p>
               </div>
             </div>
 
