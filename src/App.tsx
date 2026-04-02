@@ -322,6 +322,155 @@ function App() {
             </div>
             {/* --- AKHIR AREA PROGRESS BAR --- */}
 
+            {/* Tags Playground */}
+            <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm">
+              <h2 className="text-xl font-bold mb-4 text-black-900">Tags Playground</h2>
+              
+              {/* Outline Variant */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Outline Variant</h3>
+                <div className="flex flex-wrap gap-3">
+                  <Tag label="React" variant="outline" />
+                  <Tag label="TypeScript" variant="outline" />
+                  <Tag label="Tailwind" variant="outline" />
+                  <Tag label="Removable" variant="outline" onRemove={() => alert('Tag removed!')} />
+                </div>
+              </div>
+
+              {/* Soft Variant */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Soft Variant</h3>
+                <div className="flex flex-wrap gap-3">
+                  <Tag label="React" variant="soft" />
+                  <Tag label="TypeScript" variant="soft" />
+                  <Tag label="Tailwind" variant="soft" />
+                  <Tag label="Removable" variant="soft" onRemove={() => alert('Tag removed!')} />
+                </div>
+              </div>
+
+              {/* Solid Variant */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Solid Variant</h3>
+                <div className="flex flex-wrap gap-3">
+                  <Tag label="React" variant="solid" />
+                  <Tag label="TypeScript" variant="solid" />
+                  <Tag label="Tailwind" variant="solid" />
+                  <Tag label="Removable" variant="solid" onRemove={() => alert('Tag removed!')} />
+                </div>
+              </div>
+
+              {/* Disabled Variant */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Disabled Variant</h3>
+                <div className="flex flex-wrap gap-3">
+                  <Tag label="Disabled 1" variant="disabled" />
+                  <Tag label="Disabled 2" variant="disabled" />
+                  <Tag label="Disabled 3" variant="disabled" />
+                </div>
+              </div>
+
+              {/* With Icons */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Tags with Icons</h3>
+                <div className="flex flex-wrap gap-3">
+                  <Tag label="Frontend" variant="outline" icon={<FontAwesomeIcon icon={faPlus} />} />
+                  <Tag label="Backend" variant="soft" icon={<FontAwesomeIcon icon={faPlus} />} />
+                  <Tag label="DevOps" variant="solid" icon={<FontAwesomeIcon icon={faPlus} />} />
+                  <Tag label="Removable" variant="outline" icon={<FontAwesomeIcon icon={faPlus} />} onRemove={() => alert('Tag removed!')} />
+                </div>
+              </div>
+            </div>
+
+            {/* TextInput Playground */}
+            <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm">
+              <h2 className="text-xl font-bold mb-4 text-black-900">TextInput Playground</h2>
+              
+              {/* Primary Variants */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <TextInput
+                  label="Email Address"
+                  type="email"
+                  placeholder="your@email.com"
+                  helperText="We will never share your email"
+                  required
+                  variant="primary"
+                  appearance="outline"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+
+                <TextInput
+                  label="Password"
+                  type="password"
+                  placeholder="Enter your password"
+                  helperText="Min 8 characters"
+                  required
+                  variant="primary"
+                  appearance="solid"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+
+              {/* With Error State */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <TextInput
+                  label="Username (with error)"
+                  placeholder="Enter username"
+                  errorMessage="Username sudah digunakan"
+                  required
+                  variant="primary"
+                  appearance="outline"
+                />
+
+                <TextInput
+                  label="Phone Number"
+                  type="tel"
+                  placeholder="+62 8xx xxxx xxxx"
+                  helperText="Format: +62 xxx xxxx xxxx"
+                  variant="secondary"
+                  appearance="outline"
+                />
+              </div>
+
+              {/* Secondary & Neutral Variants */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <TextInput
+                  label="Secondary Input (solid)"
+                  placeholder="Placeholder text"
+                  helperText="Helper text untuk input ini"
+                  variant="secondary"
+                  appearance="solid"
+                />
+
+                <TextInput
+                  label="Neutral Input (outline)"
+                  placeholder="Placeholder text"
+                  variant="neutral"
+                  appearance="outline"
+                />
+              </div>
+
+              {/* Disabled State */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <TextInput
+                  label="Disabled Input"
+                  placeholder="This field is disabled"
+                  disabled
+                  helperText="Cannot edit this field"
+                />
+
+                <TextInput
+                  label="Disabled with Value"
+                  placeholder="Placeholder"
+                  disabled
+                  value="Read-only value"
+                />
+              </div>
+            </div>
+
+            {/* --- AKHIR AREA PROGRESS BAR --- */}
+
             {/* Tabs Playground */}
             <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm">
               <h2 className="text-xl font-bold mb-4 text-black-900">Tabs Playground</h2>
