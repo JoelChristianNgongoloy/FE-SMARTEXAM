@@ -9,6 +9,7 @@ import Table from './components/shared/Table';
 import type { TableColumn } from './components/shared/Table';
 import ProgressBar from "./components/shared/Progress_bar";
 import RadioOptions from "./components/shared/Radio_options";
+import Toggle_button from "./components/shared/Toggle_button";
 
 // --- DATA DUMMY UNTUK TABEL ---
 interface StudentData {
@@ -30,6 +31,8 @@ function App() {
 
   const [sortField, setSortField] = useState<string>("id");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
+
+  const [isToggled, setIsToggled] = useState(false);
 
   // --- SETUP KOLOM TABEL ---
   const columns: TableColumn<StudentData>[] = [
@@ -213,6 +216,39 @@ function App() {
 
               </div>
             </div>
+
+            {/* --- AREA TOGGLE SWITCH --- */}
+            <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm">
+              <div className="mb-4">
+                <h2 className="text-xl font-bold text-black-900 mb-2">Toggle Switch</h2>
+                <p className="text-sm text-white-500">
+                  Komponen untuk mengaktifkan atau menonaktifkan suatu fitur.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-6 max-w-lg">
+                {/* Toggle Interaktif */}
+                <div className="flex items-center justify-between p-4 border border-white-100 rounded-xl bg-white-50">
+                  <span className="text-sm font-semibold text-black-900">Aktifkan Notifikasi Email</span>
+                  <Toggle_button 
+                    checked={isToggled} 
+                    onChange={(e) => setIsToggled(e.target.checked)} 
+                  />
+                </div>
+
+                {/* State: Off (Statis) */}
+                <div className="flex gap-8 items-center">
+                  <Toggle_button checked={false} readOnly label="Off State" />
+                  
+                  {/* State: On (Statis) */}
+                  <Toggle_button checked={true} readOnly label="On State" />
+
+                  {/* State: Disabled */}
+                  <Toggle_button checked={true} disabled label="Disabled" />
+                </div>
+              </div>
+            </div>
+            {/* --- AKHIR AREA TOGGLE SWITCH --- */}
 
             {/* Button Playground */}
             <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm">
