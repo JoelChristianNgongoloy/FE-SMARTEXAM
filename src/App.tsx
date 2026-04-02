@@ -13,7 +13,6 @@ import ProgressBar from "./components/shared/Progress_bar";
 import RadioOptions from "./components/shared/Radio_options";
 import Toggle_button from "./components/shared/Toggle_button";
 
-// --- DATA DUMMY UNTUK TABEL ---
 interface StudentData {
   id: number;
   name: string;
@@ -135,7 +134,6 @@ function App() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-gray-50 font-sans">
-      
       <Sidebar/>
 
       <div className="flex flex-col flex-grow w-full overflow-y-auto relative">
@@ -144,19 +142,11 @@ function App() {
           <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
             
             <div className="bg-white-00 p-8 rounded-2xl shadow-sm border border-white-100 text-center">
-              <h1 className="text-3xl font-bold text-black-900 mb-4">
-                Selamat datang di Smart Edu! 🚀
-              </h1>
-              <p className="text-white-500 mb-8 max-w-xl mx-auto">
-                Ini adalah area halaman utama. Kamu bisa mengklik tombol di bawah ini untuk mensimulasikan perubahan <i>state</i> pada komponen Header di atas.
-              </p>
-              
+              <h1 className="text-3xl font-bold text-black-900 mb-4">Selamat datang di Smart Edu! 🚀</h1>
               <button
                 onClick={() => setIsUserLoggedIn(!isUserLoggedIn)}
                 className={`px-8 py-3 rounded-xl text-white-00 font-semibold transition-all duration-300 shadow-lg ${
-                  isUserLoggedIn 
-                    ? 'bg-error-500 hover:bg-error-600 shadow-error-500/30' 
-                    : 'bg-success-500 hover:bg-success-600 shadow-success-500/30'
+                  isUserLoggedIn ? 'bg-error-500 hover:bg-error-600 shadow-error-500/30' : 'bg-success-500 hover:bg-success-600 shadow-success-500/30'
                 }`}
               >
                 {isUserLoggedIn ? 'Simulasi Logout' : 'Simulasi Login'}
@@ -255,24 +245,10 @@ function App() {
             {/* Button Playground */}
             <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm">
               <h2 className="text-xl font-bold mb-4 text-black-900">Button Playground</h2>
-              
               <div className="flex flex-wrap gap-4 items-center">
-                <Buttons variant="primary" appearance="solid" leftIcon={<FontAwesomeIcon icon={faPlus} />}>Button</Buttons>
-                <Buttons variant="primary" appearance="soft" leftIcon={<FontAwesomeIcon icon={faPlus} />}>Button</Buttons>
-                <Buttons variant="primary" appearance="outline" rightIcon={<FontAwesomeIcon icon={faPlus} />}>Button</Buttons>
-                <Buttons variant="primary" appearance="transparent">Button</Buttons>
-              </div>
-
-              <div className="flex flex-wrap gap-4 items-center">
-                <Buttons variant="secondary" appearance="solid" leftIcon={<FontAwesomeIcon icon={faPlus} />}>Button</Buttons>
-                <Buttons variant="secondary" appearance="soft">Button</Buttons>
-                <Buttons variant="secondary" appearance="outline">Button</Buttons>
-                <Buttons variant="secondary" appearance="transparent">Button</Buttons>
-              </div>
-
-              <div className="flex flex-wrap gap-4 items-center">
-                <Buttons variant="primary" appearance="solid" disabled leftIcon={<FontAwesomeIcon icon={faPlus} />}>Button</Buttons>
-                <Buttons variant="primary" appearance="outline" disabled>Button</Buttons>
+                <Buttons variant="primary" appearance="solid" leftIcon={<FontAwesomeIcon icon={faPlus} />}>Primary Solid</Buttons>
+                <Buttons variant="secondary" appearance="soft">Secondary Soft</Buttons>
+                <Buttons variant="neutral" appearance="outline">Neutral Outline</Buttons>
               </div>
             </div>
 
@@ -319,11 +295,8 @@ function App() {
             <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm mb-12">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-xl font-bold text-black-900">Table DataGrid</h2>
-                <Buttons variant="primary" appearance="soft" onClick={() => setIsEmpty(!isEmpty)}>
-                  Toggle Data Kosong
-                </Buttons>
+                <Buttons variant="primary" appearance="soft" onClick={() => setIsEmpty(!isEmpty)}>Toggle Data Kosong</Buttons>
               </div>
-
               <Table<StudentData> 
                 data={sortedData} 
                 columns={columns}
@@ -342,10 +315,8 @@ function App() {
             </div>
 
           </main>
-
           <Footer isRegistered={isUserLoggedIn} />  
       </div>
-
     </div>
   );
 }
