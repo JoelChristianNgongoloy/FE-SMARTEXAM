@@ -111,7 +111,7 @@ export default function Sidebar() {
       }`}
     >
       {/* Header */}
-      <div className={`flex items-center h-16 border-b border-white-100 px-4 ${isExpanded ? 'justify-between' : 'justify-center'}`}>
+      <div className={`flex items-center h-14 border-b border-white-100 px-4 ${isExpanded ? 'justify-between' : 'justify-center'}`}>
         {isExpanded ? (
           <img src="/smart_exam.svg" alt="SmartExam" className="h-7" />
         ) : (
@@ -136,7 +136,7 @@ export default function Sidebar() {
       </nav>
 
       {/* Footer: user info + logout */}
-      <div className="border-t border-white-100 p-4">
+      <div className="border-t border-white-100 flex items-center h-14 px-4">
         <div className={`flex items-center ${isExpanded ? 'gap-3' : 'justify-center'}`}>
           <div className="w-9 h-9 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-bold text-sm flex-shrink-0">
             {user?.name?.charAt(0).toUpperCase() ?? 'U'}
