@@ -106,7 +106,7 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={`relative bg-white-00 border-r border-white-100 min-h-screen flex flex-col transition-all duration-300 ease-in-out ${
+      className={`relative bg-white-00 border-r border-white-100 h-full flex flex-col transition-all duration-300 ease-in-out flex-shrink-0 ${
         isExpanded ? 'w-64' : 'w-20'
       }`}
     >

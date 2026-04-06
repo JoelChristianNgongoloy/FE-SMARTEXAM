@@ -4,6 +4,7 @@ import Badge from '@/components/shared/Badge';
 import PageHeader from '@/components/shared/PageHeader';
 import StatCard from '@/components/shared/StatCard';
 import ProgressBar from '@/components/shared/Progress_bar';
+import TextClamp from '@/components/shared/TextClamp';
 import {
   AreaChart,
   Area,
@@ -65,9 +66,14 @@ export default function DashboardPage() {
             icon={stat.icon}
             accent={
               stat.trend ? (
-                <span className={cn('text-xs font-semibold', stat.trend.positive ? 'text-success-600' : 'text-error-600')}>
-                  {stat.trend.value} dari periode sebelumnya
-                </span>
+                <TextClamp
+                  text={`${stat.trend.value} dari periode sebelumnya`}
+                  maxLines={1}
+                  showToggle={false}
+                  lineHeight={16}
+                  font="600 12px Inter"
+                  textClassName={cn('!text-xs !font-semibold !leading-4', stat.trend.positive ? '!text-success-600' : '!text-error-600')}
+                />
               ) : undefined
             }
           />
@@ -78,10 +84,16 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Area chart — 2/3 */}
         <div className="lg:col-span-2 rounded-2xl border border-white-100 bg-white-00 p-6 shadow-sm">
-          <h2 className="text-base font-semibold text-black-900 mb-1">
-            {role === 'student' ? 'Perkembangan Nilaimu' : 'Rata-rata Nilai Bulanan'}
-          </h2>
-          <p className="text-xs text-white-400 mb-4">12 bulan terakhir</p>
+          <TextClamp
+            text={role === 'student' ? 'Perkembangan Nilaimu' : 'Rata-rata Nilai Bulanan'}
+            maxLines={1}
+            showToggle={false}
+            lineHeight={24}
+            font="600 16px Inter"
+            textClassName="!text-base !font-semibold !text-black-900"
+            className="mb-1"
+          />
+          <TextClamp text="12 bulan terakhir" maxLines={1} showToggle={false} lineHeight={16} font="400 12px Inter" textClassName="!text-xs !text-white-400" className="mb-4" />
           <ResponsiveContainer width="100%" height={260}>
             <AreaChart data={chartData} margin={{ top: 5, right: 10, left: -15, bottom: 0 }}>
               <defs>
@@ -105,12 +117,24 @@ export default function DashboardPage() {
 
         {/* Donut chart — 1/3 */}
         <div className="rounded-2xl border border-white-100 bg-white-00 p-6 shadow-sm flex flex-col">
-          <h2 className="text-base font-semibold text-black-900 mb-1">
-            {role === 'student' ? 'Status Ujian' : 'Distribusi Mata Pelajaran'}
-          </h2>
-          <p className="text-xs text-white-400 mb-4">
-            {role === 'student' ? 'Berdasarkan hasil' : 'Berdasarkan jumlah ujian'}
-          </p>
+          <TextClamp
+            text={role === 'student' ? 'Status Ujian' : 'Distribusi Mata Pelajaran'}
+            maxLines={1}
+            showToggle={false}
+            lineHeight={24}
+            font="600 16px Inter"
+            textClassName="!text-base !font-semibold !text-black-900"
+            className="mb-1"
+          />
+          <TextClamp
+            text={role === 'student' ? 'Berdasarkan hasil' : 'Berdasarkan jumlah ujian'}
+            maxLines={1}
+            showToggle={false}
+            lineHeight={16}
+            font="400 12px Inter"
+            textClassName="!text-xs !text-white-400"
+            className="mb-4"
+          />
           <div className="flex-1 min-h-[200px]">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -148,10 +172,15 @@ export default function DashboardPage() {
         {/* Activity table — 2/3 */}
         <div className="lg:col-span-2 rounded-2xl border border-white-100 bg-white-00 shadow-sm overflow-hidden">
           <div className="px-6 pt-5 pb-3">
-            <h2 className="text-base font-semibold text-black-900">
-              {role === 'student' ? 'Ujian Terbaru' : 'Aktivitas Terkini'}
-            </h2>
-            <p className="text-xs text-white-400 mt-0.5">5 data terakhir</p>
+            <TextClamp
+              text={role === 'student' ? 'Ujian Terbaru' : 'Aktivitas Terkini'}
+              maxLines={1}
+              showToggle={false}
+              lineHeight={24}
+              font="600 16px Inter"
+              textClassName="!text-base !font-semibold !text-black-900"
+            />
+            <TextClamp text="5 data terakhir" maxLines={1} showToggle={false} lineHeight={16} font="400 12px Inter" textClassName="!text-xs !text-white-400" className="mt-0.5" />
           </div>
           <div className="overflow-x-auto">
             <table className="min-w-full text-sm">
@@ -166,8 +195,12 @@ export default function DashboardPage() {
               <tbody>
                 {activityData.map((row) => (
                   <tr key={row.id} className="border-b border-white-50 hover:bg-white-50 transition-colors">
-                    <td className="py-3 px-6 font-medium text-black-900">{row.title}</td>
-                    <td className="py-3 px-6 text-white-500">{row.subject}</td>
+                    <td className="py-3 px-6 max-w-[240px]">
+                      <TextClamp text={row.title} maxLines={1} showToggle={false} lineHeight={20} font="500 14px Inter" textClassName="!font-medium !text-black-900" />
+                    </td>
+                    <td className="py-3 px-6 max-w-[180px]">
+                      <TextClamp text={row.subject} maxLines={1} showToggle={false} lineHeight={20} textClassName="!text-white-500" />
+                    </td>
                     <td className="py-3 px-6 text-white-500">{row.date}</td>
                     <td className="py-3 px-6">
                       <span className={cn('inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold', STATUS_STYLES[row.status])}>
@@ -186,8 +219,8 @@ export default function DashboardPage() {
           {role === 'student' ? (
             // Student: progress summary
             <>
-              <h2 className="text-base font-semibold text-black-900 mb-1">Progres Belajar</h2>
-              <p className="text-xs text-white-400 mb-5">Semester berjalan</p>
+              <TextClamp text="Progres Belajar" maxLines={1} showToggle={false} lineHeight={24} font="600 16px Inter" textClassName="!text-base !font-semibold !text-black-900" className="mb-1" />
+              <TextClamp text="Semester berjalan" maxLines={1} showToggle={false} lineHeight={16} font="400 12px Inter" textClassName="!text-xs !text-white-400" className="mb-5" />
               <div className="space-y-5">
                 <div>
                   <div className="flex justify-between text-xs mb-1.5">
@@ -222,8 +255,8 @@ export default function DashboardPage() {
           ) : (
             // Admin & Teacher: leaderboard
             <>
-              <h2 className="text-base font-semibold text-black-900 mb-1">Peringkat Siswa</h2>
-              <p className="text-xs text-white-400 mb-5">Top 5 berdasarkan rata-rata nilai</p>
+              <TextClamp text="Peringkat Siswa" maxLines={1} showToggle={false} lineHeight={24} font="600 16px Inter" textClassName="!text-base !font-semibold !text-black-900" className="mb-1" />
+              <TextClamp text="Top 5 berdasarkan rata-rata nilai" maxLines={1} showToggle={false} lineHeight={16} font="400 12px Inter" textClassName="!text-xs !text-white-400" className="mb-5" />
               <div className="space-y-3">
                 {LEADERBOARD.map((entry) => (
                   <div key={entry.rank} className="flex items-center gap-3">
@@ -236,8 +269,8 @@ export default function DashboardPage() {
                       {entry.rank}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-black-900 truncate">{entry.name}</p>
-                      <p className="text-[11px] text-white-400">{entry.exams} ujian</p>
+                      <TextClamp text={entry.name} maxLines={1} showToggle={false} lineHeight={20} font="500 14px Inter" textClassName="!text-sm !font-medium !text-black-900" />
+                      <TextClamp text={`${entry.exams} ujian`} maxLines={1} showToggle={false} lineHeight={14} font="400 11px Inter" textClassName="!text-[11px] !text-white-400" />
                     </div>
                     <span className="text-sm font-bold text-primary-600">{entry.score}</span>
                   </div>

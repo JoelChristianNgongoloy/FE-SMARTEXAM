@@ -7,6 +7,7 @@ interface TextClampProps {
   maxLines?: number;
   font?: string;
   lineHeight?: number;
+  showToggle?: boolean;
   expandLabel?: string;
   collapseLabel?: string;
   className?: string;
@@ -25,6 +26,7 @@ export default function TextClamp({
   maxLines = 3,
   font,
   lineHeight = 20,
+  showToggle = true,
   expandLabel = 'Selengkapnya',
   collapseLabel = 'Sembunyikan',
   className,
@@ -65,7 +67,7 @@ export default function TextClamp({
         {text}
       </p>
 
-      {isClamped && (
+      {showToggle && isClamped && (
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
