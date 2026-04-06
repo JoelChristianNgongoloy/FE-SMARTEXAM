@@ -1,19 +1,22 @@
 import { useAuthStore } from '@/stores/auth.store';
+import { faUsers } from '@fortawesome/free-solid-svg-icons';
+import EmptyState from '@/components/shared/EmptyState';
+import PageHeader from '@/components/shared/PageHeader';
 
 export default function UserListPage() {
   const user = useAuthStore((s) => s.user);
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-black-900">Daftar Pengguna</h1>
-        <p className="text-sm text-white-500 mt-1">
-          Kelola semua pengguna platform, {user?.name}.
-        </p>
-      </div>
-      <div className="bg-white-00 rounded-xl border border-white-100 p-8 text-center text-white-400">
-        Halaman daftar pengguna akan ditampilkan di sini.
-      </div>
+      <PageHeader
+        title="Daftar Pengguna"
+        description={`Kelola semua pengguna platform, ${user?.name}.`}
+      />
+      <EmptyState
+        icon={faUsers}
+        title="Data pengguna belum dimuat"
+        description="Daftar akun admin, guru, dan siswa nantinya bisa difilter, dicari, dan dikelola langsung dari halaman ini."
+      />
     </div>
   );
 }

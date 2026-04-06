@@ -1,6 +1,11 @@
-import { Link } from '@tanstack/react-router';
+import { useNavigate } from '@tanstack/react-router';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import Button from '@/components/shared/Buttons';
 
 export default function ForbiddenPage() {
+  const navigate = useNavigate();
+
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
       <p className="text-6xl font-extrabold text-error-500">403</p>
@@ -8,9 +13,14 @@ export default function ForbiddenPage() {
       <p className="mt-2 text-sm text-white-500 max-w-sm">
         Anda tidak memiliki izin untuk mengakses halaman ini. Hubungi Administrator jika ini adalah kesalahan.
       </p>
-      <Link to="/dashboard" className="mt-6 inline-flex items-center px-5 py-2.5 rounded-full bg-primary-500 text-white-00 text-sm font-semibold hover:bg-primary-600 transition-colors">
+      <Button
+        type="button"
+        className="mt-6"
+        leftIcon={<FontAwesomeIcon icon={faArrowLeft} className="h-4 w-4" />}
+        onClick={() => navigate({ to: '/dashboard' })}
+      >
         Kembali ke Dashboard
-      </Link>
+      </Button>
     </div>
   );
 }

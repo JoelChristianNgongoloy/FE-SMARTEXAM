@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from 'react';
+import type { InputHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -8,6 +8,8 @@ export interface TextInputProps extends InputHTMLAttributes<HTMLInputElement> {
   required?: boolean;
   variant?: 'primary' | 'secondary' | 'neutral';
   appearance?: 'solid' | 'outline';
+  leftIcon?: ReactNode;
+  inputClassName?: string;
 }
 
 const themeStyles = {
@@ -32,6 +34,8 @@ export default function TextInput({
   required = false,
   variant = 'primary',
   appearance = 'outline',
+  leftIcon,
+  inputClassName,
   disabled,
   className,
   id,
@@ -49,22 +53,31 @@ export default function TextInput({
           {required && <span className="text-error-500 ml-1">*</span>}
         </label>
       )}
+      <div className="relative">
+        {leftIcon ? (
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white-300">
+            {leftIcon}
+          </span>
+        ) : null}
 
-      <input
-        id={id}
-        type={type}
-        disabled={disabled}
-        className={cn(
-          "w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ease-in-out focus:outline-none",
-          themeStyles[variant][appearance],
-          errorMessage && "border-error-500 focus:ring-error-100",
-          disabled
-            ? "bg-white-100 text-white-400 border border-white-200 cursor-not-allowed"
-            : "cursor-text",
-          className,
-        )}
-        {...rest}
-      />
+        <input
+          id={id}
+          type={type}
+          disabled={disabled}
+          className={cn(
+            "w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ease-in-out focus:outline-none",
+            leftIcon ? 'pl-10' : null,
+            themeStyles[variant][appearance],
+            errorMessage && "border-error-500 focus:ring-error-100",
+            disabled
+              ? "bg-white-100 text-white-400 border border-white-200 cursor-not-allowed"
+              : "cursor-text",
+            inputClassName,
+            className,
+          )}
+          {...rest}
+        />
+      </div>
 
       {errorMessage && (
         <p className="text-xs font-medium text-error-500 mt-1.5">

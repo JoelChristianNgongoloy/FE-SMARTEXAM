@@ -4,7 +4,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBell, faChevronDown, faChevronRight, faHouse, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { useAuthStore } from '@/stores/auth.store';
 import { SIDEBAR_MENU, isMenuGroup } from '@/lib/rbac';
-import { cn } from '@/lib/utils';
+import Badge from '@/components/shared/Badge';
+import TextInput from '@/components/shared/Text_input';
 
 // ---------------------------------------------------------------------------
 // Avatar — DiceBear identicon (GitHub-style geometric pattern)
@@ -107,21 +108,12 @@ export default function Header() {
 
         {/* Center: Search bar */}
         <div className="flex-1 flex justify-center px-4">
-          <div className="relative w-full max-w-md">
-            <FontAwesomeIcon
-              icon={faMagnifyingGlass}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white-300"
-            />
-            <input
-              type="text"
+          <div className="w-full max-w-md">
+            <TextInput
               placeholder="Cari menu, halaman, atau fitur..."
-              className={cn(
-                'w-full h-9 pl-9 pr-4 rounded-lg text-sm',
-                'bg-white-50 border border-white-100',
-                'text-black-800 placeholder:text-white-300',
-                'focus:outline-none focus:border-primary-300 focus:ring-2 focus:ring-primary-100',
-                'transition-all',
-              )}
+              aria-label="Cari menu, halaman, atau fitur"
+              leftIcon={<FontAwesomeIcon icon={faMagnifyingGlass} className="h-3.5 w-3.5" />}
+              className="h-9 border-white-100 bg-white-50 text-sm placeholder:text-white-300 focus:border-primary-300 focus:ring-primary-100"
             />
           </div>
         </div>
@@ -131,9 +123,13 @@ export default function Header() {
           {/* Notification Bell */}
           <button className="relative text-white-400 hover:text-black-900 transition-colors p-1">
             <FontAwesomeIcon icon={faBell} className="w-5 h-5" />
-            <span className="absolute -top-0.5 -right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-error-500 text-[9px] font-bold text-white-00 border-2 border-white-00 px-1 leading-none">
-              99+
-            </span>
+            <Badge
+              background="bg-error-500"
+              textColor="text-white-00"
+              border="border-white-00"
+              text="99+"
+              className="absolute -top-1 -right-1 min-w-[20px] justify-center px-1.5 py-0 text-[9px] leading-[18px] shadow-sm"
+            />
           </button>
 
           {/* User Profile */}

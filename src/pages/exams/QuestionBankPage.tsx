@@ -1,19 +1,22 @@
 import { useAuthStore } from '@/stores/auth.store';
+import { faClipboardList } from '@fortawesome/free-solid-svg-icons';
+import EmptyState from '@/components/shared/EmptyState';
+import PageHeader from '@/components/shared/PageHeader';
 
 export default function QuestionBankPage() {
   const user = useAuthStore((s) => s.user);
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-black-900">Bank Soal</h1>
-        <p className="text-sm text-white-500 mt-1">
-          Kelola kumpulan soal untuk berbagai ujian, {user?.name}.
-        </p>
-      </div>
-      <div className="bg-white-00 rounded-xl border border-white-100 p-8 text-center text-white-400">
-        Halaman bank soal akan ditampilkan di sini.
-      </div>
+      <PageHeader
+        title="Bank Soal"
+        description={`Kelola kumpulan soal untuk berbagai ujian, ${user?.name}.`}
+      />
+      <EmptyState
+        icon={faClipboardList}
+        title="Bank soal belum diisi"
+        description="Nanti halaman ini dipakai untuk menyusun kategori, tingkat kesulitan, dan kumpulan soal yang bisa dipakai lintas ujian."
+      />
     </div>
   );
 }

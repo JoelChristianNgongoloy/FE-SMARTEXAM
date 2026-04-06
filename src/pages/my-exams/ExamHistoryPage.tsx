@@ -1,19 +1,22 @@
 import { useAuthStore } from '@/stores/auth.store';
+import { faClockRotateLeft } from '@fortawesome/free-solid-svg-icons';
+import EmptyState from '@/components/shared/EmptyState';
+import PageHeader from '@/components/shared/PageHeader';
 
 export default function ExamHistoryPage() {
   const user = useAuthStore((s) => s.user);
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-black-900">Riwayat Ujian</h1>
-        <p className="text-sm text-white-500 mt-1">
-          Lihat riwayat dan hasil ujianmu, {user?.name}.
-        </p>
-      </div>
-      <div className="bg-white-00 rounded-xl border border-white-100 p-8 text-center text-white-400">
-        Halaman riwayat ujian akan ditampilkan di sini.
-      </div>
+      <PageHeader
+        title="Riwayat Ujian"
+        description={`Lihat riwayat dan hasil ujianmu, ${user?.name}.`}
+      />
+      <EmptyState
+        icon={faClockRotateLeft}
+        title="Riwayat ujian masih kosong"
+        description="Setelah kamu menyelesaikan ujian, nilai, status kelulusan, dan waktu pengerjaan akan dirangkum di halaman ini."
+      />
     </div>
   );
 }

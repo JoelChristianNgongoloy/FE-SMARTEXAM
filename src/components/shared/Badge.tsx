@@ -7,14 +7,14 @@ interface BadgeProps {
   textColor: string;
   border: string;
   text: string;
-  icon: IconDefinition;
+  icon?: IconDefinition;
   className?: string;
 }
 
 function Badge({ background, textColor, border, text, icon, className }: BadgeProps) {
   return (
     <span className={cn("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border", background, textColor, border, className)}>
-      <FontAwesomeIcon icon={icon} /> 
+      {icon ? <FontAwesomeIcon icon={icon} /> : null}
       {text}
     </span>
   );

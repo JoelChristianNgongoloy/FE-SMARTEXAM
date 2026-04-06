@@ -1,19 +1,22 @@
 import { useAuthStore } from '@/stores/auth.store';
+import { faChalkboardUser } from '@fortawesome/free-solid-svg-icons';
+import EmptyState from '@/components/shared/EmptyState';
+import PageHeader from '@/components/shared/PageHeader';
 
 export default function TeachersPage() {
   const user = useAuthStore((s) => s.user);
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-black-900">Guru / Pengajar</h1>
-        <p className="text-sm text-white-500 mt-1">
-          Kelola data guru dan pengajar, {user?.name}.
-        </p>
-      </div>
-      <div className="bg-white-00 rounded-xl border border-white-100 p-8 text-center text-white-400">
-        Halaman guru/pengajar akan ditampilkan di sini.
-      </div>
+      <PageHeader
+        title="Guru / Pengajar"
+        description={`Kelola data guru dan pengajar, ${user?.name}.`}
+      />
+      <EmptyState
+        icon={faChalkboardUser}
+        title="Data guru belum tersedia"
+        description="Halaman ini akan dipakai untuk mengatur profil pengajar, mata pelajaran, serta distribusi kelas dan tanggung jawabnya."
+      />
     </div>
   );
 }

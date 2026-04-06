@@ -3,8 +3,6 @@ import Header from './components/layout/Header';
 import Footer from "./components/layout/Footer";
 import Sidebar from "./components/layout/Sidebar";
 import Buttons from "./components/shared/Buttons";
-import Tag from "./components/shared/Tags";
-import TextInput from "./components/shared/Text_input";
 import Tabs from "./components/shared/Tabs";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus, faEye, faCircleCheck, faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
@@ -28,11 +26,6 @@ interface StudentData {
 function App() {
   const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
   const [isEmpty, setIsEmpty] = useState(false);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [emailError, setEmailError] = useState('');
-  const [activeTab, setActiveTab] = useState('tab1');
-  const [activeVerticalTab, setActiveVerticalTab] = useState('settings');
   const [activeTabMessage, setActiveTabMessage] = useState('Tab 1 is active');
   const [testProgress, setTestProgress] = useState(65);
   const [selectedPlan, setSelectedPlan] = useState('plan-3');
@@ -144,7 +137,7 @@ function App() {
       <Sidebar/>
 
       <div className="flex flex-col flex-grow w-full overflow-y-auto relative">
-        <Header isRegistered={isUserLoggedIn} />
+        <Header />
         
           <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
             
@@ -313,7 +306,7 @@ function App() {
                   ]}
                   defaultActive="tab1"
                   variant="horizontal"
-                  onChange={(key) => setActiveTab(key)}
+                  onChange={() => {}}
                 />
               </div>
 
@@ -329,7 +322,7 @@ function App() {
                   ]}
                   defaultActive="settings"
                   variant="vertical"
-                  onChange={(key) => setActiveVerticalTab(key)}
+                  onChange={() => {}}
                 />
               </div>
 
@@ -381,7 +374,7 @@ function App() {
             </div>
 
           </main>
-          <Footer isRegistered={isUserLoggedIn} />  
+          <Footer />  
       </div>
     </div>
   );
