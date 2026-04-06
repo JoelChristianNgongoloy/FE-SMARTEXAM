@@ -1,14 +1,19 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Header from './components/layout/Header'; 
 import Footer from "./components/layout/Footer";
 import Sidebar from "./components/layout/Sidebar";
 import Buttons from "./components/shared/Buttons";
+import Tag from "./components/shared/Tags";
+import TextInput from "./components/shared/Text_input";
+import Tabs from "./components/shared/Tabs";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus, faEye, faCircleCheck, faTriangleExclamation } from "@fortawesome/free-solid-svg-icons";
 import Table from './components/shared/Table';
 import type { TableColumn } from './components/shared/Table';
+import ProgressBar from "./components/shared/Progress_bar";
+import RadioOptions from "./components/shared/Radio_options";
+import Toggle_button from "./components/shared/Toggle_button";
 
-// --- DATA DUMMY UNTUK TABEL ---
 interface StudentData {
   id: number;
   name: string;
@@ -23,6 +28,19 @@ interface StudentData {
 function App() {
   const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
   const [isEmpty, setIsEmpty] = useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [activeTab, setActiveTab] = useState('tab1');
+  const [activeVerticalTab, setActiveVerticalTab] = useState('settings');
+  const [activeTabMessage, setActiveTabMessage] = useState('Tab 1 is active');
+  const [testProgress, setTestProgress] = useState(65);
+  const [selectedPlan, setSelectedPlan] = useState('plan-3');
+
+  const [sortField, setSortField] = useState<string>("id");
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
+
+  const [isToggled, setIsToggled] = useState(false);
 
   // --- SETUP KOLOM TABEL ---
   const columns: TableColumn<StudentData>[] = [
@@ -36,6 +54,7 @@ function App() {
     {
       key: "name",
       header: "Name",
+      sortable: true,
       render: (item) => (
         <div className="flex items-center gap-3">
           <img src={item.avatarUrl} alt="Avatar" className="w-10 h-10 rounded-full object-cover" />
@@ -94,9 +113,34 @@ function App() {
     { id: 3, name: "Budi Santoso", role: "Student", avatarUrl: "https://i.pravatar.cc/150?img=33", status: "Active", docName: "TugasAkhir.pdf", docSize: "4 MB", dateStr: "29 April 2022, 10:00" },
   ];
 
+  const sortedData = useMemo(() => {
+    if (isEmpty) return [];
+
+    const dataCopy = [...dummyData];
+
+    dataCopy.sort((a, b) => {
+      let aValue: any = '';
+      let bValue: any = '';
+
+      switch (sortField) {
+        case 'id': aValue = a.id; bValue = b.id; break;
+        case 'name': aValue = a.name.toLowerCase(); bValue = b.name.toLowerCase(); break;
+        case 'status': aValue = a.status; bValue = b.status; break;
+        case 'document': aValue = a.docName; bValue = b.docName; break;
+        case 'duration': aValue = a.dateStr; bValue = b.dateStr; break;
+        default: return 0;
+      }
+
+      if (aValue < bValue) return sortDir === 'asc' ? -1 : 1;
+      if (aValue > bValue) return sortDir === 'asc' ? 1 : -1;
+      return 0;
+    });
+
+    return dataCopy;
+  }, [isEmpty, sortField, sortDir]);
+
   return (
     <div className="flex h-screen overflow-hidden bg-gray-50 font-sans">
-      
       <Sidebar/>
 
       <div className="flex flex-col flex-grow w-full overflow-y-auto relative">
@@ -105,46 +149,211 @@ function App() {
           <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
             
             <div className="bg-white-00 p-8 rounded-2xl shadow-sm border border-white-100 text-center">
-              <h1 className="text-3xl font-bold text-black-900 mb-4">
-                Selamat datang di Smart Edu! 🚀
-              </h1>
-              <p className="text-white-500 mb-8 max-w-xl mx-auto">
-                Ini adalah area halaman utama. Kamu bisa mengklik tombol di bawah ini untuk mensimulasikan perubahan <i>state</i> pada komponen Header di atas.
-              </p>
-              
+              <h1 className="text-3xl font-bold text-black-900 mb-4">Selamat datang di Smart Edu! 🚀</h1>
               <button
                 onClick={() => setIsUserLoggedIn(!isUserLoggedIn)}
                 className={`px-8 py-3 rounded-xl text-white-00 font-semibold transition-all duration-300 shadow-lg ${
-                  isUserLoggedIn 
-                    ? 'bg-error-500 hover:bg-error-600 shadow-error-500/30' 
-                    : 'bg-success-500 hover:bg-success-600 shadow-success-500/30'
+                  isUserLoggedIn ? 'bg-error-500 hover:bg-error-600 shadow-error-500/30' : 'bg-success-500 hover:bg-success-600 shadow-success-500/30'
                 }`}
               >
                 {isUserLoggedIn ? 'Simulasi Logout' : 'Simulasi Login'}
               </button>
             </div>
 
+            <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm mb-12">
+              <div className="mb-4">
+                <h2 className="text-xl font-bold text-black-900 mb-2">Radio Options</h2>
+                <p className="text-sm text-white-500">
+                  Pilih salah satu konfigurasi di bawah ini (Mutually Exclusive).
+                </p>
+              </div>
+
+              {/* Bungkus radio dalam container agar bentuknya list ke bawah memusat */}
+              <div className="flex flex-col gap-4 max-w-lg mx-auto w-full">
+                
+                {/* Option 1: Default/Hover */}
+                <RadioOptions 
+                  name="plan"
+                  value="plan-1"
+                  disabled={true}
+                  checked={selectedPlan === 'plan-1'}
+                  onChange={(e) => setSelectedPlan(e.target.value)}
+                  title="Standard"
+                  description="Best for complex details likes hair, fur, or semi-transparent objects."
+                />
+
+                {/* Option 2: Default */}
+                <RadioOptions 
+                  name="plan"
+                  value="plan-2"
+                  checked={selectedPlan === 'plan-2'}
+                  onChange={(e) => setSelectedPlan(e.target.value)}
+                  title="Standard"
+                  description="Best for complex details likes hair, fur, or semi-transparent objects."
+                />
+
+                {/* Option 3: Selected (Awalnya Aktif) */}
+                <RadioOptions 
+                  name="plan"
+                  value="plan-3"
+                  checked={selectedPlan === 'plan-3'}
+                  onChange={(e) => setSelectedPlan(e.target.value)}
+                  title="Standard"
+                  description="Best for complex details likes hair, fur, or semi-transparent objects."
+                />
+
+                {/* Option 4: Error State (Simulasi Validasi Gagal) */}
+                <RadioOptions 
+                  name="plan"
+                  value="plan-4"
+                  checked={selectedPlan === 'plan-4'}
+                  onChange={(e) => setSelectedPlan(e.target.value)}
+                  title="Standard"
+                  description="Best for complex details likes hair, fur, or semi-transparent objects."
+                  isError={true} // Membuat kotak menjadi state merah/error
+                />
+
+              </div>
+            </div>
+
+            {/* --- AREA TOGGLE SWITCH --- */}
+            <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm">
+              <div className="mb-4">
+                <h2 className="text-xl font-bold text-black-900 mb-2">Toggle Switch</h2>
+                <p className="text-sm text-white-500">
+                  Komponen untuk mengaktifkan atau menonaktifkan suatu fitur.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-6 max-w-lg">
+                {/* Toggle Interaktif */}
+                <div className="flex items-center justify-between p-4 border border-white-100 rounded-xl bg-white-50">
+                  <span className="text-sm font-semibold text-black-900">Aktifkan Notifikasi Email</span>
+                  <Toggle_button 
+                    checked={isToggled} 
+                    onChange={(e) => setIsToggled(e.target.checked)} 
+                  />
+                </div>
+
+                {/* State: Off (Statis) */}
+                <div className="flex gap-8 items-center">
+                  <Toggle_button checked={false} readOnly label="Off State" />
+                  
+                  {/* State: On (Statis) */}
+                  <Toggle_button checked={true} readOnly label="On State" />
+
+                  {/* State: Disabled */}
+                  <Toggle_button checked={true} disabled label="Disabled" />
+                </div>
+              </div>
+            </div>
+            {/* --- AKHIR AREA TOGGLE SWITCH --- */}
+
             {/* Button Playground */}
             <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm">
               <h2 className="text-xl font-bold mb-4 text-black-900">Button Playground</h2>
+              <div className="flex flex-wrap gap-4 items-center">
+                <Buttons variant="primary" appearance="solid" leftIcon={<FontAwesomeIcon icon={faPlus} />}>Primary Solid</Buttons>
+                <Buttons variant="secondary" appearance="soft">Secondary Soft</Buttons>
+                <Buttons variant="neutral" appearance="outline">Neutral Outline</Buttons>
+              </div>
+            </div>
+
+            {/* --- AREA PROGRESS BAR --- */}
+            <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm">
+              <h2 className="text-xl font-bold text-black-900">Progress Bar</h2>
               
-              <div className="flex flex-wrap gap-4 items-center">
-                <Buttons variant="primary" appearance="solid" leftIcon={<FontAwesomeIcon icon={faPlus} />}>Button</Buttons>
-                <Buttons variant="primary" appearance="soft" leftIcon={<FontAwesomeIcon icon={faPlus} />}>Button</Buttons>
-                <Buttons variant="primary" appearance="outline" rightIcon={<FontAwesomeIcon icon={faPlus} />}>Button</Buttons>
-                <Buttons variant="primary" appearance="transparent">Button</Buttons>
+              {/* Teks Pengantar Deskriptif (diambil dari gambar) */}
+              <div className="bg-white-50 p-6 rounded-xl border border-white-100">
+                <p className="text-sm text-blank-700 leading-relaxed max-w-2xl">
+                  Progress Bar adalah indikator visual yang menunjukkan sejauh mana sebuah proses telah berjalan atau tingkat pencapaian dari suatu target tertentu. Dalam ekosistem Smart Edu, komponen ini membantu pengguna memantau kemajuan belajar dan hasil akhir secara intuitif.
+                </p>
               </div>
 
-              <div className="flex flex-wrap gap-4 items-center">
-                <Buttons variant="secondary" appearance="solid" leftIcon={<FontAwesomeIcon icon={faPlus} />}>Button</Buttons>
-                <Buttons variant="secondary" appearance="soft">Button</Buttons>
-                <Buttons variant="secondary" appearance="outline">Button</Buttons>
-                <Buttons variant="secondary" appearance="transparent">Button</Buttons>
+              {/* Tampilan Statis Berdasarkan Gambar (25, 50, 75, 100%) */}
+              <div className="border border-white-100 rounded-xl p-6 bg-white-50/50 space-y-5">
+                <ProgressBar progress={25} />
+                <ProgressBar progress={50} />
+                <ProgressBar progress={75} />
+                <ProgressBar progress={100} />
               </div>
 
-              <div className="flex flex-wrap gap-4 items-center">
-                <Buttons variant="primary" appearance="solid" disabled leftIcon={<FontAwesomeIcon icon={faPlus} />}>Button</Buttons>
-                <Buttons variant="primary" appearance="outline" disabled>Button</Buttons>
+              {/* Area Pengujian Interaktif */}
+              <div className="flex flex-col gap-4 border border-white-100 rounded-xl p-6 bg-white-50/50">
+                <h3 className="text-sm font-semibold text-black-800">Coba Sendiri:</h3>
+                <div className="flex items-center gap-6">
+                  {/* Slider Input */}
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value={testProgress}
+                    onChange={(e) => setTestProgress(parseInt(e.target.value, 10))}
+                    className="flex-grow h-2 bg-white-100 rounded-full appearance-none cursor-pointer accent-primary-500"
+                  />
+                  {/* Komponen ProgressBar Interaktif */}
+                  <ProgressBar progress={testProgress} label="Tentukan Persentase Kemajuan" className="flex-grow-2" />
+                </div>
+              </div>
+            </div>
+            {/* --- AKHIR AREA PROGRESS BAR --- */}
+
+            {/* Tabs Playground */}
+            <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm">
+              <h2 className="text-xl font-bold mb-4 text-black-900">Tabs Playground</h2>
+              
+              {/* Horizontal Variant */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Horizontal Tabs</h3>
+                <Tabs
+                  tabs={[
+                    { label: 'Overview', key: 'tab1' },
+                    { label: 'Details', key: 'tab2' },
+                    { label: 'Settings', key: 'tab3' },
+                  ]}
+                  defaultActive="tab1"
+                  variant="horizontal"
+                  onChange={(key) => setActiveTab(key)}
+                />
+              </div>
+
+              {/* Vertical Variant */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Vertical Tabs</h3>
+                <Tabs
+                  tabs={[
+                    { label: 'Profile', key: 'profile' },
+                    { label: 'Settings', key: 'settings' },
+                    { label: 'Notifications', key: 'notifications' },
+                    { label: 'Privacy', key: 'privacy' },
+                  ]}
+                  defaultActive="settings"
+                  variant="vertical"
+                  onChange={(key) => setActiveVerticalTab(key)}
+                />
+              </div>
+
+              {/* Interactive Example with Message */}
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-black-700">Interactive Tabs with Callback</h3>
+                <Tabs
+                  tabs={[
+                    { label: 'Features', key: 'features' },
+                    { label: 'Documentation', key: 'docs' },
+                    { label: 'Community', key: 'community' },
+                  ]}
+                  defaultActive="features"
+                  variant="horizontal"
+                  onChange={(key) => {
+                    const messages = {
+                      features: 'Showing amazing features!',
+                      docs: 'Welcome to the documentation',
+                      community: 'Join our awesome community!',
+                    };
+                    setActiveTabMessage(messages[key as keyof typeof messages] || '');
+                  }}
+                />
+                <p className="text-green-600 font-semibold mt-4">✓ {activeTabMessage}</p>
               </div>
             </div>
 
@@ -152,14 +361,17 @@ function App() {
             <div className="flex flex-col gap-6 p-8 bg-white-00 mt-8 rounded-2xl border border-white-100 shadow-sm mb-12">
               <div className="flex justify-between items-center mb-4">
                 <h2 className="text-xl font-bold text-black-900">Table DataGrid</h2>
-                <Buttons variant="primary" appearance="soft" onClick={() => setIsEmpty(!isEmpty)}>
-                  Toggle Data Kosong
-                </Buttons>
+                <Buttons variant="primary" appearance="soft" onClick={() => setIsEmpty(!isEmpty)}>Toggle Data Kosong</Buttons>
               </div>
-
               <Table<StudentData> 
-                data={isEmpty ? [] : dummyData}
+                data={sortedData} 
                 columns={columns}
+                sortField={sortField}
+                sortDirection={sortDir}
+                onSortChange={(field, direction) => {
+                  setSortField(field);
+                  setSortDir(direction);
+                }}
                 actions={() => (
                   <button className="text-primary-500 hover:text-primary-700 transition-colors p-2">
                     <FontAwesomeIcon icon={faEye} />
@@ -169,10 +381,8 @@ function App() {
             </div>
 
           </main>
-
           <Footer isRegistered={isUserLoggedIn} />  
       </div>
-
     </div>
   );
 }
