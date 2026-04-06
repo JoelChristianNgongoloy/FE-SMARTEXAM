@@ -1,44 +1,137 @@
-import { useEffect, useState } from 'react';
+import { useMemo } from 'react';
+import { Link, useLocation } from '@tanstack/react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBell, faChevronDown } from '@fortawesome/free-solid-svg-icons';
+import { faBell, faChevronDown, faChevronRight, faHouse, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { useAuthStore } from '@/stores/auth.store';
+import { SIDEBAR_MENU, isMenuGroup } from '@/lib/rbac';
 import { cn } from '@/lib/utils';
 
-/** Gravatar supports SHA-256 hashes */
-async function sha256(message: string): Promise<string> {
-  const msgBuffer = new TextEncoder().encode(message);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-  return Array.from(new Uint8Array(hashBuffer))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
+// ---------------------------------------------------------------------------
+// Avatar — DiceBear identicon (GitHub-style geometric pattern)
+// ---------------------------------------------------------------------------
+
+function getAvatarUrl(seed: string, size = 80) {
+  return `https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(seed)}&size=${size}&backgroundColor=e0f2fe`;
 }
 
-function useGravatarUrl(email: string | undefined, size = 80) {
-  const [url, setUrl] = useState('');
-  useEffect(() => {
-    if (!email) return;
-    const trimmed = email.trim().toLowerCase();
-    sha256(trimmed).then((hash) => {
-      setUrl(`https://www.gravatar.com/avatar/${hash}?s=${size}&d=mp`);
-    });
-  }, [email, size]);
-  return url;
+// ---------------------------------------------------------------------------
+// Breadcrumb helpers
+// ---------------------------------------------------------------------------
+
+interface Crumb {
+  label: string;
+  path?: string;
 }
+
+function useBreadcrumbs(): Crumb[] {
+  const location = useLocation();
+  const pathname = location.pathname;
+  const user = useAuthStore((s) => s.user);
+  const role = user?.role;
+
+  return useMemo(() => {
+    const crumbs: Crumb[] = [];
+
+    if (pathname === '/dashboard') {
+      crumbs.push({ label: 'Dashboard' });
+      return crumbs;
+    }
+
+    // Find matching menu item for label
+    for (const item of SIDEBAR_MENU) {
+      if (!role || !item.roles.includes(role)) continue;
+
+      if (isMenuGroup(item)) {
+        for (const child of item.children) {
+          if (child.path === pathname) {
+            crumbs.push({ label: item.label });
+            crumbs.push({ label: child.label });
+            return crumbs;
+          }
+        }
+      } else {
+        if (item.path === pathname) {
+          crumbs.push({ label: item.label });
+          return crumbs;
+        }
+      }
+    }
+
+    // Fallback: capitalize path segments
+    const segments = pathname.split('/').filter(Boolean);
+    segments.forEach((seg) => {
+      crumbs.push({ label: seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) });
+    });
+
+    return crumbs;
+  }, [pathname, role]);
+}
+
+// ---------------------------------------------------------------------------
+// Header
+// ---------------------------------------------------------------------------
 
 export default function Header() {
   const user = useAuthStore((s) => s.user);
+  const crumbs = useBreadcrumbs();
 
-  const gravatarUrl = useGravatarUrl(user?.email);
+  const avatarUrl = useMemo(
+    () => getAvatarUrl(user?.email ?? user?.name ?? 'user'),
+    [user?.email, user?.name],
+  );
 
   return (
     <header className="w-full bg-white-00 border-b border-white-100 font-sans h-14">
-      <div className="flex items-center justify-end h-full px-6">
-        {/* Right side actions */}
-        <div className="flex items-center space-x-5">
+      <div className="flex items-center h-full px-6 gap-4">
+
+        {/* Left: Breadcrumb */}
+        <nav className="flex items-center gap-1.5 text-sm min-w-0 shrink-0">
+          <Link to="/dashboard" className="text-white-400 hover:text-primary-500 transition-colors">
+            <FontAwesomeIcon icon={faHouse} className="w-3.5 h-3.5" />
+          </Link>
+          {crumbs.map((crumb, i) => (
+            <span key={i} className="flex items-center gap-1.5">
+              <FontAwesomeIcon icon={faChevronRight} className="w-2.5 h-2.5 text-white-300" />
+              {i === crumbs.length - 1 ? (
+                <span className="text-black-800 font-semibold truncate max-w-[180px]">
+                  {crumb.label}
+                </span>
+              ) : (
+                <span className="text-white-400 truncate max-w-[140px]">
+                  {crumb.label}
+                </span>
+              )}
+            </span>
+          ))}
+        </nav>
+
+        {/* Center: Search bar */}
+        <div className="flex-1 flex justify-center px-4">
+          <div className="relative w-full max-w-md">
+            <FontAwesomeIcon
+              icon={faMagnifyingGlass}
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white-300"
+            />
+            <input
+              type="text"
+              placeholder="Cari menu, halaman, atau fitur..."
+              className={cn(
+                'w-full h-9 pl-9 pr-4 rounded-lg text-sm',
+                'bg-white-50 border border-white-100',
+                'text-black-800 placeholder:text-white-300',
+                'focus:outline-none focus:border-primary-300 focus:ring-2 focus:ring-primary-100',
+                'transition-all',
+              )}
+            />
+          </div>
+        </div>
+
+        {/* Right: Actions */}
+        <div className="flex items-center space-x-5 shrink-0">
           {/* Notification Bell */}
-          <button className="relative text-white-400 hover:text-black-900 transition-colors">
+          <button className="relative text-white-400 hover:text-black-900 transition-colors p-1">
             <FontAwesomeIcon icon={faBell} className="w-5 h-5" />
-            <span className="absolute -top-1.5 -right-1.5 flex h-4 w-5 items-center justify-center rounded-full bg-error-500 text-[9px] font-bold text-white-00 border-2 border-white-00">
+            <span className="absolute -top-0.5 -right-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-error-500 text-[9px] font-bold text-white-00 border-2 border-white-00 px-1 leading-none">
               99+
             </span>
           </button>
@@ -46,11 +139,9 @@ export default function Header() {
           {/* User Profile */}
           <div className="flex items-center space-x-3 cursor-pointer">
             <img
-              src={gravatarUrl}
+              src={avatarUrl}
               alt={user?.name ?? 'User'}
-              className={cn(
-                'w-9 h-9 rounded-full border border-white-200 object-cover bg-white-100',
-              )}
+              className="w-9 h-9 rounded-full border border-white-200 object-cover bg-white-50"
             />
             <div className="flex flex-col">
               <span className="text-sm font-bold text-black-800 leading-tight">

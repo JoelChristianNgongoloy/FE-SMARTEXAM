@@ -106,26 +106,27 @@ export default function Sidebar() {
 
   return (
     <aside
-      className={`bg-white-00 border-r border-white-100 min-h-screen flex flex-col transition-all duration-300 ease-in-out ${
+      className={`relative bg-white-00 border-r border-white-100 min-h-screen flex flex-col transition-all duration-300 ease-in-out ${
         isExpanded ? 'w-64' : 'w-20'
       }`}
     >
+      {/* Toggle button — on the border line */}
+      <button
+        type="button"
+        onClick={() => setIsExpanded(!isExpanded)}
+        className="absolute top-4 -right-3 z-10 w-6 h-6 rounded-full bg-white-00 border border-white-200 shadow-sm flex items-center justify-center text-primary-500 hover:text-primary-800 hover:border-primary-300 transition-colors focus:outline-none"
+        title={isExpanded ? 'Tutup Sidebar' : 'Buka Sidebar'}
+      >
+        <FontAwesomeIcon icon={isExpanded ? faAnglesLeft : faAnglesRight} className="w-3 h-3" />
+      </button>
+
       {/* Header */}
-      <div className={`flex items-center h-14 border-b border-white-100 px-4 ${isExpanded ? 'justify-between' : 'justify-center'}`}>
+      <div className="flex items-center justify-center h-14 border-b border-white-100 px-4">
         {isExpanded ? (
-          <img src="/smart_exam.svg" alt="SmartExam" className="h-7" />
+          <img src="/smart_exam.svg" alt="SmartExam" className="h-8" />
         ) : (
           <img src="/smart_exam.png" alt="SmartExam" className="w-8 h-8 object-contain" />
         )}
-
-        <button
-          type="button"
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="text-primary-500 hover:text-primary-800 transition-colors focus:outline-none"
-          title={isExpanded ? 'Tutup Sidebar' : 'Buka Sidebar'}
-        >
-          <FontAwesomeIcon icon={isExpanded ? faAnglesLeft : faAnglesRight} className="w-4 h-4" />
-        </button>
       </div>
 
       {/* Menu */}
@@ -137,24 +138,26 @@ export default function Sidebar() {
 
       {/* Footer: user info + logout */}
       <div className="border-t border-white-100 flex items-center h-14 px-4">
-        <div className={`flex items-center ${isExpanded ? 'gap-3' : 'justify-center'}`}>
+        <div className={`flex items-center w-full ${isExpanded ? 'gap-3' : 'justify-center'}`}>
           <div className="w-9 h-9 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-bold text-sm flex-shrink-0">
             {user?.name?.charAt(0).toUpperCase() ?? 'U'}
           </div>
           {isExpanded && (
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-black-900 truncate">{user?.name}</p>
-              <p className="text-xs text-white-400 capitalize">{user?.role}</p>
-            </div>
+            <>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold text-black-900 truncate">{user?.name}</p>
+                <p className="text-xs text-white-400 capitalize">{user?.role}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => { logout(); navigate({ to: '/login' }); }}
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-white-400 hover:text-error-500 hover:bg-error-50 transition-colors flex-shrink-0"
+                title="Logout"
+              >
+                <FontAwesomeIcon icon={faArrowRightFromBracket} className="w-4 h-4" />
+              </button>
+            </>
           )}
-          <button
-            type="button"
-            onClick={() => { logout(); navigate({ to: '/login' }); }}
-            className="text-white-400 hover:text-error-500 transition-colors flex-shrink-0"
-            title="Logout"
-          >
-            <FontAwesomeIcon icon={faArrowRightFromBracket} className="w-4 h-4" />
-          </button>
         </div>
       </div>
     </aside>
