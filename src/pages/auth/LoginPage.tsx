@@ -5,8 +5,11 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import { useAuthStore } from '@/stores/auth.store';
 import { useNavigate } from '@tanstack/react-router';
+import { useLottie } from 'lottie-react';
+import { useEffect, useState } from 'react';
 import Button from '@/components/shared/Buttons';
 import TextInput from '@/components/shared/Text_input';
+import SlideCarousel from '@/components/shared/SlideCarousel';
 
 const loginSchema = z.object({
   email: z.string().email('Email tidak valid'),
@@ -18,6 +21,18 @@ type LoginForm = z.infer<typeof loginSchema>;
 export default function LoginPage() {
   const navigate = useNavigate();
   const login = useAuthStore((s) => s.login);
+  const [lottieData, setLottieData] = useState<Record<string, unknown> | null>(null);
+
+  useEffect(() => {
+    fetch('/lottie_examspreparation..json')
+      .then((res) => res.json())
+      .then(setLottieData);
+  }, []);
+
+  const lottieInstance = useLottie(
+    { animationData: lottieData ?? undefined, loop: true, autoplay: true },
+    { width: '100%', height: '100%' },
+  );
 
   const {
     register,
@@ -108,12 +123,9 @@ export default function LoginPage() {
             </Button>
           </form>
 
-          {/* Register link */}
+          {/* Info registrasi */}
           <p className="mt-10 text-center text-sm text-white-500">
-            Belum punya akun?{' '}
-            <Link to="/register" className="font-bold text-primary-500 hover:text-primary-600 transition-colors underline underline-offset-4 decoration-primary-200 hover:decoration-primary-400">
-              Daftar sekarang
-            </Link>
+            Belum punya akun? Hubungi <span className="font-bold text-primary-500">Administrator</span> untuk registrasi.
           </p>
         </div>
 
@@ -147,39 +159,16 @@ export default function LoginPage() {
         <div className="absolute bottom-28 left-20 w-12 h-12 rounded-full border-2 border-secondary-300/30 pointer-events-none" />
 
         <div className="relative z-10 text-center max-w-lg animate-fade-up-delay">
-          {/* Glassmorphism Logo Card */}
-          <div className="w-72 h-72 mx-auto mb-10 rounded-[2rem] bg-white-00 shadow-[0_8px_40px_rgba(0,118,210,0.1)] border border-white-100/80 flex items-center justify-center animate-float">
-            <img src="/smart_exam.png" alt="SmartExam" className="w-44 h-44 object-contain drop-shadow-md" />
+          {/* Lottie Illustration */}
+          <div className="w-80 h-80 mx-auto mb-8">
+            {lottieData && lottieInstance.View}
           </div>
 
-          <h2 className="text-[1.75rem] font-extrabold text-black-900 leading-snug">
-            Ujian jadi lebih mudah<br />dan terorganisir
-          </h2>
-          <p className="text-sm text-white-500 mt-4 leading-relaxed max-w-sm mx-auto">
-            Buat ujian, kelola peserta, dan pantau hasil — semuanya dalam satu platform.
-          </p>
-
-          {/* Feature pills */}
-          <div className="flex flex-wrap justify-center gap-3 mt-8">
-            {['Buat Ujian', 'Kelola Peserta', 'Pantau Hasil'].map((feature) => (
-              <span
-                key={feature}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white-00/80 backdrop-blur-sm text-xs font-semibold text-primary-600 shadow-sm border border-primary-100/50"
-              >
-                <svg className="w-3.5 h-3.5 text-primary-500" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                </svg>
-                {feature}
-              </span>
-            ))}
-          </div>
-
-          {/* Dots indicator */}
-          <div className="flex justify-center gap-2.5 mt-9">
-            <span className="w-2.5 h-2.5 rounded-full bg-white-300/50 transition-all" />
-            <span className="w-8 h-2.5 rounded-full bg-primary-500 animate-glow-pulse" />
-            <span className="w-2.5 h-2.5 rounded-full bg-white-300/50 transition-all" />
-          </div>
+          <SlideCarousel slides={[
+            { title: 'Ujian jadi lebih mudah\ndan terorganisir', desc: 'Buat ujian, kelola peserta, dan pantau hasil — semuanya dalam satu platform.' },
+            { title: 'Mudah digunakan\nuntuk siapa saja', desc: 'Antarmuka intuitif yang dirancang untuk guru, dosen, dan pengelola ujian.' },
+            { title: 'Aman dan\nterpercaya', desc: 'Data ujian terenkripsi dan tersimpan aman di server kami.' },
+          ]} />
         </div>
       </div>
     </div>
