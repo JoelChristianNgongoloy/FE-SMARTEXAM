@@ -1,42 +1,47 @@
 import { useAuthStore } from '@/stores/auth.store';
-import { faChartLine, faClipboardList, faUsers } from '@fortawesome/free-solid-svg-icons';
+import { cn } from '@/lib/utils';
 import Badge from '@/components/shared/Badge';
 import PageHeader from '@/components/shared/PageHeader';
 import StatCard from '@/components/shared/StatCard';
+import ProgressBar from '@/components/shared/Progress_bar';
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  Legend,
+} from 'recharts';
 
-const ROLE_LABELS = { admin: 'Administrator', teacher: 'Guru', student: 'Siswa' } as const;
-const ROLE_BADGE_STYLES = {
-  admin: { background: 'bg-secondary-50', textColor: 'text-secondary-600', border: 'border-secondary-100' },
-  teacher: { background: 'bg-success-50', textColor: 'text-success-700', border: 'border-success-100' },
-  student: { background: 'bg-primary-50', textColor: 'text-primary-600', border: 'border-primary-100' },
-} as const;
-const STAT_ICONS = [faUsers, faClipboardList, faChartLine] as const;
+import {
+  STATS_BY_ROLE,
+  MONTHLY_PERFORMANCE,
+  EXAM_CATEGORIES,
+  RECENT_ACTIVITY,
+  LEADERBOARD,
+  ROLE_LABELS,
+  ROLE_BADGE_STYLES,
+  STATUS_STYLES,
+} from '@/data/dashboard.data';
 
-const STATS_BY_ROLE = {
-  admin: [
-    { label: 'Total Pengguna', value: '256', helperText: 'Naik 12% dibanding bulan lalu' },
-    { label: 'Total Ujian', value: '48', helperText: '8 ujian baru siap diterbitkan' },
-    { label: 'Ujian Aktif', value: '12', helperText: '3 di antaranya berjalan saat ini' },
-  ],
-  teacher: [
-    { label: 'Ujian Dibuat', value: '15', helperText: '2 draft perlu dipublikasikan' },
-    { label: 'Bank Soal', value: '230', helperText: '18 soal baru minggu ini' },
-    { label: 'Peserta Aktif', value: '180', helperText: '74 siswa aktif hari ini' },
-  ],
-  student: [
-    { label: 'Ujian Tersedia', value: '5', helperText: '2 ujian berakhir dalam 24 jam' },
-    { label: 'Ujian Selesai', value: '8', helperText: '1 hasil baru sudah dipublikasikan' },
-    { label: 'Rata-rata Nilai', value: '85', helperText: 'Target kelulusan kelas: 78' },
-  ],
-} as const;
+// ---------------------------------------------------------------------------
 
 export default function DashboardPage() {
   const user = useAuthStore((s) => s.user);
   const role = user?.role ?? 'student';
   const stats = STATS_BY_ROLE[role];
+  const chartData = MONTHLY_PERFORMANCE[role];
+  const categoryData = EXAM_CATEGORIES[role];
+  const activityData = RECENT_ACTIVITY[role];
 
   return (
     <div className="space-y-6">
+      {/* Header */}
       <PageHeader
         title="Dashboard"
         description={`Selamat datang kembali, ${user?.name ?? 'User'}!`}
@@ -49,16 +54,198 @@ export default function DashboardPage() {
         }
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {stats.map((stat, index) => (
+      {/* Stat cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {stats.map((stat) => (
           <StatCard
             key={stat.label}
             label={stat.label}
             value={stat.value}
             helperText={stat.helperText}
-            icon={STAT_ICONS[index]}
+            icon={stat.icon}
+            accent={
+              stat.trend ? (
+                <span className={cn('text-xs font-semibold', stat.trend.positive ? 'text-success-600' : 'text-error-600')}>
+                  {stat.trend.value} dari periode sebelumnya
+                </span>
+              ) : undefined
+            }
           />
         ))}
+      </div>
+
+      {/* Charts row */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        {/* Area chart — 2/3 */}
+        <div className="lg:col-span-2 rounded-2xl border border-white-100 bg-white-00 p-6 shadow-sm">
+          <h2 className="text-base font-semibold text-black-900 mb-1">
+            {role === 'student' ? 'Perkembangan Nilaimu' : 'Rata-rata Nilai Bulanan'}
+          </h2>
+          <p className="text-xs text-white-400 mb-4">12 bulan terakhir</p>
+          <ResponsiveContainer width="100%" height={260}>
+            <AreaChart data={chartData} margin={{ top: 5, right: 10, left: -15, bottom: 0 }}>
+              <defs>
+                <linearGradient id="gradNilai" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="var(--color-primary-500)" stopOpacity={0.25} />
+                  <stop offset="95%" stopColor="var(--color-primary-500)" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-white-100)" />
+              <XAxis dataKey="month" tick={{ fontSize: 11, fill: 'var(--color-white-400)' }} axisLine={false} tickLine={false} />
+              <YAxis domain={[60, 100]} tick={{ fontSize: 11, fill: 'var(--color-white-400)' }} axisLine={false} tickLine={false} />
+              <Tooltip
+                contentStyle={{ borderRadius: 12, border: '1px solid var(--color-white-100)', fontSize: 12, boxShadow: '0 4px 12px rgba(0,0,0,.08)' }}
+                labelStyle={{ fontWeight: 600 }}
+              />
+              <Area type="monotone" dataKey="nilai" stroke="var(--color-primary-500)" strokeWidth={2} fillOpacity={1} fill="url(#gradNilai)" name="Nilai" />
+              <Area type="monotone" dataKey="target" stroke="var(--color-warning-400)" strokeWidth={2} strokeDasharray="6 3" fill="none" name="Target" />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
+
+        {/* Donut chart — 1/3 */}
+        <div className="rounded-2xl border border-white-100 bg-white-00 p-6 shadow-sm flex flex-col">
+          <h2 className="text-base font-semibold text-black-900 mb-1">
+            {role === 'student' ? 'Status Ujian' : 'Distribusi Mata Pelajaran'}
+          </h2>
+          <p className="text-xs text-white-400 mb-4">
+            {role === 'student' ? 'Berdasarkan hasil' : 'Berdasarkan jumlah ujian'}
+          </p>
+          <div className="flex-1 min-h-[200px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={categoryData}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={55}
+                  outerRadius={80}
+                  paddingAngle={3}
+                  dataKey="value"
+                  stroke="none"
+                >
+                  {categoryData.map((entry, i) => (
+                    <Cell key={i} fill={entry.color} />
+                  ))}
+                </Pie>
+                <Tooltip
+                  contentStyle={{ borderRadius: 12, border: '1px solid var(--color-white-100)', fontSize: 12, boxShadow: '0 4px 12px rgba(0,0,0,.08)' }}
+                  formatter={(value, name) => [`${value} ujian`, name]}
+                />
+                <Legend
+                  iconType="circle"
+                  iconSize={8}
+                  formatter={(value) => <span className="text-xs text-white-500 ml-1">{value}</span>}
+                />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom row: activity table + leaderboard / schedule */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        {/* Activity table — 2/3 */}
+        <div className="lg:col-span-2 rounded-2xl border border-white-100 bg-white-00 shadow-sm overflow-hidden">
+          <div className="px-6 pt-5 pb-3">
+            <h2 className="text-base font-semibold text-black-900">
+              {role === 'student' ? 'Ujian Terbaru' : 'Aktivitas Terkini'}
+            </h2>
+            <p className="text-xs text-white-400 mt-0.5">5 data terakhir</p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="min-w-full text-sm">
+              <thead>
+                <tr className="border-y border-white-100 bg-white-50 text-xs uppercase tracking-wide text-white-400">
+                  <th className="py-2.5 px-6 text-left font-semibold">Judul</th>
+                  <th className="py-2.5 px-6 text-left font-semibold">Mata Pelajaran</th>
+                  <th className="py-2.5 px-6 text-left font-semibold">Tanggal</th>
+                  <th className="py-2.5 px-6 text-left font-semibold">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {activityData.map((row) => (
+                  <tr key={row.id} className="border-b border-white-50 hover:bg-white-50 transition-colors">
+                    <td className="py-3 px-6 font-medium text-black-900">{row.title}</td>
+                    <td className="py-3 px-6 text-white-500">{row.subject}</td>
+                    <td className="py-3 px-6 text-white-500">{row.date}</td>
+                    <td className="py-3 px-6">
+                      <span className={cn('inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold', STATUS_STYLES[row.status])}>
+                        {row.statusLabel}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Right panel — 1/3 */}
+        <div className="rounded-2xl border border-white-100 bg-white-00 p-6 shadow-sm">
+          {role === 'student' ? (
+            // Student: progress summary
+            <>
+              <h2 className="text-base font-semibold text-black-900 mb-1">Progres Belajar</h2>
+              <p className="text-xs text-white-400 mb-5">Semester berjalan</p>
+              <div className="space-y-5">
+                <div>
+                  <div className="flex justify-between text-xs mb-1.5">
+                    <span className="font-medium text-black-800">Ujian Selesai</span>
+                    <span className="text-white-400">8 / 12</span>
+                  </div>
+                  <ProgressBar progress={67} />
+                </div>
+                <div>
+                  <div className="flex justify-between text-xs mb-1.5">
+                    <span className="font-medium text-black-800">Rata-rata Nilai</span>
+                    <span className="text-white-400">85 / 100</span>
+                  </div>
+                  <ProgressBar progress={85} />
+                </div>
+                <div>
+                  <div className="flex justify-between text-xs mb-1.5">
+                    <span className="font-medium text-black-800">Kehadiran Ujian</span>
+                    <span className="text-white-400">8 / 8</span>
+                  </div>
+                  <ProgressBar progress={100} />
+                </div>
+                <div>
+                  <div className="flex justify-between text-xs mb-1.5">
+                    <span className="font-medium text-black-800">Target Tuntas</span>
+                    <span className="text-white-400">6 / 8 lulus</span>
+                  </div>
+                  <ProgressBar progress={75} />
+                </div>
+              </div>
+            </>
+          ) : (
+            // Admin & Teacher: leaderboard
+            <>
+              <h2 className="text-base font-semibold text-black-900 mb-1">Peringkat Siswa</h2>
+              <p className="text-xs text-white-400 mb-5">Top 5 berdasarkan rata-rata nilai</p>
+              <div className="space-y-3">
+                {LEADERBOARD.map((entry) => (
+                  <div key={entry.rank} className="flex items-center gap-3">
+                    <span className={cn(
+                      'flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold',
+                      entry.rank <= 3
+                        ? 'bg-secondary-100 text-secondary-700'
+                        : 'bg-white-100 text-white-500',
+                    )}>
+                      {entry.rank}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-black-900 truncate">{entry.name}</p>
+                      <p className="text-[11px] text-white-400">{entry.exams} ujian</p>
+                    </div>
+                    <span className="text-sm font-bold text-primary-600">{entry.score}</span>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

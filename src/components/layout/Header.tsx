@@ -5,7 +5,6 @@ import { faBell, faChevronDown, faChevronRight, faHouse, faMagnifyingGlass } fro
 import { useAuthStore } from '@/stores/auth.store';
 import { SIDEBAR_MENU, isMenuGroup } from '@/lib/rbac';
 import Badge from '@/components/shared/Badge';
-import TextInput from '@/components/shared/Text_input';
 
 // ---------------------------------------------------------------------------
 // Avatar — DiceBear identicon (GitHub-style geometric pattern)
@@ -108,12 +107,15 @@ export default function Header() {
 
         {/* Center: Search bar */}
         <div className="flex-1 flex justify-center px-4">
-          <div className="w-full max-w-md">
-            <TextInput
+          <div className="relative w-full max-w-md">
+            <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-white-300">
+              <FontAwesomeIcon icon={faMagnifyingGlass} className="h-3.5 w-3.5" />
+            </span>
+            <input
+              type="text"
               placeholder="Cari menu, halaman, atau fitur..."
               aria-label="Cari menu, halaman, atau fitur"
-              leftIcon={<FontAwesomeIcon icon={faMagnifyingGlass} className="h-3.5 w-3.5" />}
-              className="h-9 border-white-100 bg-white-50 text-sm placeholder:text-white-300 focus:border-primary-300 focus:ring-primary-100"
+              className="w-full h-9 rounded-lg border border-white-100 bg-white-50 pl-9 pr-4 text-sm text-black-800 placeholder:text-white-300 transition-all focus:border-primary-300 focus:outline-none focus:ring-2 focus:ring-primary-100"
             />
           </div>
         </div>
