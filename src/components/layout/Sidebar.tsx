@@ -1,113 +1,165 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { Link, useLocation, useNavigate } from '@tanstack/react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { 
-  faHouse, 
-  faLayerGroup, 
-  faChevronDown, 
-  faChevronUp, 
-  faAnglesLeft, 
-  faAnglesRight 
+import {
+  faChevronDown,
+  faChevronUp,
+  faAnglesLeft,
+  faAnglesRight,
+  faArrowRightFromBracket,
 } from '@fortawesome/free-solid-svg-icons';
+import { useAuthStore } from '@/stores/auth.store';
+import { SIDEBAR_MENU, isMenuGroup } from '@/lib/rbac';
+import type { SidebarItem, MenuGroup, MenuItem } from '@/lib/rbac';
 
 export default function Sidebar() {
   const [isExpanded, setIsExpanded] = useState(true);
-  const [isServicesOpen, setIsServicesOpen] = useState(true);
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+  const user = useAuthStore((s) => s.user);
+  const logout = useAuthStore((s) => s.logout);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const currentPath = location.pathname;
+  const role = user?.role;
+
+  // Filter menu berdasarkan role user
+  const visibleMenu = SIDEBAR_MENU.filter((item) => role && item.roles.includes(role));
+
+  const toggleGroup = (label: string) => {
+    if (!isExpanded) setIsExpanded(true);
+    setOpenGroups((prev) => ({ ...prev, [label]: !prev[label] }));
+  };
+
+  const isActive = (path: string) => currentPath === path;
+  const isGroupActive = (group: MenuGroup) => group.children.some((c) => currentPath === c.path);
+
+  const renderMenuItem = (item: MenuItem) => {
+    const active = isActive(item.path);
+    return (
+      <li key={item.path} className="px-3">
+        <Link
+          to={item.path}
+          className={`flex items-center gap-3 py-2.5 px-3 rounded-lg transition-colors ${
+            active
+              ? 'bg-primary-50 text-primary-500 font-semibold border-l-[3px] border-primary-500'
+              : 'text-white-500 hover:bg-white-100 hover:text-black-900'
+          } ${!isExpanded ? 'justify-center' : ''}`}
+        >
+          <FontAwesomeIcon icon={item.icon} className="w-[18px] h-[18px] flex-shrink-0" />
+          {isExpanded && <span className="text-sm whitespace-nowrap">{item.label}</span>}
+        </Link>
+      </li>
+    );
+  };
+
+  const renderMenuGroup = (group: MenuGroup) => {
+    const visibleChildren = group.children.filter((c) => role && c.roles.includes(role));
+    if (visibleChildren.length === 0) return null;
+
+    const isOpen = openGroups[group.label] ?? isGroupActive(group);
+    const groupActive = isGroupActive(group);
+
+    return (
+      <li key={group.label} className="px-3">
+        <button
+          type="button"
+          onClick={() => toggleGroup(group.label)}
+          className={`w-full flex items-center py-2.5 px-3 rounded-lg transition-colors ${
+            groupActive ? 'text-primary-500' : 'text-white-500 hover:text-black-900 hover:bg-white-100'
+          } ${!isExpanded ? 'justify-center' : 'justify-between'}`}
+        >
+          <div className="flex items-center gap-3">
+            <FontAwesomeIcon icon={group.icon} className={`w-[18px] h-[18px] flex-shrink-0 ${groupActive ? 'text-primary-500' : 'text-white-400'}`} />
+            {isExpanded && <span className="text-sm font-medium whitespace-nowrap">{group.label}</span>}
+          </div>
+          {isExpanded && (
+            <FontAwesomeIcon icon={isOpen ? faChevronUp : faChevronDown} className="w-3 h-3 text-white-400" />
+          )}
+        </button>
+
+        {isExpanded && isOpen && (
+          <ul className="mt-1 mb-2 space-y-0.5">
+            {visibleChildren.map((child) => {
+              const active = isActive(child.path);
+              return (
+                <li key={child.path} className="pl-10 relative">
+                  <div className="absolute left-[26px] top-0 bottom-0 w-[2px] bg-white-200" />
+                  <Link
+                    to={child.path}
+                    className={`block py-2 px-3 text-sm rounded-md transition-colors ${
+                      active ? 'text-primary-500 font-medium bg-primary-50' : 'text-white-500 hover:text-black-900'
+                    }`}
+                  >
+                    {child.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </li>
+    );
+  };
+
+  const renderItem = (item: SidebarItem) =>
+    isMenuGroup(item) ? renderMenuGroup(item) : renderMenuItem(item);
 
   return (
-    <aside 
-      className={`bg-white border-r border-gray-100 min-h-screen flex flex-col transition-all duration-300 ease-in-out ${
+    <aside
+      className={`relative bg-white-00 border-r border-white-100 h-full flex flex-col transition-all duration-300 ease-in-out flex-shrink-0 ${
         isExpanded ? 'w-64' : 'w-20'
       }`}
     >
-      <div className={`flex items-center h-16 border-b border-gray-50 px-4 ${isExpanded ? 'justify-between' : 'justify-center'}`}>
-        
-        {/* Logo Placeholder */}
+      {/* Toggle button — on the border line */}
+      <button
+        type="button"
+        onClick={() => setIsExpanded(!isExpanded)}
+        className="absolute top-4 -right-3 z-10 w-6 h-6 rounded-full bg-white-00 border border-white-200 shadow-sm flex items-center justify-center text-primary-500 hover:text-primary-800 hover:border-primary-300 transition-colors focus:outline-none"
+        title={isExpanded ? 'Tutup Sidebar' : 'Buka Sidebar'}
+      >
+        <FontAwesomeIcon icon={isExpanded ? faAnglesLeft : faAnglesRight} className="w-3 h-3" />
+      </button>
+
+      {/* Header */}
+      <div className="flex items-center justify-center h-14 border-b border-white-100 px-4">
         {isExpanded ? (
-          <div className="w-32 h-6 bg-gray-200 bg-opacity-50 rounded" style={{
-            backgroundImage: 'repeating-linear-gradient(45deg, #e5e7eb 25%, transparent 25%, transparent 75%, #e5e7eb 75%, #e5e7eb)',
-            backgroundPosition: '0 0, 10px 10px',
-            backgroundSize: '20px 20px'
-          }}></div>
+          <img src="/smart_exam.svg" alt="SmartExam" className="h-8" />
         ) : (
-          <div className="w-8 h-8 bg-gray-200 bg-opacity-50 rounded-md" style={{
-            backgroundImage: 'repeating-linear-gradient(45deg, #e5e7eb 25%, transparent 25%, transparent 75%, #e5e7eb 75%, #e5e7eb)',
-            backgroundPosition: '0 0, 10px 10px',
-            backgroundSize: '20px 20px'
-          }}></div>
+          <img src="/smart_exam.png" alt="SmartExam" className="w-8 h-8 object-contain" />
         )}
-
-        <button 
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="text-[#0070F3] hover:text-blue-800 transition-colors focus:outline-none"
-          title={isExpanded ? "Collapse Sidebar" : "Expand Sidebar"}
-        >
-          <FontAwesomeIcon icon={isExpanded ? faAnglesLeft : faAnglesRight} className="w-4 h-4" />
-        </button>
       </div>
 
-      {/* --- MENU ITEMS --- */}
-      <div className="flex-1 overflow-y-auto py-4">
-        <ul className="space-y-2">
-          
-          <li className="px-3">
-            <a 
-              href="#" 
-              className={`flex items-center space-x-3 py-2.5 px-3 rounded-md transition-colors ${
-                isExpanded 
-                  ? 'bg-[#F0F7FF] text-[#0070F3] border-l-4 border-[#0070F3]' 
-                  : 'bg-[#F0F7FF] text-[#0070F3] justify-center mx-auto w-10 h-10 border-l-4 border-[#0070F3] pl-2' // Disesuaikan saat collapsed
-              }`}
-            >
-              <FontAwesomeIcon icon={faHouse} className="w-5 h-5 flex-shrink-0" />
-              {isExpanded && <span className="font-semibold text-sm whitespace-nowrap">Home</span>}
-            </a>
-          </li>
-
-          <li className="px-3">
-            <button 
-              onClick={() => {
-                setIsExpanded(true);
-                setIsServicesOpen(!isServicesOpen);
-              }}
-              className={`w-full flex items-center py-2.5 px-3 rounded-md text-gray-500 hover:text-gray-900 transition-colors ${
-                !isExpanded ? 'justify-center mx-auto w-10 h-10' : 'justify-between'
-              }`}
-            >
-              <div className="flex items-center space-x-3">
-                <FontAwesomeIcon icon={faLayerGroup} className="w-5 h-5 flex-shrink-0 text-gray-400" />
-                {isExpanded && <span className="font-semibold text-sm whitespace-nowrap">Services</span>}
-              </div>
-              {isExpanded && (
-                <FontAwesomeIcon 
-                  icon={isServicesOpen ? faChevronUp : faChevronDown} 
-                  className="w-3 h-3 text-gray-400" 
-                />
-              )}
-            </button>
-
-            {isExpanded && isServicesOpen && (
-              <ul className="mt-1 mb-4 space-y-1">
-                {[1, 2, 3, 4, 5, 6].map((item) => (
-                  <li key={item} className="pl-12 relative">
-                    <div className="absolute left-6 top-0 bottom-0 w-[2px] bg-gray-200"></div>
-                    
-                    <a 
-                      href="#" 
-                      className={`block py-2 text-sm transition-colors ${
-                        item === 1 ? 'text-[#0070F3] font-medium bg-blue-50/50 -ml-4 pl-4 rounded-r-md' : 'text-gray-500 hover:text-gray-900'
-                      }`}
-                    >
-                      Placeholder
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-
+      {/* Menu */}
+      <nav className="flex-1 overflow-y-auto py-4">
+        <ul className="space-y-1">
+          {visibleMenu.map(renderItem)}
         </ul>
-      </div>
+      </nav>
 
+      {/* Footer: user info + logout */}
+      <div className="border-t border-white-100 flex items-center h-14 px-4">
+        <div className={`flex items-center w-full ${isExpanded ? 'gap-3' : 'justify-center'}`}>
+          <div className="w-9 h-9 rounded-full bg-primary-100 flex items-center justify-center text-primary-600 font-bold text-sm flex-shrink-0">
+            {user?.name?.charAt(0).toUpperCase() ?? 'U'}
+          </div>
+          {isExpanded && (
+            <>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-semibold text-black-900 truncate">{user?.name}</p>
+                <p className="text-xs text-white-400 capitalize">{user?.role}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => { logout(); navigate({ to: '/login' }); }}
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-white-400 hover:text-error-500 hover:bg-error-50 transition-colors flex-shrink-0"
+                title="Logout"
+              >
+                <FontAwesomeIcon icon={faArrowRightFromBracket} className="w-4 h-4" />
+              </button>
+            </>
+          )}
+        </div>
+      </div>
     </aside>
   );
 }

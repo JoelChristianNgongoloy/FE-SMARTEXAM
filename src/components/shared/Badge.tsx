@@ -1,10 +1,21 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import { cn } from "@/lib/utils";
 
-function Badge(badge: { textSize: string; background: string; textColor: string; border: string; text: string; icon: any }) {
+interface BadgeProps {
+  background: string;
+  textColor: string;
+  border: string;
+  text: string;
+  icon?: IconDefinition;
+  className?: string;
+}
+
+function Badge({ background, textColor, border, text, icon, className }: BadgeProps) {
   return (
-    <span className={"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full " + badge.textSize + " font-semibold border" + badge.background + badge.textColor + badge.border}>
-      <FontAwesomeIcon icon={badge.icon} /> 
-      {badge.text}
+    <span className={cn("inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border", background, textColor, border, className)}>
+      {icon ? <FontAwesomeIcon icon={icon} /> : null}
+      {text}
     </span>
   );
 }
