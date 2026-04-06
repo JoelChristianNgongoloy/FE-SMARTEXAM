@@ -1,10 +1,13 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-interface User {
+export type Role = 'admin' | 'teacher' | 'student';
+
+export interface User {
   id: string;
   name: string;
   email: string;
+  role: Role;
   avatarUrl?: string;
 }
 
@@ -14,11 +17,12 @@ interface AuthState {
   isAuthenticated: boolean;
   login: (user: User, token: string) => void;
   logout: () => void;
+  hasRole: (...roles: Role[]) => boolean;
 }
 
 export const useAuthStore = create<AuthState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       user: null,
       accessToken: null,
       isAuthenticated: false,
@@ -32,9 +36,14 @@ export const useAuthStore = create<AuthState>()(
         localStorage.removeItem('access_token');
         set({ user: null, accessToken: null, isAuthenticated: false });
       },
+
+      hasRole: (...roles) => {
+        const { user } = get();
+        return !!user && roles.includes(user.role);
+      },
     }),
     {
-      name: 'smartedu-auth',
+      name: 'smartexam-auth',
       partialize: (state) => ({
         user: state.user,
         accessToken: state.accessToken,
