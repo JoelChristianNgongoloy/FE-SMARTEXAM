@@ -1,7 +1,7 @@
-import React from "react";
 import type { ReactNode } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowDown, faArrowUp } from "@fortawesome/free-solid-svg-icons";
+import { cn } from "@/lib/utils";
 
 // --- TYPES ---
 export interface TableColumn<T> {
@@ -23,6 +23,7 @@ export interface TableProps<T> {
   emptyMessage?: string | ReactNode;
   loading?: boolean;
   getRowId?: (item: T) => string | number;
+  className?: string;
 }
 
 // --- MAIN COMPONENT ---
@@ -37,6 +38,7 @@ export default function Table<T>({
   emptyMessage = "No Data Yet.",
   loading = false,
   getRowId,
+  className,
 }: TableProps<T>) {
 
   const getItemId = (item: T, index: number): string | number => {
@@ -67,8 +69,7 @@ export default function Table<T>({
         onClick={() => handleSort(column.key)}
       >
         <span>{column.header}</span>
-        {/* Ikon Sort dari FontAwesome dengan warna Smart Edu */}
-        <span className={`text-[10px] transition-transform duration-200 ${isSorted ? "text-primary-500" : "text-primary-300 group-hover:text-primary-500"}`}>
+        <span className={cn("text-[10px] transition-transform duration-200", isSorted ? "text-primary-500" : "text-primary-300 group-hover:text-primary-500")}>
           {isSorted && sortDirection === "asc" ? (
             <FontAwesomeIcon icon={faArrowUp} />
           ) : (
@@ -80,12 +81,9 @@ export default function Table<T>({
   };
 
   return (
-    // Wrapper: Sudut melengkung, background putih, border abu terang
-    <div className="w-full bg-white-00 rounded-xl border border-white-100 overflow-hidden shadow-sm">
+    <div className={cn("w-full bg-white-00 rounded-xl border border-white-100 overflow-hidden shadow-sm", className)}>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm border-collapse">
-          
-          {/* Header Tabel: Background biru sangat muda (primary-50), Teks Biru (primary-500) */}
           <thead className="bg-primary-50 text-primary-500 font-semibold border-b border-white-100">
             <tr>
               {columns.map((column) => (
@@ -105,10 +103,8 @@ export default function Table<T>({
             </tr>
           </thead>
 
-          {/* Body Tabel */}
           <tbody className="divide-y divide-white-100">
             {loading ? (
-              // --- STATE LOADING ---
               <tr>
                 <td colSpan={columns.length + (actions ? 1 : 0)} className="px-6 py-16 text-center text-white-400">
                   <div className="flex flex-col items-center justify-center gap-3">
@@ -121,20 +117,17 @@ export default function Table<T>({
                 </td>
               </tr>
             ) : data.length === 0 ? (
-              // --- STATE KOSONG ---
               <tr>
                 <td colSpan={columns.length + (actions ? 1 : 0)} className="px-6 py-16 text-center text-white-400 font-medium">
                   {emptyMessage}
                 </td>
               </tr>
             ) : (
-              // --- STATE ADA DATA ---
               data.map((item, index) => (
                 <tr
                   key={getItemId(item, index)}
                   onClick={() => onRowClick?.(item)}
-                  // Efek hover baris tabel pakai warna primary-50 dengan opacity
-                  className={`transition-colors ${onRowClick ? "cursor-pointer" : ""} hover:bg-primary-50/50`}
+                  className={cn("transition-colors hover:bg-primary-50/50", onRowClick && "cursor-pointer")}
                 >
                   {columns.map((column) => (
                     <td key={column.key} className="px-6 py-4 align-middle text-black-700">

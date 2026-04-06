@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
+import { cn } from "@/lib/utils";
 
 interface TabItem {
   label: string;
@@ -11,6 +12,7 @@ interface TabsProps {
   defaultActive?: string;
   variant?: "horizontal" | "vertical";
   onChange?: (key: string) => void;
+  className?: string;
 }
 
 export default function Tabs({
@@ -18,6 +20,7 @@ export default function Tabs({
   defaultActive,
   variant = "horizontal",
   onChange,
+  className,
 }: TabsProps) {
   const [active, setActive] = useState(defaultActive || tabs[0]?.key);
   const [indicatorWidth, setIndicatorWidth] = useState(0);
@@ -26,12 +29,11 @@ export default function Tabs({
 
   const handleChange = (key: string) => {
     const tab = tabs.find((t) => t.key === key);
-    if (tab?.disabled) return; // Jangan ubah jika tab disabled
+    if (tab?.disabled) return;
     setActive(key);
     onChange?.(key);
   };
 
-  // Update indicator position and width based on active tab
   useEffect(() => {
     const activeButton = tabRefs.current[active];
     if (activeButton) {
@@ -40,14 +42,9 @@ export default function Tabs({
     }
   }, [active, tabs]);
 
-  /* =========================
-     HORIZONTAL STYLE
-  ========================= */
   if (variant === "horizontal") {
     return (
-      <div className="w-[420px] border border-dashed border-purple-400 rounded-xl p-6">
-        
-        {/* Header */}
+      <div className={cn("w-[420px] border border-dashed border-purple-400 rounded-xl p-6", className)}>
         <div className="relative flex gap-8 border-b border-[#E5E7EB]">
           {tabs.map((tab) => (
             <button
@@ -57,19 +54,19 @@ export default function Tabs({
               key={tab.key}
               onClick={() => handleChange(tab.key)}
               disabled={tab.disabled}
-              className={`pb-3 text-[14px] font-medium transition-all duration-200 ${
+              className={cn(
+                "pb-3 text-[14px] font-medium transition-all duration-200",
                 tab.disabled
                   ? "text-[#D1D5DB] cursor-not-allowed"
                   : active === tab.key
-                  ? "text-[#2563EB]"
-                  : "text-[#9CA3AF]"
-              }`}
+                    ? "text-[#2563EB]"
+                    : "text-[#9CA3AF]",
+              )}
             >
               {tab.label}
             </button>
           ))}
 
-          {/* Indicator - Dynamic Width */}
           <span
             className="absolute bottom-0 h-[2px] bg-[#2563EB] transition-all duration-300"
             style={{
@@ -79,7 +76,6 @@ export default function Tabs({
           />
         </div>
 
-        {/* Content */}
         <div className="mt-6 text-[14px] text-[#6B7280]">
           Active: {active}
         </div>
@@ -87,26 +83,22 @@ export default function Tabs({
     );
   }
 
-  /* =========================
-     VERTICAL STYLE
-  ========================= */
   return (
-    <div className="flex w-[260px] border border-dashed border-purple-400 rounded-xl p-6 gap-4">
-      
-      {/* Sidebar */}
+    <div className={cn("flex w-[260px] border border-dashed border-purple-400 rounded-xl p-6 gap-4", className)}>
       <div className="flex flex-col gap-2 w-[120px]">
         {tabs.map((tab) => (
           <button
             key={tab.key}
             onClick={() => handleChange(tab.key)}
             disabled={tab.disabled}
-            className={`relative text-left px-3 py-2 text-[14px] font-medium rounded-md transition-all duration-200 ${
+            className={cn(
+              "relative text-left px-3 py-2 text-[14px] font-medium rounded-md transition-all duration-200",
               tab.disabled
                 ? "text-[#D1D5DB] cursor-not-allowed"
                 : active === tab.key
-                ? "bg-[#F3F4F6] text-[#2563EB]"
-                : "text-[#9CA3AF]"
-            }`}
+                  ? "bg-[#F3F4F6] text-[#2563EB]"
+                  : "text-[#9CA3AF]",
+            )}
           >
             {tab.label}
 
@@ -117,10 +109,8 @@ export default function Tabs({
         ))}
       </div>
 
-      {/* Divider */}
       <div className="w-[1px] bg-[#E5E7EB]" />
 
-      {/* Content */}
       <div className="flex-1 text-[14px] text-[#6B7280]">
         Active: {active}
       </div>

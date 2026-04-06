@@ -1,19 +1,21 @@
 import React, { useState, useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBookmark, faChevronDown, faChevronUp } from '@fortawesome/free-solid-svg-icons';
+import { cn } from '@/lib/utils';
 
 interface AccordionProps {
   title: string;
   children: React.ReactNode;
   defaultOpen?: boolean;
+  className?: string;
 }
 
-const Accordion: React.FC<AccordionProps> = ({ title, children, defaultOpen = false }) => {
+const Accordion: React.FC<AccordionProps> = ({ title, children, defaultOpen = false, className }) => {
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const contentRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="w-full max-w-2xl mb-3 font-sans">
+    <div className={cn("w-full max-w-2xl mb-3 font-sans", className)}>
       <div className="overflow-hidden rounded-[24px] bg-[#F8F9FA] transition-all duration-300">
         {/* Header / Trigger */}
         <button
@@ -21,22 +23,20 @@ const Accordion: React.FC<AccordionProps> = ({ title, children, defaultOpen = fa
           className="flex w-full items-center justify-between px-6 py-5 outline-none hover:bg-[#F1F3F5] transition-colors"
         >
           <div className="flex items-center gap-3">
-            {/* Ikon Bookmark Sesuai Gambar */}
             <div className="flex items-center justify-center text-gray-400">
               <FontAwesomeIcon icon={faBookmark} className="text-sm" />
             </div>
-            <span className={`text-sm font-semibold tracking-tight ${isOpen ? 'text-gray-900' : 'text-gray-500'}`}>
+            <span className={cn("text-sm font-semibold tracking-tight", isOpen ? "text-gray-900" : "text-gray-500")}>
               {title}
             </span>
           </div>
 
-          {/* Ikon Panah */}
           <div className="text-gray-400 text-xs">
             <FontAwesomeIcon icon={isOpen ? faChevronUp : faChevronDown} />
           </div>
         </button>
 
-        {/* Content Area dengan Animasi Slide */}
+        {/* Content Area */}
         <div
           ref={contentRef}
           style={{

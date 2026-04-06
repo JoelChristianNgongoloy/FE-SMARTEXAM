@@ -1,10 +1,11 @@
-import React, { useState, type HTMLAttributes } from 'react';
+import { useState, type HTMLAttributes } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faChevronLeft, 
   faChevronRight, 
   faChevronDown 
 } from '@fortawesome/free-solid-svg-icons';
+import { cn } from '@/lib/utils';
 
 export interface DatePickerProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect'> {
   selectedDate?: Date;
@@ -19,45 +20,36 @@ const MONTHS_FULL = [
   'July', 'August', 'September', 'October', 'November', 'December'
 ];
 
+const themeMap = {
+  primary: {
+    text: "text-primary-500",
+    bg: "bg-primary-500",
+    soft: "bg-primary-50 text-primary-500",
+    hover: "hover:bg-primary-50",
+  },
+  secondary: {
+    text: "text-secondary-500",
+    bg: "bg-secondary-500",
+    soft: "bg-secondary-50 text-secondary-500",
+    hover: "hover:bg-secondary-50",
+  },
+} as const;
+
 export default function DatePicker({
   selectedDate,
   onSelect,
   variant = 'primary',
-  className = '',
+  className,
   ...rest
 }: DatePickerProps) {
-  // --- States ---
   const [viewDate, setViewDate] = useState(selectedDate || new Date());
   const [isYearPickerOpen, setIsYearPickerOpen] = useState(false);
   const [expandedYear, setExpandedYear] = useState<number>(viewDate.getFullYear());
 
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
+  const theme = themeMap[variant];
 
-  // --- Styles Logic (Following your Button style) ---
-  const containerBase = "w-80 bg-white rounded-[32px] p-6 shadow-2xl border border-white-200 select-none transition-all duration-300 ease-in-out";
-  
-  const getThemeColor = () => {
-    const themes = {
-      primary: {
-        text: "text-primary-500",
-        bg: "bg-primary-500",
-        soft: "bg-primary-50 text-primary-500",
-        hover: "hover:bg-primary-50"
-      },
-      secondary: {
-        text: "text-secondary-500",
-        bg: "bg-secondary-500",
-        soft: "bg-secondary-50 text-secondary-500",
-        hover: "hover:bg-secondary-50"
-      }
-    };
-    return themes[variant];
-  };
-
-  const theme = getThemeColor();
-
-  // --- Calendar Logic ---
   const firstDayOfMonth = new Date(year, month, 1).getDay();
   const startingDay = firstDayOfMonth === 0 ? 6 : firstDayOfMonth - 1;
   const daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -78,22 +70,22 @@ export default function DatePicker({
   const years = Array.from({ length: 11 }, (_, i) => 2022 + i);
 
   return (
-    <div className={`${containerBase} ${className}`} {...rest}>
+    <div className={cn("w-80 bg-white rounded-[32px] p-6 shadow-2xl border border-white-200 select-none transition-all duration-300 ease-in-out", className)} {...rest}>
       
       {/* HEADER SECTION */}
       <div className="flex items-center justify-between mb-4">
         <button 
           type="button"
           onClick={() => setIsYearPickerOpen(!isYearPickerOpen)}
-          className={`
-            flex items-center gap-3 font-semibold px-4 py-2 rounded-full transition-all duration-200
-            ${isYearPickerOpen ? `${theme.bg} text-white shadow-md` : "text-black-700 hover:bg-white-100"}
-          `}
+          className={cn(
+            "flex items-center gap-3 font-semibold px-4 py-2 rounded-full transition-all duration-200",
+            isYearPickerOpen ? `${theme.bg} text-white shadow-md` : "text-black-700 hover:bg-white-100",
+          )}
         >
           {MONTHS_FULL[month]} {year}
           <FontAwesomeIcon 
             icon={faChevronDown} 
-            className={`text-[10px] transition-transform duration-300 ${isYearPickerOpen ? "rotate-180" : ""}`} 
+            className={cn("text-[10px] transition-transform duration-300", isYearPickerOpen && "rotate-180")} 
           />
         </button>
 
@@ -143,10 +135,10 @@ export default function DatePicker({
                     key={dayNum}
                     type="button"
                     onClick={() => onSelect?.(new Date(year, month, dayNum))}
-                    className={`
-                      h-10 w-10 mx-auto flex items-center justify-center rounded-full text-[14px] transition-all duration-200
-                      ${isSelected ? `${theme.bg} text-white font-bold` : `text-black-900 ${theme.hover}`}
-                    `}
+                    className={cn(
+                      "h-10 w-10 mx-auto flex items-center justify-center rounded-full text-[14px] transition-all duration-200",
+                      isSelected ? `${theme.bg} text-white font-bold` : `text-black-900 ${theme.hover}`,
+                    )}
                   >
                     {dayNum}
                   </button>
@@ -161,15 +153,15 @@ export default function DatePicker({
                 <button
                   type="button"
                   onClick={() => setExpandedYear(expandedYear === y ? 0 : y)}
-                  className={`
-                    w-full flex items-center justify-between py-3 px-3 rounded-xl transition-colors
-                    ${y === year ? `${theme.text} font-bold` : "text-black-700 font-medium hover:bg-white-50"}
-                  `}
+                  className={cn(
+                    "w-full flex items-center justify-between py-3 px-3 rounded-xl transition-colors",
+                    y === year ? `${theme.text} font-bold` : "text-black-700 font-medium hover:bg-white-50",
+                  )}
                 >
                   {y}
                   <FontAwesomeIcon 
                     icon={faChevronDown} 
-                    className={`text-[10px] opacity-40 transition-transform duration-200 ${expandedYear === y ? "rotate-180" : ""}`} 
+                    className={cn("text-[10px] opacity-40 transition-transform duration-200", expandedYear === y && "rotate-180")} 
                   />
                 </button>
                 
@@ -180,10 +172,10 @@ export default function DatePicker({
                         key={m}
                         type="button"
                         onClick={() => handleSelectMonthYear(index, y)}
-                        className={`
-                          py-3 rounded-2xl text-sm font-medium transition-all
-                          ${(month === index && year === y) ? theme.soft : "text-white-500 hover:bg-white-50"}
-                        `}
+                        className={cn(
+                          "py-3 rounded-2xl text-sm font-medium transition-all",
+                          month === index && year === y ? theme.soft : "text-white-500 hover:bg-white-50",
+                        )}
                       >
                         {m}
                       </button>
@@ -202,14 +194,14 @@ export default function DatePicker({
           <button 
             type="button"
             onClick={() => onSelect?.(undefined)} 
-            className={`${theme.text} font-semibold text-sm hover:opacity-70 transition-opacity`}
+            className={cn(theme.text, "font-semibold text-sm hover:opacity-70 transition-opacity")}
           >
             Clear
           </button>
           <button 
             type="button"
             onClick={handleToday} 
-            className={`${theme.soft} px-6 py-2 rounded-full font-bold text-sm hover:brightness-95 transition-all`}
+            className={cn(theme.soft, "px-6 py-2 rounded-full font-bold text-sm hover:brightness-95 transition-all")}
           >
             Today
           </button>

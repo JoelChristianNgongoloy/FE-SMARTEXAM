@@ -1,20 +1,38 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faXmark } from "@fortawesome/free-solid-svg-icons";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import { cn } from "@/lib/utils";
 
-function Card(card: any) {
+interface CardProps {
+  icon: IconDefinition;
+  title: string;
+  description: string;
+  labelIcon: IconDefinition;
+  label: string;
+  subtitle: string;
+  text: string;
+  cancelText: string;
+  submitText: string;
+  onClose?: () => void;
+  onCancel?: () => void;
+  onSubmit?: () => void;
+  className?: string;
+}
+
+function Card({ icon, title, description, labelIcon, label, subtitle, text, cancelText, submitText, onClose, onCancel, onSubmit, className }: CardProps) {
     return (
-        <div className="w-fit max-w-md bg-white rounded-2xl shadow-lg overflow-hidden animate-fadeIn" id="card">
+        <div className={cn("w-fit max-w-md bg-white rounded-2xl shadow-lg overflow-hidden animate-fadeIn", className)} id="card">
             <div className="flex justify-between items-start p-4 border-b gap-3">
                 <div className="flex gap-3 flex-1">
                     <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold shrink-0">
-                        <FontAwesomeIcon icon={card.icon} />
+                        <FontAwesomeIcon icon={icon} />
                     </div>
                     <div>
-                        <div className="font-semibold text-sm break-words">{card.title}</div>
-                        <div className="text-xs text-gray-500 break-words">{card.description}</div>
+                        <div className="font-semibold text-sm break-words">{title}</div>
+                        <div className="text-xs text-gray-500 break-words">{description}</div>
                     </div>
                 </div>
-                <div onClick={card.onClose} className="text-gray-400 hover:text-gray-600 shrink-0">
+                <div onClick={onClose} className="text-gray-400 hover:text-gray-600 shrink-0 cursor-pointer">
                     <FontAwesomeIcon icon={faXmark} />
                 </div>
             </div>
@@ -22,21 +40,23 @@ function Card(card: any) {
             <div className="p-4">
                 <div className="w-20 h-20 rounded-full bg-gray-200 mb-3"></div>
 
-                <div className="inline-block bg-blue-100 text-blue-600 text-xs px-3 py-1 rounded-full mb-3"><FontAwesomeIcon icon={card.labelIcon} /> {card.label}</div>
+                <div className="inline-block bg-blue-100 text-blue-600 text-xs px-3 py-1 rounded-full mb-3">
+                    <FontAwesomeIcon icon={labelIcon} /> {label}
+                </div>
 
-                <div className="font-semibold mb-1 break-words">{card.subtitle} <FontAwesomeIcon icon={faArrowRight} /></div>
+                <div className="font-semibold mb-1 break-words">{subtitle} <FontAwesomeIcon icon={faArrowRight} /></div>
 
                 <div className="text-sm text-gray-600 break-words leading-relaxed">
-                    {card.text}
+                    {text}
                 </div>
             </div>
 
             <div className="flex flex-wrap justify-between gap-2 p-4 border-t">
-                <button className="px-4 py-2 rounded-full bg-gray-200 text-gray-600" onClick={card.onCancel}>
-                    {card.cancelText}
+                <button className="px-4 py-2 rounded-full bg-gray-200 text-gray-600" onClick={onCancel}>
+                    {cancelText}
                 </button>
-                <button className="px-4 py-2 rounded-full bg-blue-600 text-white" onClick={card.onSubmit}>
-                    {card.submitText}
+                <button className="px-4 py-2 rounded-full bg-blue-600 text-white" onClick={onSubmit}>
+                    {submitText}
                 </button>
             </div>
         </div>

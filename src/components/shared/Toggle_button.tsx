@@ -1,5 +1,5 @@
-import React from 'react'
 import type { InputHTMLAttributes } from "react"
+import { cn } from "@/lib/utils";
 
 export interface Toggle_button_props extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
     label?: string;
@@ -7,12 +7,12 @@ export interface Toggle_button_props extends Omit<InputHTMLAttributes<HTMLInputE
 
 export default function Toggle_button ({
     label,
-    className = '',
+    className,
     disabled = false,
     ...rest
 }: Toggle_button_props) {
     return (
-        <label className={`inline-flex items-center ${disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'} ${className}`}>
+        <label className={cn("inline-flex items-center", disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer", className)}>
       <div className="relative">
         <input
           type="checkbox"
@@ -21,19 +21,13 @@ export default function Toggle_button ({
           {...rest}
         />
         
-        <div className={`
-          block w-12 h-7 rounded-full transition-colors duration-200 ease-in-out
-          bg-white-200 peer-checked:bg-primary-500
-        `}></div>
+        <div className="block w-12 h-7 rounded-full transition-colors duration-200 ease-in-out bg-white-200 peer-checked:bg-primary-500" />
         
-        <div className={`
-          absolute left-1 top-1 bg-white-00 w-5 h-5 rounded-full transition-transform duration-200 ease-in-out
-          peer-checked:translate-x-5 shadow-sm
-        `}></div>
+        <div className="absolute left-1 top-1 bg-white-00 w-5 h-5 rounded-full transition-transform duration-200 ease-in-out peer-checked:translate-x-5 shadow-sm" />
       </div>
 
       {label && (
-        <span className={`ml-3 text-sm font-medium ${disabled ? 'text-white-400' : 'text-black-900'}`}>
+        <span className={cn("ml-3 text-sm font-medium", disabled ? "text-white-400" : "text-black-900")}>
           {label}
         </span>
       )}
