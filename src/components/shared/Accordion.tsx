@@ -16,22 +16,22 @@ const Accordion: React.FC<AccordionProps> = ({ title, children, defaultOpen = fa
 
   return (
     <div className={cn("w-full max-w-2xl mb-3 font-sans", className)}>
-      <div className="overflow-hidden rounded-[24px] bg-[#F8F9FA] transition-all duration-300">
+        <div className="overflow-hidden rounded-[24px] bg-white-00 transition-all duration-300">
         {/* Header / Trigger */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="flex w-full items-center justify-between px-6 py-5 outline-none hover:bg-[#F1F3F5] transition-colors"
+          className="flex w-full items-center justify-between px-6 py-5 outline-none hover:bg-white-100 transition-colors"
         >
           <div className="flex items-center gap-3">
-            <div className="flex items-center justify-center text-gray-400">
+            <div className="flex items-center justify-center text-white-400">
               <FontAwesomeIcon icon={faBookmark} className="text-sm" />
             </div>
-            <span className={cn("text-sm font-semibold tracking-tight", isOpen ? "text-gray-900" : "text-gray-500")}>
+            <span className={cn("text-sm font-semibold tracking-tight", isOpen ? "text-black-900" : "text-white-500")}>
               {title}
             </span>
           </div>
 
-          <div className="text-gray-400 text-xs">
+          <div className="text-white-400 text-xs">
             <FontAwesomeIcon icon={isOpen ? faChevronUp : faChevronDown} />
           </div>
         </button>
@@ -46,7 +46,7 @@ const Accordion: React.FC<AccordionProps> = ({ title, children, defaultOpen = fa
           className="transition-all duration-500 ease-in-out"
         >
           <div className="px-14 pb-6 pt-0">
-            <div className="text-sm text-gray-500 leading-relaxed">
+            <div className="text-sm text-white-500 leading-relaxed">
               {children}
             </div>
           </div>

@@ -44,8 +44,8 @@ export default function Tabs({
 
   if (variant === "horizontal") {
     return (
-      <div className={cn("w-[420px] border border-dashed border-purple-400 rounded-xl p-6", className)}>
-        <div className="relative flex gap-8 border-b border-[#E5E7EB]">
+      <div className={cn("w-[420px] rounded-xl p-6", className)}>
+        <div className="relative flex gap-8 border-b border-white-100">
           {tabs.map((tab) => (
             <button
               ref={(el) => {
@@ -57,10 +57,10 @@ export default function Tabs({
               className={cn(
                 "pb-3 text-[14px] font-medium transition-all duration-200",
                 tab.disabled
-                  ? "text-[#D1D5DB] cursor-not-allowed"
+                  ? "text-white-300 cursor-not-allowed"
                   : active === tab.key
-                    ? "text-[#2563EB]"
-                    : "text-[#9CA3AF]",
+                    ? "text-primary-500"
+                    : "text-white-400",
               )}
             >
               {tab.label}
@@ -68,7 +68,7 @@ export default function Tabs({
           ))}
 
           <span
-            className="absolute bottom-0 h-[2px] bg-[#2563EB] transition-all duration-300"
+            className="absolute bottom-0 h-[2px] bg-primary-500 transition-all duration-300"
             style={{
               width: `${indicatorWidth}px`,
               left: `${indicatorLeft}px`,
@@ -76,7 +76,7 @@ export default function Tabs({
           />
         </div>
 
-        <div className="mt-6 text-[14px] text-[#6B7280]">
+        <div className="mt-6 text-[14px] text-white-500">
           Active: {active}
         </div>
       </div>
@@ -84,7 +84,7 @@ export default function Tabs({
   }
 
   return (
-    <div className={cn("flex w-[260px] border border-dashed border-purple-400 rounded-xl p-6 gap-4", className)}>
+    <div className={cn("flex w-[260px] rounded-xl p-6 gap-4", className)}>
       <div className="flex flex-col gap-2 w-[120px]">
         {tabs.map((tab) => (
           <button
@@ -94,24 +94,24 @@ export default function Tabs({
             className={cn(
               "relative text-left px-3 py-2 text-[14px] font-medium rounded-md transition-all duration-200",
               tab.disabled
-                ? "text-[#D1D5DB] cursor-not-allowed"
+                ? "text-white-300 cursor-not-allowed"
                 : active === tab.key
-                  ? "bg-[#F3F4F6] text-[#2563EB]"
-                  : "text-[#9CA3AF]",
+                  ? "bg-white-100 text-primary-500"
+                  : "text-white-400",
             )}
           >
             {tab.label}
 
             {active === tab.key && !tab.disabled && (
-              <span className="absolute right-0 top-0 h-full w-[2px] bg-[#2563EB]" />
+              <span className="absolute right-0 top-0 h-full w-[2px] bg-primary-500" />
             )}
           </button>
         ))}
       </div>
 
-      <div className="w-[1px] bg-[#E5E7EB]" />
+      <div className="w-[1px] bg-white-100" />
 
-      <div className="flex-1 text-[14px] text-[#6B7280]">
+      <div className="flex-1 text-[14px] text-white-500">
         Active: {active}
       </div>
     </div>

@@ -46,7 +46,7 @@ export default function TextInput({
           className="block text-sm font-semibold text-black-900 mb-2"
         >
           {label}
-          {required && <span className="text-red-500 ml-1">*</span>}
+          {required && <span className="text-error-500 ml-1">*</span>}
         </label>
       )}
 
@@ -57,7 +57,7 @@ export default function TextInput({
         className={cn(
           "w-full px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ease-in-out focus:outline-none",
           themeStyles[variant][appearance],
-          errorMessage && "border-red-500 focus:ring-red-100",
+          errorMessage && "border-error-500 focus:ring-error-100",
           disabled
             ? "bg-white-100 text-white-400 border border-white-200 cursor-not-allowed"
             : "cursor-text",
@@ -67,7 +67,7 @@ export default function TextInput({
       />
 
       {errorMessage && (
-        <p className="text-xs font-medium text-red-500 mt-1.5">
+        <p className="text-xs font-medium text-error-500 mt-1.5">
           {errorMessage}
         </p>
       )}

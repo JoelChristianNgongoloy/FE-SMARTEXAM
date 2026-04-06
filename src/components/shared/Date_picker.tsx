@@ -70,7 +70,7 @@ export default function DatePicker({
   const years = Array.from({ length: 11 }, (_, i) => 2022 + i);
 
   return (
-    <div className={cn("w-80 bg-white rounded-[32px] p-6 shadow-2xl border border-white-200 select-none transition-all duration-300 ease-in-out", className)} {...rest}>
+    <div className={cn("w-80 bg-white-00 rounded-[32px] p-6 shadow-2xl border border-white-200 select-none transition-all duration-300 ease-in-out", className)} {...rest}>
       
       {/* HEADER SECTION */}
       <div className="flex items-center justify-between mb-4">
@@ -137,7 +137,7 @@ export default function DatePicker({
                     onClick={() => onSelect?.(new Date(year, month, dayNum))}
                     className={cn(
                       "h-10 w-10 mx-auto flex items-center justify-center rounded-full text-[14px] transition-all duration-200",
-                      isSelected ? `${theme.bg} text-white font-bold` : `text-black-900 ${theme.hover}`,
+                      isSelected ? `${theme.bg} text-white-00 font-bold` : `text-black-900 ${theme.hover}`,
                     )}
                   >
                     {dayNum}

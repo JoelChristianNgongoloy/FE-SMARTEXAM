@@ -20,7 +20,7 @@ export default function DashboardPage() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="bg-white rounded-xl border border-white-100 p-6 shadow-sm"
+            className="bg-white-00 rounded-xl border border-white-100 p-6 shadow-sm"
           >
             <p className="text-sm text-white-500">{stat.label}</p>
             <p className="text-3xl font-bold text-black-900 mt-2">{stat.value}</p>

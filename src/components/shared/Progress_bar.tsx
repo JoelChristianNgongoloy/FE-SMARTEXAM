@@ -19,7 +19,7 @@ export default function ProgressBar({
   return (
     <div className={cn("w-full flex flex-col", className)} {...rest}>
       {label && (
-        <div className="text-xs font-semibold text-blank-700 mb-2">{label}</div>
+        <div className="text-xs font-semibold text-black-700 mb-2">{label}</div>
       )}
       
       <div className="flex items-center gap-4 w-full">

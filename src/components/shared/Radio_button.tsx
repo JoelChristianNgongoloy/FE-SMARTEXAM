@@ -26,11 +26,11 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
             disabled={disabled}
             className={cn(
               "peer appearance-none w-5 h-5 rounded-full border-2 transition-all duration-200",
-              "bg-white checked:bg-blue-600 checked:border-blue-600",
-              "hover:border-blue-400 hover:bg-blue-50",
-              "focus:outline-none focus:ring-4 focus:ring-blue-100",
-              "disabled:bg-gray-100 disabled:border-gray-300",
-              error ? "border-red-500" : "border-gray-300",
+              "bg-white-00 checked:bg-primary-600 checked:border-primary-600",
+              "hover:border-primary-400 hover:bg-primary-50",
+              "focus:outline-none focus:ring-4 focus:ring-primary-100",
+              "disabled:bg-white-100 disabled:border-white-300",
+              error ? "border-error-500" : "border-white-300",
               className,
             )}
           />
@@ -43,17 +43,17 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
               {icon && (
                 <FontAwesomeIcon 
                   icon={icon} 
-                  className={cn("text-sm", disabled ? "text-gray-400" : "text-blue-600")} 
+                  className={cn("text-sm", disabled ? "text-white-400" : "text-primary-600")} 
                 />
               )}
               {label && (
-                <span className={cn("text-sm font-medium", disabled ? "text-gray-400" : "text-gray-900")}>
+                <span className={cn("text-sm font-medium", disabled ? "text-white-400" : "text-black-900")}>
                   {label}
                 </span>
               )}
             </div>
             {helperText && (
-              <span className={cn("text-xs mt-0.5", disabled ? "text-gray-300" : "text-gray-500")}>
+              <span className={cn("text-xs mt-0.5", disabled ? "text-white-300" : "text-white-500")}>
                 {helperText}
               </span>
             )}

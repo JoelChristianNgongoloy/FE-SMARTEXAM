@@ -14,14 +14,14 @@ export interface TagProps {
 const variantStyle: Record<TagVariant, string> = {
   outline: "bg-transparent text-primary-500 border border-primary-500",
   soft: "bg-primary-50 text-primary-500 border border-transparent",
-  solid: "bg-primary-500 text-white border border-primary-500",
+  solid: "bg-primary-500 text-white-00 border border-primary-500",
   disabled: "bg-white-200 text-white-400 border border-transparent cursor-not-allowed",
 };
 
 const closeStyle: Record<TagVariant, string> = {
   outline: "border border-primary-500 text-primary-500 hover:bg-primary-50",
   soft: "border border-primary-400 text-primary-500 hover:bg-primary-100",
-  solid: "border border-white text-white hover:bg-white/20",
+  solid: "border border-white-00 text-white-00 hover:bg-white-00/20",
   disabled: "border border-white-300 text-white-400 cursor-not-allowed",
 };
 

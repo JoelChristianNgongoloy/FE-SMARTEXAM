@@ -5,7 +5,7 @@ import Footer from '@/components/layout/Footer';
 
 export default function AuthenticatedLayout() {
   return (
-    <div className="flex min-h-screen bg-[#F8F9FA] font-sans">
+    <div className="flex min-h-screen bg-white-00 font-sans">
       <Sidebar />
 
       <div className="flex flex-col flex-1 min-w-0">

@@ -74,34 +74,34 @@ const SelectField: FC<SelectFieldProps> = ({
   const triggerBase = "w-full flex items-center justify-between transition-all duration-200 rounded-[32px] cursor-pointer outline-none";
 
   const getTriggerStyles = () => {
-    if (disabled) return cn(triggerBase, "opacity-50 cursor-not-allowed bg-gray-100 text-gray-400");
+    if (disabled) return cn(triggerBase, "opacity-50 cursor-not-allowed bg-white-100 text-white-400");
 
     if (variant === 'inline') {
       return cn(
         triggerBase,
         isOpen
-          ? "bg-[#F8F9FA] border-b-2 border-blue-500 rounded-b-[32px] shadow-sm"
-          : "bg-[#F8F9FA] border-b-2 border-transparent hover:bg-[#F1F3F5]",
+          ? "bg-white-00 border-b-2 border-primary-500 rounded-b-[32px] shadow-sm"
+          : "bg-white-00 border-b-2 border-transparent hover:bg-white-100",
       );
     }
 
     return cn(
       triggerBase,
-      "border bg-white",
+      "border bg-white-00",
       error
-        ? "border-red-500"
+        ? "border-error-500"
         : success
-          ? "border-green-500"
+          ? "border-success-500"
           : isOpen
-            ? "border-blue-500 ring-4 ring-blue-50"
-            : "border-gray-200 hover:border-gray-300",
+            ? "border-primary-500 ring-4 ring-primary-0"
+            : "border-white-200 hover:border-white-300",
     );
   };
 
   return (
     <div className={cn("flex flex-col w-full max-w-sm gap-1.5 font-sans", className)} ref={containerRef}>
-      <label className={cn(sizeStyles[size].label, "font-medium text-gray-600 ml-1.5")}>
-        {label} {required && <span className="text-red-500">*</span>}
+      <label className={cn(sizeStyles[size].label, "font-medium text-black-600 ml-1.5")}>
+        {label} {required && <span className="text-error-500">*</span>}
       </label>
 
       <div className="relative">
@@ -112,26 +112,26 @@ const SelectField: FC<SelectFieldProps> = ({
           className={cn(
             getTriggerStyles(),
             sizeStyles[size].trigger,
-            !selectedOption && variant === 'outline' && "text-gray-400",
-            !selectedOption && variant === 'inline' && !isOpen && "text-gray-500",
+            !selectedOption && variant === 'outline' && "text-white-400",
+            !selectedOption && variant === 'inline' && !isOpen && "text-white-500",
           )}
         >
           <span className="truncate">{selectedOption ? selectedOption.label : placeholder}</span>
           <FontAwesomeIcon 
             icon={faChevronDown} 
-            className={cn("w-3.5 h-3.5 text-gray-400 transition-transform duration-300", isOpen && "rotate-180 text-blue-500")} 
+            className={cn("w-3.5 h-3.5 text-white-400 transition-transform duration-300", isOpen && "rotate-180 text-primary-500")} 
           />
         </button>
 
         {isOpen && !disabled && (
-          <div className={cn("absolute z-50 w-full bg-white border border-gray-100 rounded-[24px] shadow-2xl animate-in fade-in zoom-in-95", sizeStyles[size].dropdown, sizeStyles[size].dropdownP)}>
+          <div className={cn("absolute z-50 w-full bg-white-00 border border-white-100 rounded-[24px] shadow-2xl animate-in fade-in zoom-in-95", sizeStyles[size].dropdown, sizeStyles[size].dropdownP)}>
             <div className="relative mb-3">
-              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
+              <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-white-400">
                 <FontAwesomeIcon icon={faSearch} size="sm" />
               </div>
               <input
                 type="text"
-                className={cn("w-full pl-11 pr-4 text-sm bg-gray-50 border border-gray-100 rounded-[18px] focus:outline-none focus:border-blue-300 focus:bg-white transition-all", sizeStyles[size].searchP)}
+                className={cn("w-full pl-11 pr-4 text-sm bg-white-00 border border-white-100 rounded-[18px] focus:outline-none focus:border-primary-300 focus:bg-white-00 transition-all", sizeStyles[size].searchP)}
                 placeholder="Cari..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -151,22 +151,22 @@ const SelectField: FC<SelectFieldProps> = ({
                     }}
                     className={cn(
                       "flex flex-col px-4 py-3 cursor-pointer rounded-xl transition-colors",
-                      value === option.value ? "bg-blue-50" : "hover:bg-gray-50",
+                      value === option.value ? "bg-primary-50" : "hover:bg-white-00",
                     )}
                   >
                     <div className="flex items-center justify-between">
-                      <span className={cn("text-sm", value === option.value ? "font-bold text-blue-600" : "text-gray-700")}>
+                      <span className={cn("text-sm", value === option.value ? "font-bold text-primary-600" : "text-black-700")}>
                         {option.label}
                       </span>
-                      {value === option.value && <FontAwesomeIcon icon={faCheck} className="w-3.5 h-3.5 text-blue-600" />}
+                      {value === option.value && <FontAwesomeIcon icon={faCheck} className="w-3.5 h-3.5 text-primary-600" />}
                     </div>
                     {option.description && (
-                      <span className="text-[11px] text-gray-400 mt-1">{option.description}</span>
+                      <span className="text-[11px] text-white-400 mt-1">{option.description}</span>
                     )}
                   </div>
                 ))
               ) : (
-                <div className="px-4 py-8 text-xs text-center text-gray-400 italic">Data tidak ditemukan</div>
+                <div className="px-4 py-8 text-xs text-center text-white-400 italic">Data tidak ditemukan</div>
               )}
             </div>
           </div>
@@ -177,11 +177,11 @@ const SelectField: FC<SelectFieldProps> = ({
         <div className="flex items-start gap-2 px-1.5 mt-0.5">
           <FontAwesomeIcon 
             icon={error ? faExclamationCircle : faCircleCheck} 
-            className={cn("mt-1 text-xs", error ? "text-red-500" : success ? "text-green-500" : "text-gray-400")} 
+            className={cn("mt-1 text-xs", error ? "text-error-500" : success ? "text-success-500" : "text-white-400")} 
           />
           <div className="flex flex-col gap-0.5">
-             <span className={cn("text-xs font-semibold", error ? "text-red-500" : success ? "text-green-500" : "text-gray-600")}>Caption</span>
-             {hintText && <p className="text-[11px] text-gray-400 font-normal">{hintText}</p>}
+             <span className={cn("text-xs font-semibold", error ? "text-error-500" : success ? "text-success-500" : "text-black-600")}>Caption</span>
+             {hintText && <p className="text-[11px] text-white-400 font-normal">{hintText}</p>}
           </div>
         </div>
       )}
