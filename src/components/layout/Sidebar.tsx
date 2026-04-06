@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation } from '@tanstack/react-router';
+import { Link, useLocation, useNavigate } from '@tanstack/react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faChevronDown,
@@ -17,6 +17,7 @@ export default function Sidebar() {
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
+  const navigate = useNavigate();
   const location = useLocation();
   const currentPath = location.pathname;
   const role = user?.role;
@@ -148,7 +149,7 @@ export default function Sidebar() {
           )}
           <button
             type="button"
-            onClick={logout}
+            onClick={() => { logout(); navigate({ to: '/login' }); }}
             className="text-white-400 hover:text-error-500 transition-colors flex-shrink-0"
             title="Logout"
           >

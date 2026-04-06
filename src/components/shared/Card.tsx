@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faXmark } from "@fortawesome/free-solid-svg-icons";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { cn } from "@/lib/utils";
+import TextClamp from "@/components/shared/TextClamp";
 
 interface CardProps {
   icon: IconDefinition;
@@ -46,9 +47,7 @@ function Card({ icon, title, description, labelIcon, label, subtitle, text, canc
 
                 <div className="font-semibold mb-1 break-words">{subtitle} <FontAwesomeIcon icon={faArrowRight} /></div>
 
-                <div className="text-sm text-black-600 break-words leading-relaxed">
-                    {text}
-                </div>
+                <TextClamp text={text} maxLines={3} textClassName="text-sm text-black-600 leading-relaxed" />
             </div>
 
             <div className="flex flex-wrap justify-between gap-2 p-4 border-t">

@@ -1,10 +1,11 @@
-import { useId } from 'react';
+import { useId, useRef } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faBold, faItalic, faUnderline, 
   faListUl, faListOl, faLink, faImage, faExpand 
 } from '@fortawesome/free-solid-svg-icons';
 import { cn } from '@/lib/utils';
+import { useAutoResize } from '@/hooks/useAutoResize';
 
 interface RichTextEditorProps {
   label?: string;
@@ -31,6 +32,8 @@ const RichTextEditor = ({
   className, 
 }: RichTextEditorProps) => {
   const id = useId();
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const resize = useAutoResize(textareaRef, { minLines: 5, maxLines: 30, paddingY: 32 });
 
   return (
     <div className={cn("flex flex-col w-full gap-1.5 mb-6 text-left", className)}>
@@ -70,10 +73,12 @@ const RichTextEditor = ({
         </div>
 
         <textarea
+          ref={textareaRef}
           id={id}
-          className="p-4 min-h-37.5 outline-none text-black-800 resize-y placeholder:text-white-400"
+          className="p-4 min-h-37.5 outline-none text-black-800 resize-none placeholder:text-white-400"
           placeholder={placeholder || "Type here..."}
           defaultValue={value}
+          onInput={resize}
         />
       </div>
 

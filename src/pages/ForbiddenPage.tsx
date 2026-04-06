@@ -8,7 +8,7 @@ export default function ForbiddenPage() {
       <p className="mt-2 text-sm text-white-500 max-w-sm">
         Anda tidak memiliki izin untuk mengakses halaman ini. Hubungi Administrator jika ini adalah kesalahan.
       </p>
-      <Link to="/" className="mt-6 inline-flex items-center px-5 py-2.5 rounded-full bg-primary-500 text-white-00 text-sm font-semibold hover:bg-primary-600 transition-colors">
+      <Link to="/dashboard" className="mt-6 inline-flex items-center px-5 py-2.5 rounded-full bg-primary-500 text-white-00 text-sm font-semibold hover:bg-primary-600 transition-colors">
         Kembali ke Dashboard
       </Link>
     </div>

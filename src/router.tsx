@@ -1,7 +1,6 @@
 import { createRoute, createRouter, redirect } from '@tanstack/react-router';
 import { rootRoute } from './routes/__root';
 import { useAuthStore } from '@/stores/auth.store';
-import { canAccess } from '@/lib/rbac';
 import type { Role } from '@/stores/auth.store';
 
 // Layouts
@@ -60,7 +59,7 @@ const publicRoute = createRoute({
   beforeLoad: () => {
     const { isAuthenticated } = useAuthStore.getState();
     if (isAuthenticated) {
-      throw redirect({ to: '/' });
+      throw redirect({ to: '/dashboard' });
     }
   },
   component: PublicLayout,
@@ -72,8 +71,16 @@ const publicRoute = createRoute({
 
 // Protected — butuh login + role guard per route
 const protectedRoutes = [
+  // Root → redirect ke /dashboard
+  createRoute({
+    getParentRoute: () => authenticatedRoute,
+    path: '/',
+    beforeLoad: () => { throw redirect({ to: '/dashboard' }); },
+    component: DashboardPage,
+  }),
+
   // Dashboard — semua role
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/', component: DashboardPage }),
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/dashboard', component: DashboardPage }),
 
   // Forbidden — accessible by authenticated users
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/forbidden', component: ForbiddenPage }),

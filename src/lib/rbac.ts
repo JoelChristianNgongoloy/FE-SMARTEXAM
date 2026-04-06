@@ -79,7 +79,7 @@ export function isMenuGroup(item: SidebarItem): item is MenuGroup {
 
 export const SIDEBAR_MENU: SidebarItem[] = [
   // ── Dashboard — semua role ─────────────────────────────
-  { label: 'Dashboard', path: '/', icon: faHouse, roles: ['admin', 'teacher', 'student'] },
+  { label: 'Dashboard', path: '/dashboard', icon: faHouse, roles: ['admin', 'teacher', 'student'] },
 
   // ── Manajemen Ujian — admin & teacher ──────────────────
   {
@@ -132,7 +132,7 @@ export interface RoutePermission {
 
 export const ROUTE_PERMISSIONS: RoutePermission[] = [
   // Dashboard — semua
-  { path: '/', roles: ['admin', 'teacher', 'student'] },
+  { path: '/dashboard', roles: ['admin', 'teacher', 'student'] },
 
   // Manajemen Ujian
   { path: '/exams/question-bank', roles: ['admin', 'teacher'] },

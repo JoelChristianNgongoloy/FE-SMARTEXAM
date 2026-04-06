@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react';
 import Button from '@/components/shared/Buttons';
 import TextInput from '@/components/shared/Text_input';
 import SlideCarousel from '@/components/shared/SlideCarousel';
-import { authenticateUser, MOCK_CREDENTIALS } from '@/lib/rbac';
+import { authenticateUser } from '@/lib/rbac';
 
 const loginSchema = z.object({
   email: z.string().email('Email tidak valid'),
@@ -38,7 +38,6 @@ export default function LoginPage() {
   const {
     register,
     handleSubmit,
-    setValue,
     formState: { errors, isSubmitting },
   } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema),
@@ -52,7 +51,7 @@ export default function LoginPage() {
     }
     login(credential.user, credential.token);
     toast.success(`Login berhasil! Selamat datang, ${credential.user.name}.`);
-    navigate({ to: '/' });
+    navigate({ to: '/dashboard' });
   };
 
   return (
@@ -122,32 +121,6 @@ export default function LoginPage() {
           <p className="mt-10 text-center text-sm text-white-500">
             Belum punya akun? Hubungi <span className="font-bold text-primary-500">Administrator</span> untuk registrasi.
           </p>
-
-          {/* Demo Credentials */}
-          <div className="mt-8 rounded-xl border border-dashed border-white-200 bg-white-100/40 p-4">
-            <p className="text-xs font-bold text-white-500 mb-3 text-center uppercase tracking-wider">Demo Credentials</p>
-            <div className="space-y-2">
-              {MOCK_CREDENTIALS.map((cred) => (
-                <button
-                  key={cred.email}
-                  type="button"
-                  onClick={() => {
-                    setValue('email', cred.email);
-                    setValue('password', cred.password);
-                  }}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white-00 border border-white-200 hover:border-primary-300 hover:bg-primary-0 transition-colors text-left group"
-                >
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-black-900 truncate">{cred.email}</p>
-                    <p className="text-[11px] text-white-400">{cred.password}</p>
-                  </div>
-                  <span className="ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide bg-primary-50 text-primary-600 group-hover:bg-primary-100 transition-colors flex-shrink-0">
-                    {cred.user.role}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
         </div>
 
         {/* Footer */}
