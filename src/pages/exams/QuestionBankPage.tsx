@@ -1,10 +1,110 @@
+import { useMemo, useState } from 'react';
 import { useAuthStore } from '@/stores/auth.store';
-import { faClipboardList } from '@fortawesome/free-solid-svg-icons';
-import EmptyState from '@/components/shared/EmptyState';
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowsRotate, faPencil, faTrash } from "@fortawesome/free-solid-svg-icons";
 import PageHeader from '@/components/shared/PageHeader';
+import SelectField from '@/components/shared/Select_field';
+import TextInput from '@/components/shared/Text_input';
+import Buttons from '@/components/shared/Buttons';
+import type { TableColumn } from '@/components/shared/Table';
+import { questionBankData } from '@/data/banksoal.data';
+import Table from '@/components/shared/Table';
+
+interface BankSoal {
+  id: number;
+  soal: string;
+  tipe: string;
+  kategori: string;
+  kesulitan: string;
+}
 
 export default function QuestionBankPage() {
+  const [isEmpty] = useState(false);
+  const [sortField, setSortField] = useState<string>("id");
+  const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
+  
   const user = useAuthStore((s) => s.user);
+
+  const columns: TableColumn<BankSoal>[] = [
+    {
+      key: 'soal',
+      header: 'Soal',
+      render: (item) => <span>{item.soal}</span>,
+    },
+    {
+      key: 'tipe',
+      header: 'Tipe',
+      render: (item) => <span>{item.tipe}</span>,
+    },
+    {
+      key: 'kategori',
+      header: 'Kategori',
+      render: (item) => <span>{item.kategori}</span>,
+    },
+    {
+      key: 'kesulitan',
+      header: 'Kesulitan',
+      render: (item) => <span>{item.kesulitan}</span>,
+
+    },
+    {
+      key: 'aksi',
+      header: 'Aksi',
+      render: () => (
+        <div className="flex gap-2 justify-center">
+          <Buttons variant={"primary"}>
+            <span className="text-xs"><FontAwesomeIcon icon={faPencil} /></span>
+          </Buttons>
+          <Buttons variant={"danger"}>
+            <span className="text-xs"><FontAwesomeIcon icon={faTrash} /></span>
+          </Buttons>
+        </div>
+      )
+
+    }
+  ]
+
+  const dataBankSoal = useMemo(() => {
+    if (isEmpty) return [];
+
+    const dataCopy = [...questionBankData];
+
+    dataCopy.sort((a, b) => {
+      let aValue: any = '';
+      let bValue: any = '';
+
+      switch (sortField) {
+        case 'id':
+          aValue = typeof a.id === 'string' ? parseInt(a.id) : a.id;
+          bValue = typeof b.id === 'string' ? parseInt(b.id) : b.id;
+          break;
+        case 'soal':
+          aValue = a.soal.toLowerCase();
+          bValue = b.soal.toLowerCase();
+          break;
+        case 'tipe':
+          aValue = a.tipe.toLowerCase();
+          bValue = b.tipe.toLowerCase();
+          break;
+        case 'kategori':
+          aValue = a.kategori.toLowerCase();
+          bValue = b.kategori.toLowerCase();
+          break;
+        case 'kesulitan':
+          aValue = a.kesulitan.toLowerCase();
+          bValue = b.kesulitan.toLowerCase();
+          break;
+        default:
+          break;
+      }
+
+      if (aValue < bValue) return sortDir === 'asc' ? -1 : 1;
+      if (aValue > bValue) return sortDir === 'asc' ? 1 : -1;
+
+      return 0;
+    });
+    return dataCopy;
+  }, [isEmpty, sortField, sortDir]);
 
   return (
     <div className="space-y-6">
@@ -12,79 +112,49 @@ export default function QuestionBankPage() {
         title="Bank Soal"
         description={`Kelola kumpulan soal untuk berbagai ujian, ${user?.name}.`}
       />
-      {/* <EmptyState
-        icon={faClipboardList}
-        title="Bank soal belum diisi"
-        description="Nanti halaman ini dipakai untuk menyusun kategori, tingkat kesulitan, dan kumpulan soal yang bisa dipakai lintas ujian."
-      /> */}
-      <div className="rounded-2xl border border-white-100 bg-white p-8 text-center shadow-sm">
+      <div className="rounded-2xl border border-white-100 bg-white p-8 shadow-sm">
         <div className="bg-white p-4 rounded-xl shadow-sm mb-6">
           <div className="grid grid-cols-3 gap-4">
+        
+            <SelectField label='Pilih sesi ...' placeholder='Pilih sesi ...' options={[{ value: '1', label: 'Sesi 1' }, { value: '2', label: 'Sesi 2' }]} onChange={(v) => console.log(v)} />
 
-            <select className="rounded-lg px-3 py-2 text-sm w-full">
-              <option>Pilih sesi ...</option>
-            </select>
+            <SelectField label='Mata Kuliah' placeholder='Pilih mata kuliah ...' options={[{ value: 'matematika', label: 'Matematika' }, { value: 'fisika', label: 'Fisika' }]} onChange={(v) => console.log(v)} />
+            
+            <SelectField label='Pilih kategori soal ...' placeholder='Pilih kategori soal ...' options={[{ value: '1', label: 'Kategori 1' }, { value: '2', label: 'Kategori 2' }]} onChange={(v) => console.log(v)} />
+            
+            <SelectField label='Tes' placeholder='Seluruh Latihan' options={[{ value: '1', label: 'Seluruh Latihan' }, { value: '2', label: 'Tes' }, { value: '3', label: 'Tes' }]} onChange={(v) => console.log(v)} />
 
-            <select className="rounded-lg px-3 py-2 text-sm w-full">
-              <option>Latihan</option>
-            </select>
+            <SelectField label='Kesulitan' placeholder='Semua' options={[{ value: '1', label: 'Mudah' }, { value: '2', label: 'Sedang' }, { value: '3', label: 'Sulit' }]} onChange={(v) => console.log(v)} />
 
-            <select className="rounded-lg px-3 py-2 text-sm w-full">
-              <option>Pilih kategori soal ...</option>
-            </select>
+            <SelectField label='Tipe Jawaban' placeholder='Semua' options={[{ value: '1', label: 'Esai' }, { value: '2', label: 'Pilihan Ganda' }, { value: '3', label: 'Tugas' }]} onChange={(v) => console.log(v)} />
+            
+            <TextInput label='ID Soal' placeholder='Masukkan id soal ...' />
 
-            <select className="rounded-lg px-3 py-2 text-sm w-full">
-              <option>Seluruh Latihan</option>
-            </select>
-
-            <select className="rounded-lg px-3 py-2 text-sm w-full">
-              <option>Semua</option>
-            </select>
-
-            <select className="rounded-lg px-3 py-2 text-sm w-full">
-              <option>Semua</option>
-            </select>
-
-            <input type="text" placeholder="Masukkan id" className="rounded-lg px-3 py-2 text-sm w-full" />
-            <input type="text" placeholder="Masukkan deskripsi" className="rounded-lg px-3 py-2 text-sm w-full" />
+            <TextInput label='Deskripsi Soal' placeholder='Masukkan deskripsi soal ...' />
 
           </div>
 
           <div className="flex justify-end mt-4 gap-2">
-            <button className="text-gray-500">Atur Ulang</button>
-            <button className="bg-blue-100 text-blue-600 px-4 py-2 rounded-lg">
+            <Buttons variant={"neutral"} leftIcon={<span className="text-sm"><FontAwesomeIcon icon={faArrowsRotate} /></span>}>
+              Atur Ulang
+            </Buttons>
+            <Buttons variant={"primary"}>
               Filter
-            </button>
+            </Buttons>
           </div>
         </div>
 
         <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-          <table className="w-full text-sm">
-            <thead className="bg-blue-50 text-gray-600">
-              <tr>
-                <th className="p-3 text-left">Soal</th>
-                <th>Tipe</th>
-                <th>Kategori</th>
-                <th>Kesulitan</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr className="border-t">
-                <td className="p-3">
-                  In your own words, what does the phrase "B ..."
-                </td>
-                <td className="text-center">📄</td>
-                <td className="text-center">-</td>
-                <td className="text-center">1</td>
-                <td className="flex gap-2 justify-center py-2">
-                  <button className="text-blue-500">✏️</button>
-                  <button className="text-red-500">🗑️</button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+          <Table<BankSoal>
+            columns={columns}
+            data={dataBankSoal}
+            sortField={sortField}
+            sortDirection={sortDir}
+            onSortChange={(field, direction) => {
+              setSortField(field);
+              setSortDir(direction);
+            }}
+          />
         </div>
 
       </div>
