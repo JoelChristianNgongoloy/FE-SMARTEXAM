@@ -19,6 +19,7 @@ import UserListPage from '@/pages/users/UserListPage';
 import TeachersPage from '@/pages/users/TeachersPage';
 import ReportsPage from '@/pages/ReportsPage';
 import SettingsPage from '@/pages/SettingsPage';
+import CourseListPage from '@/pages/course/CourseListPage';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -96,6 +97,9 @@ const protectedRoutes = [
   // Manajemen Pengguna — admin only
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/users/list', component: UserListPage, beforeLoad: requireRole('admin') }),
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/users/teachers', component: TeachersPage, beforeLoad: requireRole('admin') }),
+
+  // Manajemen Mata Kuliah - admin only
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/course/list', component: CourseListPage, beforeLoad: requireRole('admin') }),
 
   // Laporan — admin & teacher
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/reports', component: ReportsPage, beforeLoad: requireRole('admin', 'teacher') }),
