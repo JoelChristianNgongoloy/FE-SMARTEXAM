@@ -25,6 +25,8 @@ import Checkbox from '@/components/shared/Check_box';
 import { cn } from '@/lib/utils';
 import type { Exercise } from '@/data/exammanage.data';
 import { DEFAULT_EXERCISES, ACTION_MENU_ITEMS } from '@/data/exammanage.data';
+import Tabs from '@/components/shared/Tabs';
+
 
 // ============================================================================
 // ACTION BUTTON COMPONENT
@@ -177,7 +179,7 @@ export default function ExamManagementPage() {
   };
 
   const isAllSelected = selectedIds.size > 0 && selectedIds.size === paginatedExercises.length;
-
+ 
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -203,6 +205,7 @@ export default function ExamManagementPage() {
             Hapus Hasil
           </ActionButton>
         </div>
+
 
         {/* Search Bar */}
         <div className="flex flex-col sm:flex-row gap-3">
