@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useAuthStore } from '@/stores/auth.store';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus, faArrowsRotate, faPencil, faTrash } from "@fortawesome/free-solid-svg-icons";
+import { faPlus, faArrowsRotate, faPencil, faTrash, faListCheck, faFilePen } from "@fortawesome/free-solid-svg-icons";
 import PageHeader from '@/components/shared/PageHeader';
 import SelectField from '@/components/shared/Select_field';
 import TextInput from '@/components/shared/Text_input';
@@ -34,7 +34,16 @@ export default function QuestionBankPage() {
     {
       key: 'tipe',
       header: 'Tipe',
-      render: (item) => <span>{item.tipe}</span>,
+      render: (item) => {
+        const tipeSoal = item.tipe.toLowerCase();
+        if (tipeSoal === 'esai') {
+          return <span><FontAwesomeIcon icon={faFilePen} /></span>;
+        } else if (tipeSoal === 'pilihan ganda') {
+          return <span><FontAwesomeIcon icon={faListCheck} /></span>;
+        } else {
+          return <span>{item.tipe}</span>;
+        }
+      },
     },
     {
       key: 'kategori',
