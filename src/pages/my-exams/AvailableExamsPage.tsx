@@ -8,14 +8,14 @@ import {
   faUsers, 
   faBookOpen, 
   faCode, 
-  faLaptopCode,
-  faCircleXmark // 🔥 1. Import ikon X dalam lingkaran
+  faLaptopCode
 } from '@fortawesome/free-solid-svg-icons';
 import TextInput from '@/components/shared/Text_input';
 import SelectField from '@/components/shared/Select_field';
 import Buttons from '@/components/shared/Buttons';
 import PageHeader from '@/components/shared/PageHeader';
 import Badge from '@/components/shared/Badge';
+import Tag from '@/components/shared/Tags';
 import { useNavigate } from "@tanstack/react-router";
 
 import { DUMMY_COURSES, CATEGORY_OPTIONS } from '@/data/available_exams.data';
@@ -58,9 +58,12 @@ export default function AvailableExamsPage() {
 
   const getBadgeProps = (type: string) => {
     switch(type) {
-      case 'Pemrograman': return { background: 'bg-success-50', textColor: 'text-success-700', border: 'border-success-200', icon: faCode };
-      case 'Projek': return { background: 'bg-primary-50', textColor: 'text-primary-600', border: 'border-primary-200', icon: faLaptopCode };
-      default: return { background: 'bg-white-50', textColor: 'text-black-700', border: 'border-white-200', icon: faBookOpen };
+      case 'Pemrograman': 
+        return { variant: 'success' as const, appearance: 'soft' as const, icon: faCode };
+      case 'Projek': 
+        return { variant: 'primary' as const, appearance: 'soft' as const, icon: faLaptopCode };
+      default: 
+        return { variant: 'neutral' as const, appearance: 'soft' as const, icon: faBookOpen };
     }
   };
 
@@ -105,19 +108,15 @@ export default function AvailableExamsPage() {
           </Buttons>
         </div>
 
-        {/* 🔥 3. BAGIAN HEADER DATA & FILTER YANG BARU */}
         <div className="flex flex-col gap-6 mb-8">
           
-          {/* Baris Pertama: Menampilkan Data + Garis + View Toggles */}
           <div className="flex items-center gap-4">
             <span className="text-sm font-medium text-white-500 whitespace-nowrap">
               Menampilkan {filteredCourses.length} data
             </span>
             
-            {/* Garis pemisah yang memanjang otomatis */}
             <div className="flex-1 h-px bg-white-200"></div>
             
-            {/* Toggles View Mode */}
             <div className="flex items-center bg-white-50 border border-white-200 rounded-full p-1 gap-1 shrink-0">
               <button
                 onClick={() => setViewMode('list')}
@@ -138,33 +137,23 @@ export default function AvailableExamsPage() {
             </div>
           </div>
 
-          {/* Baris Kedua: Deretan Badge Filter (Sesuai Gambar) */}
           {activeFilters.length > 0 && (
             <div className="flex items-center gap-3">
               <span className="text-sm font-medium text-white-400">Difilter berdasarkan :</span>
               <div className="flex flex-wrap gap-2">
                 {activeFilters.map(filter => (
-                  <div 
-                    key={filter.id} 
-                    // Style badge putih dengan border biru muda persis seperti desainmu
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-primary-500 bg-white-00 text-primary-600 text-xs shadow-sm"
-                  >
-                    <span>
-                      {filter.prefix} : <span className="font-bold">{filter.value}</span>
-                    </span>
-                    <button 
-                      onClick={() => removeFilter(filter.id)} 
-                      className="hover:text-primary-800 transition-colors flex items-center justify-center ml-1"
-                    >
-                      <FontAwesomeIcon icon={faCircleXmark} className="w-4 h-4" />
-                    </button>
-                  </div>
+                  <Tag
+                    key={filter.id}
+                    label={`${filter.prefix}: ${filter.value}`}
+                    variant="outline"
+                    onRemove={() => removeFilter(filter.id)}
+                    className="!py-1.5 !px-3 !text-xs shadow-sm bg-white-00 font-bold" 
+                  />
                 ))}
               </div>
             </div>
           )}
         </div>
-        {/* --- AKHIR BAGIAN FILTER BARU --- */}
 
         {filteredCourses.length === 0 ? (
           <div className="text-center py-12 border-2 border-dashed border-white-200 rounded-xl">
@@ -183,12 +172,12 @@ export default function AvailableExamsPage() {
                     <img src={course.avatarUrl} alt="Instructor" className="w-12 h-12 rounded-full bg-primary-50 border border-white-100 mb-4" />
                     <div className="mb-3 flex">
                       <Badge 
-                        background={badgeProps.background}
-                        textColor={badgeProps.textColor}
-                        border={badgeProps.border}
+                        variant={badgeProps.variant}
+                        appearance={badgeProps.appearance}
+                        size="sm"
                         text={course.type}
                         icon={badgeProps.icon}
-                        className="text-[10px]" 
+                        className="!text-[10px]" 
                       />
                     </div>
                     <div className="flex-grow flex flex-col">
@@ -225,12 +214,12 @@ export default function AvailableExamsPage() {
                         {course.studentsCount} Mahasiswa
                       </div>
                       <Badge 
-                        background={badgeProps.background}
-                        textColor={badgeProps.textColor}
-                        border={badgeProps.border}
+                        variant={badgeProps.variant}
+                        appearance={badgeProps.appearance}
+                        size="sm"
                         text={course.type}
                         icon={badgeProps.icon}
-                        className="text-[10px]" 
+                        className="!text-[10px]" 
                       />
                     </div>
                     <Buttons 

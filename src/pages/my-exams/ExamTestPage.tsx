@@ -1,22 +1,19 @@
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import Button from '@/components/shared/Buttons';
-import { useNavigate } from '@tanstack/react-router'; // 🔥 1. Import useNavigate
+import { useNavigate } from '@tanstack/react-router';
 
-// 🔥 2. Import data dari file terpisah
 import { DUMMY_QUESTIONS } from '@/data/exam_test.data';
 
 export default function ExamTestPage() {
-  const navigate = useNavigate(); // 🔥 3. Inisialisasi navigate
+  const navigate = useNavigate();
 
-  // State untuk menyimpan jawaban. Format: { questionId: optionId }
   const [answers, setAnswers] = useState<Record<number, string>>({
     1: 'b',
     2: 'b',
     3: 'b' 
   });
 
-  // Fungsi untuk menangani saat user memilih jawaban
   const handleSelectAnswer = (questionId: number, optionId: string) => {
     setAnswers((prev) => ({
       ...prev,
@@ -27,7 +24,6 @@ export default function ExamTestPage() {
   return (
     <div className="space-y-6">
       
-      {/* Container Utama Putih */}
       <div className="bg-white-00 border border-white-100 rounded-2xl p-8 shadow-sm">
         
         <div className="flex flex-col gap-10">
@@ -58,17 +54,16 @@ export default function ExamTestPage() {
                       className={cn(
                         "flex items-center w-full text-left px-5 py-3 rounded-full border transition-all duration-200 group focus:outline-none",
                         isSelected
-                          ? "bg-primary-50 border-primary-500 text-primary-700 shadow-sm" // Style saat dipilih
-                          : "bg-white-00 border-white-200 text-black-700 hover:border-primary-300 hover:bg-white-50" // Style awal
+                          ? "bg-primary-50 border-primary-500 text-primary-700 shadow-sm"
+                          : "bg-white-00 border-white-200 text-black-700 hover:border-primary-300 hover:bg-white-50"
                       )}
                     >
-                      {/* Lingkaran Huruf (a, b, c, d) */}
                       <span 
                         className={cn(
                           "w-8 h-8 shrink-0 rounded-full border flex items-center justify-center mr-4 text-sm font-semibold transition-colors",
                           isSelected
-                            ? "border-primary-500 text-primary-700 bg-white-00" // Lingkaran saat dipilih
-                            : "border-white-200 text-black-500 group-hover:border-primary-300 group-hover:text-primary-600" // Lingkaran awal
+                            ? "border-primary-500 text-primary-700 bg-white-00"
+                            : "border-white-200 text-black-500 group-hover:border-primary-300 group-hover:text-primary-600"
                         )}
                       >
                         {opt.id}
@@ -91,10 +86,8 @@ export default function ExamTestPage() {
             appearance="solid" 
             className="!bg-orange-500 hover:!bg-orange-600 !text-white-00 px-12 py-2.5 shadow-sm transform hover:scale-105 active:scale-95"
             onClick={() => {
-              // Menampilkan alert dulu
               alert("Tes diakhiri! Data tersimpan: " + JSON.stringify(answers));
               
-              // 🔥 TULIS NAVIGASI SEPERTI INI AGAR TYPESCRIPT TIDAK MERAH
               navigate({ 
                 to: '/my-exams/available/$examId/$testId', 
                 params: { 

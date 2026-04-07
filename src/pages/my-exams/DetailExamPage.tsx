@@ -11,15 +11,12 @@ import {
 import PageHeader from '@/components/shared/PageHeader';
 import Badge from '@/components/shared/Badge'; 
 
-// 🔥 HAPUS DUMMY DATA LOKAL, GANTI DENGAN IMPORT INI
-// Sesuaikan dengan nama file dan path folder data-mu yang sebenarnya
 import { DUMMY_COURSES } from '@/data/available_exams.data'; 
 
 export default function DetailExamPage() {
   const { examId } = useParams({ strict: false }) as { examId: string };
   const navigate = useNavigate();
 
-  // Data ini sekarang otomatis mengambil dari file available_exams.data.ts
   const courseData = DUMMY_COURSES.find(c => c.id === Number(examId));
 
   if (!courseData) {
@@ -36,16 +33,19 @@ export default function DetailExamPage() {
 
   const getBadgeProps = (type: string) => {
     switch(type) {
-      case 'Pemrograman': return { background: 'bg-success-50', textColor: 'text-success-700', border: 'border-success-200', icon: faCode };
-      case 'Projek': return { background: 'bg-primary-50', textColor: 'text-primary-600', border: 'border-primary-200', icon: faLaptopCode };
-      default: return { background: 'bg-white-50', textColor: 'text-black-700', border: 'border-white-200', icon: faBookOpen };
+      case 'Pemrograman': 
+        return { variant: 'success' as const, appearance: 'soft' as const, icon: faCode };
+      case 'Projek': 
+        return { variant: 'primary' as const, appearance: 'soft' as const, icon: faLaptopCode };
+      default: 
+        return { variant: 'neutral' as const, appearance: 'soft' as const, icon: faBookOpen };
     }
   };
 
   const badgeProps = getBadgeProps(courseData.type);
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-12">
+    <div className="space-y-6">
       
       <PageHeader
         title="Detail Mata Kuliah"
@@ -59,9 +59,8 @@ export default function DetailExamPage() {
             <h1 className="text-2xl font-bold text-black-900">{courseData.title}</h1>
             
             <Badge 
-              background={badgeProps.background}
-              textColor={badgeProps.textColor}
-              border={badgeProps.border}
+              variant={badgeProps.variant}
+              appearance={badgeProps.appearance}
               text={courseData.type}
               icon={badgeProps.icon}
             />
@@ -88,7 +87,13 @@ export default function DetailExamPage() {
           </button>
 
           <button
-            onClick={() => navigate({ to: `/my-exams/available/${courseData.id}/aptitude` })}
+            onClick={() => navigate({ 
+              to: '/my-exams/available/$examId/$testId',
+              params: { 
+                examId: courseData.id.toString(), 
+                testId: 'aptitude' 
+              }
+            })}
             className="flex items-center gap-5 p-5 rounded-2xl border border-white-200 bg-white-00 hover:bg-white-50 hover:border-primary-300 hover:shadow-sm transition-all text-left group">
             <div className="w-14 h-14 rounded-xl bg-black-800 text-white-00 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
               <FontAwesomeIcon icon={faLayerGroup} />

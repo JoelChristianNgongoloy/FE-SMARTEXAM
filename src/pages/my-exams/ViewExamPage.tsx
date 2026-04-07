@@ -4,7 +4,7 @@ import { faEye } from '@fortawesome/free-solid-svg-icons';
 import Table, { type TableColumn } from '@/components/shared/Table'; 
 import Button from '@/components/shared/Buttons';
 import PageHeader from '@/components/shared/PageHeader'; 
-import Badge from '@/components/shared/Badge'; 
+import Badge from '@/components/shared/Badge';
 
 import { TEST_HISTORY, type TestHistory } from '@/data/view_exam.data';
 import { useNavigate } from "@tanstack/react-router";
@@ -41,18 +41,18 @@ export default function ViewExamPage() {
           
           <Button 
             variant="primary" 
-            appearance="transparent" 
-            className="!px-0 !py-0 w-8 h-8 rounded-full flex items-center justify-center" 
+            appearance="soft" 
+            className="!p-0 w-8 h-8 rounded-lg flex items-center justify-center shrink-0" 
             title="Lihat Detail"
             onClick={() => navigate({ to: '/my-exams/result' })}
           >
-            <FontAwesomeIcon icon={faEye} className="w-4 h-4" />
+            <FontAwesomeIcon icon={faEye} className="w-3.5 h-3.5" />
           </Button>
           
           <Badge 
-            background="bg-primary-50"
-            textColor="text-primary-600"
-            border="border-primary-200"
+            variant="primary"
+            appearance="soft"
+            size="sm"
             text={row.status}
           />
         </div>
