@@ -84,8 +84,8 @@ export default function QuestionBankPage() {
 
       switch (sortField) {
         case 'id':
-          aValue = typeof a.id === 'string' ? parseInt(a.id) : a.id;
-          bValue = typeof b.id === 'string' ? parseInt(b.id) : b.id;
+          aValue = typeof a.id === 'string' ? Number.parseInt(a.id) : a.id;
+          bValue = typeof b.id === 'string' ? Number.parseInt(b.id) : b.id;
           break;
         case 'soal':
           aValue = a.soal.toLowerCase();
