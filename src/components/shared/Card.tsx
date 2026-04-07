@@ -4,20 +4,20 @@ import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import { cn } from "@/lib/utils";
 import TextClamp from "@/components/shared/TextClamp";
 
-interface CardProps {
-  icon: IconDefinition;
-  title: string;
-  description: string;
-  labelIcon: IconDefinition;
-  label: string;
-  subtitle: string;
-  text: string;
-  cancelText: string;
-  submitText: string;
-  onClose?: () => void;
-  onCancel?: () => void;
-  onSubmit?: () => void;
-  className?: string;
+export interface CardProps {
+  readonly icon: IconDefinition;
+  readonly title: string;
+  readonly description: string;
+  readonly labelIcon: IconDefinition;
+  readonly label: string;
+  readonly subtitle: string;
+  readonly text: string;
+  readonly cancelText: string;
+  readonly submitText: string;
+  readonly onClose?: () => void;
+  readonly onCancel?: () => void;
+  readonly onSubmit?: () => void;
+  readonly className?: string;
 }
 
 function Card({ icon, title, description, labelIcon, label, subtitle, text, cancelText, submitText, onClose, onCancel, onSubmit, className }: CardProps) {
@@ -33,9 +33,13 @@ function Card({ icon, title, description, labelIcon, label, subtitle, text, canc
                         <div className="text-xs text-white-500 break-words">{description}</div>
                     </div>
                 </div>
-                <div onClick={onClose} className="text-white-400 hover:text-black-600 shrink-0 cursor-pointer">
+                <button
+                    onClick={onClose}
+                    className="text-white-400 hover:text-black-600 shrink-0"
+                    aria-label="Close"
+                >
                     <FontAwesomeIcon icon={faXmark} />
-                </div>
+                </button>
             </div>
 
             <div className="p-4">
