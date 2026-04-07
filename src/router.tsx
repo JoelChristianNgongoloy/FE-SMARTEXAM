@@ -19,6 +19,11 @@ import UserListPage from '@/pages/users/UserListPage';
 import TeachersPage from '@/pages/users/TeachersPage';
 import ReportsPage from '@/pages/ReportsPage';
 import SettingsPage from '@/pages/SettingsPage';
+import DetailExamPage from '@/pages/my-exams/DetailExamPage';
+import { create } from "zustand";
+import ViewExamPage from "./pages/my-exams/ViewExamPage";
+import ExamTestPage from "./pages/my-exams/ExamTestPage";
+import ResultExamPage from "./pages/my-exams/ResultExamPage";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -91,6 +96,10 @@ const protectedRoutes = [
 
   // Ujian Saya — student
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/available', component: AvailableExamsPage, beforeLoad: requireRole('student') }),
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/available/$examId', component: DetailExamPage, beforeLoad: requireRole('student') }),
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/available/$examId/$testId', component: ViewExamPage, beforeLoad: requireRole('student') }),
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/take-test', component: ExamTestPage, beforeLoad: requireRole('student') }),
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/result', component: ResultExamPage, beforeLoad: requireRole('student') }),
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/history', component: ExamHistoryPage, beforeLoad: requireRole('student') }),
 
   // Manajemen Pengguna — admin only
