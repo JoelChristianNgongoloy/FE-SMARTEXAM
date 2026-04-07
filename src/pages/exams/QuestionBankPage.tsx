@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useAuthStore } from '@/stores/auth.store';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faArrowsRotate, faPencil, faTrash } from "@fortawesome/free-solid-svg-icons";
+import { faPlus, faArrowsRotate, faPencil, faTrash } from "@fortawesome/free-solid-svg-icons";
 import PageHeader from '@/components/shared/PageHeader';
 import SelectField from '@/components/shared/Select_field';
 import TextInput from '@/components/shared/Text_input';
@@ -111,6 +111,11 @@ export default function QuestionBankPage() {
       <PageHeader
         title="Bank Soal"
         description={`Kelola kumpulan soal untuk berbagai ujian, ${user?.name}.`}
+        actions={
+          <Buttons variant={"primary"} leftIcon={<span className="text-xs"><FontAwesomeIcon icon={faPlus} /></span>}>
+            Tambah Soal
+          </Buttons>
+        }
       />
       <div className="rounded-2xl border border-white-100 bg-white p-8 shadow-sm">
         <div className="bg-white p-4 rounded-xl shadow-sm mb-6">
