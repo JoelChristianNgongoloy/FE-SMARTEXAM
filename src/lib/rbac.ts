@@ -156,6 +156,17 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     ],
   },
 
+  // ── Manajemen Mata Kuliah - admin only ────────────────────
+  {
+    label: 'Manajemen Mata Kuliah',
+    icon: faUsers,
+    roles: ['admin'],
+    children: [
+      {label: 'Daftar Mata Kuliah', path: '/course/list', icon: faUsers, roles: ['admin']},
+      {label: 'Kategori Mata Kuliah', path: '/', icon: faUsers, roles: ['admin']},
+    ]
+  },
+
   // ── Laporan — admin & teacher ──────────────────────────
   { label: 'Laporan', path: '/reports', icon: faChartColumn, roles: ['admin', 'teacher'] },
 

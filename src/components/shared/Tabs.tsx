@@ -75,7 +75,10 @@ export default function Tabs({
             }}
           />
         </div>
-
+{/* 
+        <div className="mt-6 text-[14px] text-white-500">
+          Active: {active}
+        </div> */}
       </div>
     );
   }
@@ -108,7 +111,9 @@ export default function Tabs({
 
       <div className="w-[1px] bg-white-100" />
 
-      
+      <div className="flex-1 text-[14px] text-white-500">
+        Active: {active}
+      </div>
     </div>
   );
 }

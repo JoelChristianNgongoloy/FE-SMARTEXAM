@@ -4,7 +4,7 @@ import { faArrowDown, faArrowUp } from "@fortawesome/free-solid-svg-icons";
 import { cn } from "@/lib/utils";
 
 // --- TYPES ---
-export interface TableColumn<T> {
+interface TableColumn<T> {
   key: string;
   header: string | ReactNode;
   render?: (item: T) => ReactNode;
@@ -12,6 +12,7 @@ export interface TableColumn<T> {
   width?: string;
 }
 
+export type { TableColumn };
 export interface TableProps<T> {
   data: T[];
   columns: TableColumn<T>[];
