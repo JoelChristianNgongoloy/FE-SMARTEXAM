@@ -197,6 +197,10 @@ export const ROUTE_PERMISSIONS: RoutePermission[] = [
 
   // Ujian Saya (student)
   { path: '/my-exams/available', roles: ['student'] },
+  { path: '/my-exams/available/$examId', roles: ['student'] },
+  { path: '/my-exams/available/$examId/$testId', roles: ['student'] },
+  { path: '/my-exams/take-test', roles: ['student'] },
+  { path: '/my-exams/result', roles: ['student'] },
   { path: '/my-exams/history', roles: ['student'] },
 
   // Manajemen Pengguna
