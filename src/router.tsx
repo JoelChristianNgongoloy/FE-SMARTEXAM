@@ -13,6 +13,10 @@ import ForbiddenPage from '@/pages/ForbiddenPage';
 import DashboardPage from '@/pages/DashboardPage';
 import QuestionBankPage from '@/pages/exams/QuestionBankPage';
 import ExamListPage from '@/pages/exams/ExamListPage';
+import AddNewExams from '@/pages/exams/AddNewExams';
+import AddQuestionsPage from '@/pages/exams/AddQuestions';
+import AddMultipleChoicePage from '@/pages/exams/AddMultipleChoice';
+import ExamManagement from '@/pages/exams/ExamManagement';
 import AvailableExamsPage from '@/pages/my-exams/AvailableExamsPage';
 import ExamHistoryPage from '@/pages/my-exams/ExamHistoryPage';
 import UserListPage from '@/pages/users/UserListPage';
@@ -93,6 +97,10 @@ const protectedRoutes = [
   // Manajemen Ujian — admin & teacher
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/exams/question-bank', component: QuestionBankPage, beforeLoad: requireRole('admin', 'teacher') }),
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/exams/list', component: ExamListPage, beforeLoad: requireRole('admin', 'teacher') }),
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/exams/add-new', component: AddNewExams, beforeLoad: requireRole('admin', 'teacher') }),
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/exams/add-questions', component: AddQuestionsPage, beforeLoad: requireRole('admin', 'teacher') }),
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/exams/add-multiple-choice', component: AddMultipleChoicePage, beforeLoad: requireRole('admin', 'teacher') }),
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/exams/management', component: ExamManagement, beforeLoad: requireRole('admin', 'teacher') }),
 
   // Ujian Saya — student
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/available', component: AvailableExamsPage, beforeLoad: requireRole('student') }),
@@ -105,6 +113,10 @@ const protectedRoutes = [
   // Manajemen Pengguna — admin only
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/users/list', component: UserListPage, beforeLoad: requireRole('admin') }),
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/users/teachers', component: TeachersPage, beforeLoad: requireRole('admin') }),
+
+  // Manajemen Mata Kuliah - admin only
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/course/list', component: CourseListPage, beforeLoad: requireRole('admin') }),
+  createRoute({getParentRoute: () => authenticatedRoute, path: '/course/list/add', component: AddCoursePage, beforeLoad: requireRole('admin')}),
 
   // Laporan — admin & teacher
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/reports', component: ReportsPage, beforeLoad: requireRole('admin', 'teacher') }),
