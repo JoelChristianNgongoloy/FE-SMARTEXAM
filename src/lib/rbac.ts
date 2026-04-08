@@ -10,6 +10,11 @@ import {
   faClipboardList,
   faBookOpen,
   faTrophy,
+  faLayerGroup,
+  faPlus,
+  faQuestionCircle,
+  faDatabase,
+  faPieChart,
 } from '@fortawesome/free-solid-svg-icons';
 
 // ---------------------------------------------------------------------------
@@ -88,9 +93,46 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     roles: ['admin', 'teacher'],
     children: [
       { label: 'Bank Soal', path: '/exams/question-bank', icon: faClipboardList, roles: ['admin', 'teacher'] },
-      { label: 'Daftar Ujian', path: '/exams/list', icon: faFileLines, roles: ['admin', 'teacher'] },
     ],
   },
+
+  // ── Mata Kuliah — admin & teacher ──────────────────
+
+   {
+    label: 'Mata Kuliah',
+    icon: faBookOpen,
+    roles: ['admin', 'teacher'],
+    children: [
+      { label: 'Daftar Ujian', path: '/exams/list', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Katalog', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
+    ],
+  },
+
+   // ── Pengelolaan — admin & teacher ──────────────────
+
+   {
+    label: 'Pengelolaan',
+    icon: faDatabase,
+    roles: ['admin', 'teacher'],
+    children: [
+      { label: 'Buat Mata Kuliah', path: '/exams/add-new', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Kelola Sesi', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
+    ],
+  },
+
+     // ── Aktivitas — admin & teacher ──────────────────
+
+   {
+    label: 'Aktivitas',
+    icon: faPieChart,
+    roles: ['admin', 'teacher'],
+    children: [
+      { label: 'Terakhir Dikunjungi', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Riwayat Aktivitas', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Laporan Aktivitas', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
+    ],
+  },
+
 
   // ── Ujian Saya — student ───────────────────────────────
   {
@@ -148,6 +190,10 @@ export const ROUTE_PERMISSIONS: RoutePermission[] = [
   // Manajemen Ujian
   { path: '/exams/question-bank', roles: ['admin', 'teacher'] },
   { path: '/exams/list', roles: ['admin', 'teacher'] },
+  { path: '/exams/add-new', roles: ['admin', 'teacher'] },
+  { path: '/exams/add-questions', roles: ['admin', 'teacher'] },
+  { path: '/exams/add-multiple-choice', roles: ['admin', 'teacher'] },
+  { path: '/exams/management', roles: ['admin', 'teacher'] },
 
   // Ujian Saya (student)
   { path: '/my-exams/available', roles: ['student'] },
