@@ -28,7 +28,7 @@ export default function CourseListPage() {
       </div>
 
       <div className="w-full border border-white-100 h-auto bg-white-00 p-8 shadow-sm rounded-2xl">
-        <div className="flex items-center justify-between border-b border-white-100 mb-6">
+        <div className="flex items-center justify-between mb-6">
           <Tabs
             tabs={myTabs}
             defaultActive="standar"
