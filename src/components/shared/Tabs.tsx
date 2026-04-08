@@ -75,10 +75,10 @@ export default function Tabs({
             }}
           />
         </div>
-
+{/* 
         <div className="mt-6 text-[14px] text-white-500">
           Active: {active}
-        </div>
+        </div> */}
       </div>
     );
   }
