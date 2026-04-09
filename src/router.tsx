@@ -118,8 +118,8 @@ const protectedRoutes = [
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/users/list', component: UserListPage, beforeLoad: requireRole('admin') }),
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/users/teachers', component: TeachersPage, beforeLoad: requireRole('admin') }),
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/users/add', component: UserAddPage, beforeLoad: requireRole('admin') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/users/edit', component: UserEditPage, beforeLoad: requireRole('admin') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/users/information', component: UserInformation, beforeLoad: requireRole('admin') }),
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/users/edit/$userId', component: UserEditPage, beforeLoad: requireRole('admin') }),
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/users/detail/$userId', component: UserInformation, beforeLoad: requireRole('admin') }),
 
   // Manajemen Mata Kuliah - admin only
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/course/list', component: CourseListPage, beforeLoad: requireRole('admin') }),

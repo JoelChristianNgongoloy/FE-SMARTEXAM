@@ -207,7 +207,8 @@ export const ROUTE_PERMISSIONS: RoutePermission[] = [
   { path: '/users/list', roles: ['admin'] },
   { path: '/users/teachers', roles: ['admin'] },
   { path: '/users/add', roles: ['admin'] },
-  { path: '/users/edit', roles: ['admin'] },
+  { path: '/users/edit/$userId', roles: ['admin'] },
+  { path: '/users/detail/$userId', roles: ['admin'] },
 
   // Manajemen Mata Kuliah
   { path: '/course/list', roles: ['admin'] },
