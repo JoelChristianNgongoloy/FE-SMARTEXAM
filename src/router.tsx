@@ -108,10 +108,6 @@ const protectedRoutes = [
 
   // Ujian Saya — student
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/available', component: AvailableExamsPage, beforeLoad: requireRole('student') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/available/$examId', component: DetailExamPage, beforeLoad: requireRole('student') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/available/$examId/$testId', component: ViewExamPage, beforeLoad: requireRole('student') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/take-test', component: ExamTestPage, beforeLoad: requireRole('student') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/result', component: ResultExamPage, beforeLoad: requireRole('student') }),
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/history', component: ExamHistoryPage, beforeLoad: requireRole('student') }),
 
   // Manajemen Pengguna — admin only
