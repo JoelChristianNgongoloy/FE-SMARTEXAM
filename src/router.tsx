@@ -48,8 +48,8 @@ function requireAuth() {
 function requireRole(...roles: Role[]) {
   return () => {
     requireAuth();
-    const { user } = useAuthStore.getState();
-    if (!user || !roles.includes(user.role)) {
+    const { hasRole } = useAuthStore.getState();
+    if (!hasRole(...roles)) {
       throw redirect({ to: '/forbidden' });
     }
   };

@@ -16,7 +16,9 @@ export const api = ky.create({
     afterResponse: [
       async (_request, _options, response) => {
         if (response.status === 401) {
-          localStorage.removeItem('access_token');
+          // Dynamically import to avoid circular dependency
+          const { useAuthStore } = await import('@/stores/auth.store');
+          useAuthStore.getState().logout();
           window.location.href = '/login';
         }
       },

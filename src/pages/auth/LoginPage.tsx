@@ -10,7 +10,9 @@ import { useEffect, useState } from 'react';
 import Button from '@/components/shared/Buttons';
 import TextInput from '@/components/shared/Text_input';
 import SlideCarousel from '@/components/shared/SlideCarousel';
-import { authenticateUser } from '@/lib/rbac';
+import { login as loginApi } from '@/services/auth.service';
+import { mapUserResponseToStoreUser } from '@/types/auth.types';
+import { getErrorMessage } from '@/lib/error';
 
 const loginSchema = z.object({
   email: z.string().email('Email tidak valid'),
@@ -44,14 +46,16 @@ export default function LoginPage() {
   });
 
   const onSubmit = async (data: LoginForm) => {
-    const credential = authenticateUser(data.email, data.password);
-    if (!credential) {
-      toast.error('Login gagal. Email atau password salah.');
-      return;
+    try {
+      const response = await loginApi(data);
+      const user = mapUserResponseToStoreUser(response.user);
+      login(user, response.token, response.refreshToken);
+      toast.success(`Login berhasil! Selamat datang, ${user.name}.`);
+      navigate({ to: '/dashboard' });
+    } catch (error) {
+      const message = await getErrorMessage(error);
+      toast.error(message);
     }
-    login(credential.user, credential.token);
-    toast.success(`Login berhasil! Selamat datang, ${credential.user.name}.`);
-    navigate({ to: '/dashboard' });
   };
 
   return (

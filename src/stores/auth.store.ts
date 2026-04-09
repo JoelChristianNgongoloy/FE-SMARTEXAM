@@ -7,15 +7,19 @@ export interface User {
   id: string;
   name: string;
   email: string;
+  /** Primary role — first from roles array, used for sidebar/routing */
   role: Role;
+  /** All roles assigned to this user */
+  roles: Role[];
   avatarUrl?: string;
 }
 
 interface AuthState {
   user: User | null;
   accessToken: string | null;
+  refreshToken: string | null;
   isAuthenticated: boolean;
-  login: (user: User, token: string) => void;
+  login: (user: User, accessToken: string, refreshToken: string) => void;
   logout: () => void;
   hasRole: (...roles: Role[]) => boolean;
 }
@@ -25,21 +29,26 @@ export const useAuthStore = create<AuthState>()(
     (set, get) => ({
       user: null,
       accessToken: null,
+      refreshToken: null,
       isAuthenticated: false,
 
-      login: (user, token) => {
-        localStorage.setItem('access_token', token);
-        set({ user, accessToken: token, isAuthenticated: true });
+      login: (user, accessToken, refreshToken) => {
+        localStorage.setItem('access_token', accessToken);
+        localStorage.setItem('refresh_token', refreshToken);
+        set({ user, accessToken, refreshToken, isAuthenticated: true });
       },
 
       logout: () => {
         localStorage.removeItem('access_token');
-        set({ user: null, accessToken: null, isAuthenticated: false });
+        localStorage.removeItem('refresh_token');
+        set({ user: null, accessToken: null, refreshToken: null, isAuthenticated: false });
       },
 
       hasRole: (...roles) => {
         const { user } = get();
-        return !!user && roles.includes(user.role);
+        if (!user) return false;
+        // Check against all user roles, not just primary
+        return user.roles.some((r) => roles.includes(r));
       },
     }),
     {
@@ -47,6 +56,7 @@ export const useAuthStore = create<AuthState>()(
       partialize: (state) => ({
         user: state.user,
         accessToken: state.accessToken,
+        refreshToken: state.refreshToken,
         isAuthenticated: state.isAuthenticated,
       }),
     },

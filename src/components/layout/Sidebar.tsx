@@ -8,9 +8,11 @@ import {
   faAnglesRight,
   faArrowRightFromBracket,
 } from '@fortawesome/free-solid-svg-icons';
+import { toast } from 'sonner';
 import { useAuthStore } from '@/stores/auth.store';
 import { SIDEBAR_MENU, isMenuGroup } from '@/lib/rbac';
 import type { SidebarItem, MenuGroup, MenuItem } from '@/lib/rbac';
+import { logout as logoutApi } from '@/services/auth.service';
 
 export default function Sidebar() {
   const [isExpanded, setIsExpanded] = useState(true);
@@ -150,7 +152,12 @@ export default function Sidebar() {
               </div>
               <button
                 type="button"
-                onClick={() => { logout(); navigate({ to: '/login' }); }}
+                onClick={async () => {
+                  try { await logoutApi(); } catch { /* ignore — clear local state regardless */ }
+                  logout();
+                  toast.success('Berhasil logout.');
+                  navigate({ to: '/login' });
+                }}
                 className="w-9 h-9 rounded-lg flex items-center justify-center text-white-400 hover:text-error-500 hover:bg-error-50 transition-colors flex-shrink-0"
                 title="Logout"
               >
