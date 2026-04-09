@@ -206,7 +206,13 @@ export const ROUTE_PERMISSIONS: RoutePermission[] = [
   // Manajemen Pengguna
   { path: '/users/list', roles: ['admin'] },
   { path: '/users/teachers', roles: ['admin'] },
+  { path: '/users/add', roles: ['admin'] },
+  { path: '/users/edit/$userId', roles: ['admin'] },
+  { path: '/users/detail/$userId', roles: ['admin'] },
 
+  // Manajemen Mata Kuliah
+  { path: '/course/list', roles: ['admin'] },
+  { path: '/course/list/add', roles: ['admin'] },
   // Laporan
   { path: '/reports', roles: ['admin', 'teacher'] },
 
