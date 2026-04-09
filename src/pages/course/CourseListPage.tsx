@@ -4,6 +4,7 @@ import Button from "@/components/shared/Buttons";
 import Tabs from "@/components/shared/Tabs";
 import StandarListPage from "./StandarListPage";
 import ManajemenListPage from "./ManajemenListPage";
+import { useNavigate } from "@tanstack/react-router";
 
 export default function CourseListPage() {
   const myTabs = [
@@ -12,6 +13,7 @@ export default function CourseListPage() {
   ];
 
   const [activeTab, setActiveTab] = useState("standar");
+  const navigate = useNavigate();
 
   const handleTabChange = (key: string) => {
     console.log("tes:", key);
@@ -37,14 +39,22 @@ export default function CourseListPage() {
             className="p-0 w-auto"
           />
 
-          <Button variant="primary" className="mb-2">
+          <Button
+            variant="primary"
+            className="mb-2"
+            onClick={() => navigate({ to: "/course/list/add" })}
+          >
             Tambah Mata Kuliah
           </Button>
         </div>
 
         {/* 4. Render konten berdasarkan tab yang aktif */}
         <div className="mt-4">
-          {activeTab === "standar" ? <StandarListPage /> : <ManajemenListPage />}
+          {activeTab === "standar" ? (
+            <StandarListPage />
+          ) : (
+            <ManajemenListPage />
+          )}
 
           {/* Atau jika datanya kosong, tampilkan EmptyState secara global atau per view */}
           {/* <EmptyState

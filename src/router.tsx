@@ -13,26 +13,20 @@ import ForbiddenPage from '@/pages/ForbiddenPage';
 import DashboardPage from '@/pages/DashboardPage';
 import QuestionBankPage from '@/pages/exams/QuestionBankPage';
 import ExamListPage from '@/pages/exams/ExamListPage';
-import AddNewExams from '@/pages/exams/AddNewExams';
-import AddQuestionsPage from '@/pages/exams/AddQuestions';
-import AddMultipleChoicePage from '@/pages/exams/AddMultipleChoice';
-import ExamManagement from '@/pages/exams/ExamManagement';
 import AvailableExamsPage from '@/pages/my-exams/AvailableExamsPage';
 import ExamHistoryPage from '@/pages/my-exams/ExamHistoryPage';
 import UserListPage from '@/pages/users/UserListPage';
 import TeachersPage from '@/pages/users/TeachersPage';
 import ReportsPage from '@/pages/ReportsPage';
 import SettingsPage from '@/pages/SettingsPage';
-import DetailExamPage from '@/pages/my-exams/DetailExamPage';
-import { create } from "zustand";
-import ViewExamPage from "./pages/my-exams/ViewExamPage";
-import ExamTestPage from "./pages/my-exams/ExamTestPage";
-import ResultExamPage from "./pages/my-exams/ResultExamPage";
+import CourseListPage from '@/pages/course/CourseListPage';
+import AddCoursePage from '@/pages/course/AddCoursePage';
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
 
+/** Buat beforeLoad guard yang cek auth + role */
 function requireAuth() {
   const { isAuthenticated } = useAuthStore.getState();
   if (!isAuthenticated) {
@@ -40,16 +34,15 @@ function requireAuth() {
   }
 }
 
-/** * Perbaikan Guard: 
- * Langsung eksekusi pengecekan di dalam fungsi beforeLoad
- */
-const checkRole = (roles: Role[]) => {
-  requireAuth();
-  const { user } = useAuthStore.getState();
-  if (!user || !roles.includes(user.role)) {
-    throw redirect({ to: '/forbidden' });
-  }
-};
+function requireRole(...roles: Role[]) {
+  return () => {
+    requireAuth();
+    const { user } = useAuthStore.getState();
+    if (!user || !roles.includes(user.role)) {
+      throw redirect({ to: '/forbidden' });
+    }
+  };
+}
 
 // ---------------------------------------------------------------------------
 // Layout Routes
@@ -78,6 +71,7 @@ const publicRoute = createRoute({
 // ROUTE REGISTRY
 // ---------------------------------------------------------------------------
 
+// Protected — butuh login + role guard per route
 const protectedRoutes = [
   // Root → redirect ke /dashboard
   createRoute({
@@ -87,31 +81,23 @@ const protectedRoutes = [
     component: DashboardPage,
   }),
 
-  // Dashboard
+  // Dashboard — semua role
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/dashboard', component: DashboardPage }),
 
-  // Forbidden
+  // Forbidden — accessible by authenticated users
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/forbidden', component: ForbiddenPage }),
 
   // Manajemen Ujian — admin & teacher
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/exams/question-bank', component: QuestionBankPage, beforeLoad: requireRole('admin', 'teacher') }),
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/exams/list', component: ExamListPage, beforeLoad: requireRole('admin', 'teacher') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/exams/add-new', component: AddNewExams, beforeLoad: requireRole('admin', 'teacher') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/exams/add-questions', component: AddQuestionsPage, beforeLoad: requireRole('admin', 'teacher') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/exams/add-multiple-choice', component: AddMultipleChoicePage, beforeLoad: requireRole('admin', 'teacher') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/exams/management', component: ExamManagement, beforeLoad: requireRole('admin', 'teacher') }),
 
   // Ujian Saya — student
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/available', component: AvailableExamsPage, beforeLoad: requireRole('student') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/available/$examId', component: DetailExamPage, beforeLoad: requireRole('student') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/available/$examId/$testId', component: ViewExamPage, beforeLoad: requireRole('student') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/take-test', component: ExamTestPage, beforeLoad: requireRole('student') }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/result', component: ResultExamPage, beforeLoad: requireRole('student') }),
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/history', component: ExamHistoryPage, beforeLoad: requireRole('student') }),
 
-  // Ujian Saya (Student Only)
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/available', component: AvailableExamsPage, beforeLoad: () => checkRole(['student']) }),
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/my-exams/history', component: ExamHistoryPage, beforeLoad: () => checkRole(['student']) }),
+  // Manajemen Pengguna — admin only
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/users/list', component: UserListPage, beforeLoad: requireRole('admin') }),
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/users/teachers', component: TeachersPage, beforeLoad: requireRole('admin') }),
 
   // Manajemen Mata Kuliah - admin only
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/course/list', component: CourseListPage, beforeLoad: requireRole('admin') }),
@@ -120,16 +106,17 @@ const protectedRoutes = [
   // Laporan — admin & teacher
   createRoute({ getParentRoute: () => authenticatedRoute, path: '/reports', component: ReportsPage, beforeLoad: requireRole('admin', 'teacher') }),
 
-  // Pengaturan
-  createRoute({ getParentRoute: () => authenticatedRoute, path: '/settings', component: SettingsPage, beforeLoad: () => checkRole(['admin']) }),
+  // Pengaturan — admin only
+  createRoute({ getParentRoute: () => authenticatedRoute, path: '/settings', component: SettingsPage, beforeLoad: requireRole('admin') }),
 ] as const;
 
+// Public — tanpa login (redirect ke / kalau sudah login)
 const publicRoutes = [
   createRoute({ getParentRoute: () => publicRoute, path: '/login', component: LoginPage }),
 ] as const;
 
 // ---------------------------------------------------------------------------
-// Router Setup
+// Router
 // ---------------------------------------------------------------------------
 
 const routeTree = rootRoute.addChildren([
