@@ -109,7 +109,6 @@ export default function AddMultipleChoicePage() {
 
   const handleSubmit = () => {
     // TODO: Implement submit logic
-    console.log('Form State:', formState);
   };
 
   const isFormValid =

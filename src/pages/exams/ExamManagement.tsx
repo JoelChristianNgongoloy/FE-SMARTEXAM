@@ -173,7 +173,6 @@ export default function ExamManagementPage() {
     if (actionId === 'delete') {
       setExercises(exercises.filter((ex) => ex.id !== exerciseId));
     } else {
-      console.log(`Action ${actionId} for exercise ${exerciseId}`);
       // Handle other actions here
     }
   };

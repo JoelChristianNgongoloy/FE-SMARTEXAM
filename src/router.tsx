@@ -9,6 +9,7 @@ import PublicLayout from '@/components/layout/PublicLayout';
 
 // Pages
 import LoginPage from '@/pages/auth/LoginPage';
+import RegisterPage from '@/pages/auth/RegisterPage';
 import ForbiddenPage from '@/pages/ForbiddenPage';
 import DashboardPage from '@/pages/DashboardPage';
 import QuestionBankPage from '@/pages/exams/QuestionBankPage';
@@ -136,6 +137,7 @@ const protectedRoutes = [
 // Public — tanpa login (redirect ke / kalau sudah login)
 const publicRoutes = [
   createRoute({ getParentRoute: () => publicRoute, path: '/login', component: LoginPage }),
+  createRoute({ getParentRoute: () => publicRoute, path: '/register', component: RegisterPage }),
 ] as const;
 
 // ---------------------------------------------------------------------------

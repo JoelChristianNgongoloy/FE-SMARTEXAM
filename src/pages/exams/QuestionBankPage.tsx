@@ -130,17 +130,17 @@ export default function QuestionBankPage() {
         <div className="bg-white p-4 rounded-xl shadow-sm mb-6">
           <div className="grid grid-cols-3 gap-4">
         
-            <SelectField label='Pilih sesi ...' placeholder='Pilih sesi ...' options={[{ value: '1', label: 'Sesi 1' }, { value: '2', label: 'Sesi 2' }]} onChange={(v) => console.log(v)} />
+            <SelectField label='Pilih sesi ...' placeholder='Pilih sesi ...' options={[{ value: '1', label: 'Sesi 1' }, { value: '2', label: 'Sesi 2' }]} onChange={() => {}} />
 
-            <SelectField label='Mata Kuliah' placeholder='Pilih mata kuliah ...' options={[{ value: 'matematika', label: 'Matematika' }, { value: 'fisika', label: 'Fisika' }, { value: 'kimia', label: 'Kimia' }, { value: 'logika', label: 'Logika' }, { value: 'teologi', label: 'Teologi' }]} onChange={(v) => console.log(v)} />
+            <SelectField label='Mata Kuliah' placeholder='Pilih mata kuliah ...' options={[{ value: 'matematika', label: 'Matematika' }, { value: 'fisika', label: 'Fisika' }, { value: 'kimia', label: 'Kimia' }, { value: 'logika', label: 'Logika' }, { value: 'teologi', label: 'Teologi' }]} onChange={() => {}} />
             
-            <SelectField label='Pilih kategori soal ...' placeholder='Pilih kategori soal ...' options={[{ value: '1', label: 'Kategori 1' }, { value: '2', label: 'Kategori 2' }]} onChange={(v) => console.log(v)} />
+            <SelectField label='Pilih kategori soal ...' placeholder='Pilih kategori soal ...' options={[{ value: '1', label: 'Kategori 1' }, { value: '2', label: 'Kategori 2' }]} onChange={() => {}} />
             
-            <SelectField label='Tes' placeholder='Seluruh Latihan' options={[{ value: '1', label: 'Seluruh Latihan' }, { value: '2', label: 'Tes' }, { value: '3', label: 'Tes' }]} onChange={(v) => console.log(v)} />
+            <SelectField label='Tes' placeholder='Seluruh Latihan' options={[{ value: '1', label: 'Seluruh Latihan' }, { value: '2', label: 'Tes' }, { value: '3', label: 'Tes' }]} onChange={() => {}} />
 
-            <SelectField label='Kesulitan' placeholder='Semua' options={[{ value: '1', label: '1' }, { value: '2', label: '2' }, { value: '3', label: '3' }]} onChange={(v) => console.log(v)} />
+            <SelectField label='Kesulitan' placeholder='Semua' options={[{ value: '1', label: '1' }, { value: '2', label: '2' }, { value: '3', label: '3' }]} onChange={() => {}} />
 
-            <SelectField label='Tipe Jawaban' placeholder='Semua' options={[{ value: '1', label: 'Esai' }, { value: '2', label: 'Pilihan Ganda' }]} onChange={(v) => console.log(v)} />
+            <SelectField label='Tipe Jawaban' placeholder='Semua' options={[{ value: '1', label: 'Esai' }, { value: '2', label: 'Pilihan Ganda' }]} onChange={() => {}} />
             
             <TextInput label='ID Soal' placeholder='Masukkan id soal ...' />
 

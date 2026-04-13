@@ -29,7 +29,8 @@ export default function LoginPage() {
   useEffect(() => {
     fetch('/lottie_examspreparation..json')
       .then((res) => res.json())
-      .then(setLottieData);
+      .then(setLottieData)
+      .catch(() => {});
   }, []);
 
   const lottieInstance = useLottie(
@@ -105,9 +106,13 @@ export default function LoginPage() {
                 {...register('password')}
               />
               <div className="flex justify-end mt-2">
-                <Link to="/login" className="text-xs font-semibold text-primary-500 hover:text-primary-600 transition-colors">
+                <button
+                  type="button"
+                  onClick={() => toast.info('Fitur lupa password akan segera hadir.')}
+                  className="text-xs font-semibold text-primary-500 hover:text-primary-600 transition-colors cursor-pointer"
+                >
                   Lupa Password?
-                </Link>
+                </button>
               </div>
             </div>
 

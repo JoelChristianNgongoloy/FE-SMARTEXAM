@@ -9,6 +9,8 @@ import { useEffect, useState } from 'react';
 import Button from '@/components/shared/Buttons';
 import TextInput from '@/components/shared/Text_input';
 import SlideCarousel from '@/components/shared/SlideCarousel';
+import { register as registerApi } from '@/services/auth.service';
+import { getErrorMessage } from '@/lib/error';
 
 const registerSchema = z
   .object({
@@ -31,7 +33,8 @@ export default function RegisterPage() {
   useEffect(() => {
     fetch('/lottie_examspreparation..json')
       .then((res) => res.json())
-      .then(setLottieData);
+      .then(setLottieData)
+      .catch(() => {});
   }, []);
 
   const lottieInstance = useLottie(
@@ -47,13 +50,14 @@ export default function RegisterPage() {
     resolver: zodResolver(registerSchema),
   });
 
-  const onSubmit = async (_data: RegisterForm) => {
+  const onSubmit = async (data: RegisterForm) => {
     try {
-      // TODO: Replace with actual API call
+      await registerApi({ name: data.name, email: data.email, password: data.password });
       toast.success('Registrasi berhasil! Silakan login.');
       navigate({ to: '/login' });
-    } catch {
-      toast.error('Registrasi gagal. Silakan coba lagi.');
+    } catch (error) {
+      const message = await getErrorMessage(error);
+      toast.error(message);
     }
   };
 

@@ -14,7 +14,6 @@ export default function CourseListPage() {
   const [activeTab, setActiveTab] = useState("standar");
 
   const handleTabChange = (key: string) => {
-    console.log("tes:", key);
     setActiveTab(key);
   };
 

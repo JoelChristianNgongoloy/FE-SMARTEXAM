@@ -3,6 +3,7 @@ import type { ApiResponse } from '@/types/api.types';
 import type {
   LoginRequest,
   LoginResponse,
+  RegisterRequest,
   RefreshTokenRequest,
   UserResponse,
 } from '@/types/auth.types';
@@ -12,6 +13,10 @@ const AUTH_PREFIX = 'v1/auth';
 // ---------------------------------------------------------------------------
 // Public endpoints (no token required)
 // ---------------------------------------------------------------------------
+
+export async function register(data: RegisterRequest): Promise<void> {
+  await api.post(`${AUTH_PREFIX}/register`, { json: data });
+}
 
 export async function login(data: LoginRequest): Promise<LoginResponse> {
   const res = await api
