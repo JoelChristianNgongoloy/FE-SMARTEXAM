@@ -8,6 +8,7 @@ import SelectField from '@/components/shared/SelectField';
 import Checkbox from '@/components/shared/Checkbox';
 import Button from '@/components/shared/Buttons';
 import type { SelectOption } from '@/components/shared/SelectField';
+import { useTranslation } from 'react-i18next';
 
 interface AddQuestionFormState {
   questionType: string | number;
@@ -15,23 +16,24 @@ interface AddQuestionFormState {
   defaultContent: boolean;
 }
 
-const QUESTION_TYPE_OPTIONS: SelectOption[] = [
-  { label: 'Pilihan Ganda', value: 'multiple_choice' },
-  { label: 'Essay', value: 'essay' },
-  { label: 'Uraian', value: 'uraian' },
-  { label: 'Benar/Salah', value: 'true_false' },
-];
-
-const TEST_OPTIONS: SelectOption[] = [
-  { label: 'Ujian Akhir Semester', value: 'exam_1' },
-  { label: 'Ujian Tengah Semester', value: 'exam_2' },
-  { label: 'Kuis', value: 'exam_3' },
-  { label: 'Pre Test', value: 'exam_4' },
-];
-
 export default function AddQuestionsPage() {
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
+  const { t } = useTranslation();
+
+  const questionTypeOptions: SelectOption[] = [
+    { label: t('addQuestions.multipleChoice'), value: 'multiple_choice' },
+    { label: t('addQuestions.essay'), value: 'essay' },
+    { label: t('addQuestions.uraian'), value: 'uraian' },
+    { label: t('addQuestions.trueFalse'), value: 'true_false' },
+  ];
+
+  const testOptions: SelectOption[] = [
+    { label: t('addQuestions.finalExam'), value: 'exam_1' },
+    { label: t('addQuestions.midExam'), value: 'exam_2' },
+    { label: t('addQuestions.quiz'), value: 'exam_3' },
+    { label: t('addQuestions.preTest'), value: 'exam_4' },
+  ];
 
   const [formState, setFormState] = useState<AddQuestionFormState>({
     questionType: '',
@@ -57,8 +59,8 @@ export default function AddQuestionsPage() {
     <div className="space-y-6">
       {/* Page Header */}
       <PageHeader
-        title="Tambah Soal"
-        description={`Buat soal baru untuk ujian Anda, ${user?.name}.`}
+        title={t('addQuestions.title')}
+        description={t('addQuestions.descriptionTemplate', { name: user?.name })}
       />
 
       {/* Form Card */}
@@ -66,9 +68,9 @@ export default function AddQuestionsPage() {
         <div className="grid grid-cols-1 gap-6 max-w-3xl">
           {/* Tipe Pertanyaan Select */}
           <SelectField
-            label="Tipe Pertanyaan"
-            placeholder="Pilih tipe pertanyaan..."
-            options={QUESTION_TYPE_OPTIONS}
+            label={t('addQuestions.questionType')}
+            placeholder={t('addQuestions.questionTypePlaceholder')}
+            options={questionTypeOptions}
             value={formState.questionType}
             onChange={handleQuestionTypeChange}
             required
@@ -76,9 +78,9 @@ export default function AddQuestionsPage() {
 
           {/* Tes Select */}
           <SelectField
-            label="Tes"
-            placeholder="Pilih tes..."
-            options={TEST_OPTIONS}
+            label={t('addQuestions.test')}
+            placeholder={t('addQuestions.testPlaceholder')}
+            options={testOptions}
             value={formState.test}
             onChange={handleTestChange}
             required
@@ -86,7 +88,7 @@ export default function AddQuestionsPage() {
 
           {/* Checkbox: Buat konten default */}
           <Checkbox
-            label="Buat konten default"
+            label={t('addQuestions.defaultContent')}
             checked={formState.defaultContent}
             onChange={handleDefaultContentChange}
           />
@@ -101,7 +103,7 @@ export default function AddQuestionsPage() {
               disabled={!isFormValid}
               className="h-11"
             >
-              Buat Pertanyaan
+              {t('addQuestions.createQuestion')}
             </Button>
           </div>
         </div>

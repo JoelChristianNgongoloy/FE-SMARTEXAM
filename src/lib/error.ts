@@ -1,13 +1,14 @@
 import { HTTPError } from 'ky';
 import type { ApiResponse, ApiErrorDetails } from '@/types/api.types';
 import { ERROR_MESSAGES } from '@/types/api.types';
+import i18n from '@/lib/i18n';
 
 // ---------------------------------------------------------------------------
 // Parse any error into a user-friendly Indonesian message
 // ---------------------------------------------------------------------------
 
-const FALLBACK_MESSAGE = 'Terjadi kesalahan. Silakan coba lagi.';
-const NETWORK_MESSAGE = 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.';
+const FALLBACK_MESSAGE = () => i18n.t('httpError.fallback');
+const NETWORK_MESSAGE = () => i18n.t('httpError.network');
 
 /**
  * Extracts a human-readable Indonesian error message from any thrown error.
@@ -51,28 +52,28 @@ export async function getErrorMessage(error: unknown): Promise<string> {
 
     // HTTP status-based fallback
     const status = error.response.status;
-    if (status === 401) return 'Sesi Anda telah berakhir. Silakan login kembali.';
-    if (status === 403) return 'Anda tidak memiliki akses untuk melakukan ini.';
-    if (status === 404) return 'Data tidak ditemukan.';
-    if (status === 409) return 'Data sudah ada.';
-    if (status === 413) return 'Ukuran file terlalu besar.';
-    if (status === 429) return 'Terlalu banyak percobaan. Tunggu sebentar.';
-    if (status >= 500) return 'Terjadi kesalahan pada server. Coba lagi nanti.';
+    if (status === 401) return i18n.t('httpError.401');
+    if (status === 403) return i18n.t('httpError.403');
+    if (status === 404) return i18n.t('httpError.404');
+    if (status === 409) return i18n.t('httpError.409');
+    if (status === 413) return i18n.t('httpError.413');
+    if (status === 429) return i18n.t('httpError.429');
+    if (status >= 500) return i18n.t('httpError.500');
 
-    return FALLBACK_MESSAGE;
+    return FALLBACK_MESSAGE();
   }
 
   // Network / fetch errors
   if (error instanceof TypeError && error.message === 'Failed to fetch') {
-    return NETWORK_MESSAGE;
+    return NETWORK_MESSAGE();
   }
 
   // Generic Error
   if (error instanceof Error) {
-    return error.message || FALLBACK_MESSAGE;
+    return error.message || FALLBACK_MESSAGE();
   }
 
-  return FALLBACK_MESSAGE;
+  return FALLBACK_MESSAGE();
 }
 
 /**

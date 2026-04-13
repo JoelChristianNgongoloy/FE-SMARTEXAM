@@ -9,6 +9,7 @@ import RadioButton from '@/components/shared/RadioButton';
 import Checkbox from '@/components/shared/Checkbox';
 import RichTextEditor from '@/components/shared/RichTextEditor';
 import Button from '@/components/shared/Buttons';
+import { useTranslation } from 'react-i18next';
 
 // ============================================================================
 // FORM DATA & STATE
@@ -65,6 +66,7 @@ const initialFormState: AddExamForm = {
 export default function AddNewExamsPage() {
   const navigate = useNavigate();
   const [form, setForm] = useState<AddExamForm>(initialFormState);
+  const { t } = useTranslation();
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value, type } = e.target;
@@ -99,8 +101,8 @@ export default function AddNewExamsPage() {
     <div className="space-y-6">
       {/* Page Header */}
       <PageHeader
-        title="Tambah Latihan"
-        description="Atur konfigurasi dan pengaturan untuk latihan baru Anda."
+        title={t('addNewExams.title')}
+        description={t('addNewExams.description')}
       />
 
       {/* Main Form Card */}
@@ -108,13 +110,13 @@ export default function AddNewExamsPage() {
         {/* Nama Latihan */}
         <div>
           <label className="block text-sm font-semibold text-black-900 mb-3">
-            Nama Latihan <span className="text-error-500">*</span>
+            {t('addNewExams.exerciseName')} <span className="text-error-500">*</span>
           </label>
           <div className="flex gap-2">
             <div className="flex-1">
               <TextInput
                 name="name"
-                placeholder="Masukkan judul latihan"
+                placeholder={t('addNewExams.exerciseNamePlaceholder')}
                 value={form.name}
                 onChange={handleInputChange}
                 appearance="outline"
@@ -129,8 +131,8 @@ export default function AddNewExamsPage() {
         {/* Deskripsi Latihan */}
         <div>
           <RichTextEditor
-            label="Deskripsi Latihan"
-            placeholder="Masukkan deskripsi latihan..."
+            label={t('addNewExams.exerciseDesc')}
+            placeholder={t('addNewExams.exerciseDescPlaceholder')}
             value={form.description}
             onChange={(val) => setForm((prev) => ({ ...prev, description: val }))}
             maxLength={5000}
@@ -141,12 +143,12 @@ export default function AddNewExamsPage() {
         <div className="space-y-5">
           {/* Umpan Balik */}
           <SelectField
-            label="Umpan Balik"
-            placeholder="Pilih opsi umpan balik..."
+            label={t('addNewExams.feedback')}
+            placeholder={t('addNewExams.feedbackPlaceholder')}
             options={[
-              { label: 'Tidak ada', value: 'none' },
-              { label: 'Tampilkan jawaban yang benar', value: 'correct_answers' },
-              { label: 'Tampilkan detail umpan balik', value: 'detailed_feedback' },
+              { label: t('addNewExams.feedbackNone'), value: 'none' },
+              { label: t('addNewExams.feedbackCorrect'), value: 'correct_answers' },
+              { label: t('addNewExams.feedbackDetailed'), value: 'detailed_feedback' },
             ]}
             value={form.feedback}
             onChange={handleSelectChange('feedback')}
@@ -154,12 +156,12 @@ export default function AddNewExamsPage() {
 
           {/* Tampilkan Nilai Kepada Siswa */}
           <SelectField
-            label="Tampilkan Nilai Kepada Siswa"
-            placeholder="Pilih opsi penampilan nilai..."
+            label={t('addNewExams.showScore')}
+            placeholder={t('addNewExams.showScorePlaceholder')}
             options={[
-              { label: 'Tanpa nilai', value: 'no_score' },
-              { label: 'Nilai saja', value: 'score_only' },
-              { label: 'Nilai dan persentase', value: 'score_percentage' },
+              { label: t('addNewExams.scoreNone'), value: 'no_score' },
+              { label: t('addNewExams.scoreOnly'), value: 'score_only' },
+              { label: t('addNewExams.scorePercentage'), value: 'score_percentage' },
             ]}
             value={form.showScore}
             onChange={handleSelectChange('showScore')}
@@ -168,20 +170,20 @@ export default function AddNewExamsPage() {
           {/* Pertanyaan per Halaman */}
           <div>
             <label className="block text-sm font-semibold text-black-900 mb-3">
-              Pertanyaan per Halaman
+              {t('addNewExams.questionsPerPage')}
             </label>
             <div className="flex gap-6">
               <RadioButton
                 name="questionsPerPage"
                 value="specific"
-                label="Pada Halaman Khusus"
+                label={t('addNewExams.specificPage')}
                 checked={form.questionsPerPage === 'specific'}
                 onChange={() => handleRadioChange('questionsPerPage', 'specific')}
               />
               <RadioButton
                 name="questionsPerPage"
                 value="one"
-                label="Satu Pertanyaan per Halaman"
+                label={t('addNewExams.onePerPage')}
                 checked={form.questionsPerPage === 'one'}
                 onChange={() => handleRadioChange('questionsPerPage', 'one')}
               />
@@ -190,12 +192,12 @@ export default function AddNewExamsPage() {
 
           {/* Jenis Pemilihan Soal */}
           <SelectField
-            label="Jenis Pemilihan Soal"
-            placeholder="Pilih jenis pemilihan soal..."
+            label={t('addNewExams.questionSelectionType')}
+            placeholder={t('addNewExams.questionSelectionPlaceholder')}
             options={[
-              { label: 'Acak dari bank soal', value: 'random_bank' },
-              { label: 'Urutan dari bank soal', value: 'ordered_bank' },
-              { label: 'Soal spesifik', value: 'specific_questions' },
+              { label: t('addNewExams.randomBank'), value: 'random_bank' },
+              { label: t('addNewExams.orderedBank'), value: 'ordered_bank' },
+              { label: t('addNewExams.specificQuestions'), value: 'specific_questions' },
             ]}
             value={form.questionSelectionType}
             onChange={handleSelectChange('questionSelectionType')}
@@ -205,20 +207,20 @@ export default function AddNewExamsPage() {
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-semibold text-black-900 mb-3">
-                Acak Jawaban
+                {t('addNewExams.shuffleAnswers')}
               </label>
               <div className="flex gap-6">
                 <RadioButton
                   name="shuffleAnswers"
                   value="yes"
-                  label="Ya"
+                  label={t('addNewExams.yes')}
                   checked={form.shuffleAnswers}
                   onChange={() => handleCheckboxChange('shuffleAnswers', true)}
                 />
                 <RadioButton
                   name="shuffleAnswers"
                   value="no"
-                  label="Tidak"
+                  label={t('addNewExams.no')}
                   checked={!form.shuffleAnswers}
                   onChange={() => handleCheckboxChange('shuffleAnswers', false)}
                 />
@@ -227,20 +229,20 @@ export default function AddNewExamsPage() {
 
             <div>
               <label className="block text-sm font-semibold text-black-900 mb-3">
-                Tampilkan Kategori Pertanyaan
+                {t('addNewExams.showQuestionCategory')}
               </label>
               <div className="flex gap-6">
                 <RadioButton
                   name="showCategory"
                   value="yes"
-                  label="Ya"
+                  label={t('addNewExams.yes')}
                   checked={form.showQuestionCategory}
                   onChange={() => handleCheckboxChange('showQuestionCategory', true)}
                 />
                 <RadioButton
                   name="showCategory"
                   value="no"
-                  label="Tidak"
+                  label={t('addNewExams.no')}
                   checked={!form.showQuestionCategory}
                   onChange={() => handleCheckboxChange('showQuestionCategory', false)}
                 />
@@ -249,20 +251,20 @@ export default function AddNewExamsPage() {
 
             <div>
               <label className="block text-sm font-semibold text-black-900 mb-3">
-                Sembunyikan Judul Pertanyaan
+                {t('addNewExams.hideQuestionTitle')}
               </label>
               <div className="flex gap-6">
                 <RadioButton
                   name="hideTitle"
                   value="yes"
-                  label="Ya"
+                  label={t('addNewExams.yes')}
                   checked={form.hideQuestionTitle}
                   onChange={() => handleCheckboxChange('hideQuestionTitle', true)}
                 />
                 <RadioButton
                   name="hideTitle"
                   value="no"
-                  label="Tidak"
+                  label={t('addNewExams.no')}
                   checked={!form.hideQuestionTitle}
                   onChange={() => handleCheckboxChange('hideQuestionTitle', false)}
                 />
@@ -272,10 +274,10 @@ export default function AddNewExamsPage() {
 
           {/* Jumlah Maksimum Percobaan */}
           <TextInput
-            label="Jumlah Maksimum Percobaan"
+            label={t('addNewExams.maxAttempts')}
             name="maxAttempts"
             type="number"
-            placeholder="Masukkan jumlah maksimum percobaan"
+            placeholder={t('addNewExams.maxAttemptsPlaceholder')}
             value={form.maxAttempts}
             onChange={handleInputChange}
             appearance="outline"
@@ -284,42 +286,42 @@ export default function AddNewExamsPage() {
           {/* Checkboxes */}
           <div className="flex flex-col gap-5 mt-8">
             <Checkbox
-              label="Aktifkan waktu mulai"
+              label={t('addNewExams.enableStartTime')}
               checked={form.enableStartTime}
               onChange={(e) => handleCheckboxChange('enableStartTime', e.currentTarget.checked)}
              
             />
 
             <Checkbox
-              label="Aktifkan waktu berakhir"
+              label={t('addNewExams.enableEndTime')}
               checked={form.enableEndTime}
               onChange={(e) => handleCheckboxChange('enableEndTime', e.currentTarget.checked)}
              
             />
 
             <Checkbox
-              label="Simpan hasil negatif antar soal"
+              label={t('addNewExams.saveNegativeScores')}
               checked={form.saveNegativeScores}
               onChange={(e) => handleCheckboxChange('saveNegativeScores', e.currentTarget.checked)}
               
             />
 
             <Checkbox
-              label="Simpan jawaban benar untuk percobaan berikutnya"
+              label={t('addNewExams.saveCorrectAnswers')}
               checked={form.saveCorrectAnswers}
               onChange={(e) => handleCheckboxChange('saveCorrectAnswers', e.currentTarget.checked)}
              
             />
 
             <Checkbox
-              label="Periksa jawaban saya"
+              label={t('addNewExams.checkAnswers')}
               checked={form.checkAnswers}
               onChange={(e) => handleCheckboxChange('checkAnswers', e.currentTarget.checked)}
             
             />
 
             <Checkbox
-              label="Aktifkan kontrol waktu"
+              label={t('addNewExams.enableTimeControl')}
               checked={form.enableTimeControl}
               onChange={(e) => handleCheckboxChange('enableTimeControl', e.currentTarget.checked)}
             
@@ -329,14 +331,14 @@ export default function AddNewExamsPage() {
           {/* Persentase Lulus */}
           <div>
             <label className="block text-sm font-semibold text-black-900 mb-3">
-              Persentase Lulus
+              {t('addNewExams.passPercentage')}
             </label>
             <div className="flex gap-2">
               <div className="flex-1">
                 <TextInput
                   name="passPercentage"
                   type="number"
-                  placeholder="Masukkan persentase"
+                  placeholder={t('addNewExams.passPercentagePlaceholder')}
                   value={form.passPercentage}
                   onChange={handleInputChange}
                   appearance="outline"
@@ -351,20 +353,20 @@ export default function AddNewExamsPage() {
           {/* Teks Akhir Test */}
           <div>
             <label className="block text-sm font-semibold text-black-900 mb-3">
-              Teks Tampil di Bagian Akhir Tes
+              {t('addNewExams.endMessage')}
             </label>
             <textarea
               name="endMessage"
               value={form.endMessage}
               onChange={handleInputChange}
-              placeholder="Masukkan pesan yang akan ditampilkan di akhir tes..."
+              placeholder={t('addNewExams.endMessagePlaceholder')}
               className="w-full h-32 px-4 py-3 rounded-lg border border-white-300 bg-white-00 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 resize-none"
             />
           </div>
 
           {/* Update Learning Path */}
           <Checkbox
-            label="Perbarui judul ini di jalur pembelajaran"
+            label={t('addNewExams.updateLearningPath')}
             checked={form.updateLearningPath}
             onChange={(e) => handleCheckboxChange('updateLearningPath', e.currentTarget.checked)}
           />
@@ -378,7 +380,7 @@ export default function AddNewExamsPage() {
             onClick={() => navigate({ to: '/exams/add-questions' })}
             leftIcon={<span>+</span>}
           >
-            Lanjut Ke Pertanyaan
+            {t('addNewExams.continueToQuestions')}
           </Button>
         </div>
       </div>

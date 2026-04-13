@@ -16,10 +16,12 @@ import Button from "@/components/shared/Buttons";
 import { useState } from "react";
 import SelectField from "@/components/shared/SelectField";
 import { cn } from "@/lib/utils";
+import { useTranslation } from 'react-i18next';
 
 export default function StandarListPage() {
   const role = useAuthStore((s) => s.user?.role || "admin");
   const data = STANDAR_LIST[role] || [];
+  const { t } = useTranslation();
 
   const [search, setSearch] = useState("");
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -36,7 +38,7 @@ export default function StandarListPage() {
   const columns: TableColumn<any>[] = [
     {
       key: "judul",
-      header: "Judul",
+      header: t('standarList.colTitle'),
       sortable: true,
       render: (item) => (
         <div className="flex flex-col">
@@ -51,7 +53,7 @@ export default function StandarListPage() {
     },
     {
       key: "bahasa",
-      header: "Bahasa",
+      header: t('standarList.colLanguage'),
       sortable: true,
       render: (item) => (
         <div className="flex flex-col">
@@ -61,7 +63,7 @@ export default function StandarListPage() {
     },
     {
       key: "kategori",
-      header: "Kategori",
+      header: t('standarList.colCategory'),
       sortable: true,
       render: (item) => (
         <span className="text-sm text-gray-700">{item.kategori || "-"}</span>
@@ -69,20 +71,20 @@ export default function StandarListPage() {
     },
     {
       key: "terdaftarDiizinkan",
-      header: "Terdaftar Diizinkan",
+      header: t('standarList.colRegistered'),
       sortable: true,
       render: (item) => <Badge value={item.terdaftarDiizinkan > 0} />,
     },
     {
       key: "tidakTerdaftarDiizinkan",
-      header: "Tidak Terdaftar Diizinkan",
+      header: t('standarList.colUnregistered'),
       sortable: true,
       render: (item) => <Badge value={item.tidakTerdaftarDiizinkan > 0} />,
     },
   ];
 
   // Render tombol Aksi di sebelah kanan
-  const renderActions = (item: CourseData) => (
+  const renderActions = (_item: CourseData) => (
     <div className="flex items-center justify-end gap-3">
       <button className="w-8 h-8 flex items-center justify-center rounded-full bg-blue-50 text-blue-500 hover:bg-blue-100 transition-colors">
         <FontAwesomeIcon icon={faEye} size="sm" />
@@ -98,11 +100,11 @@ export default function StandarListPage() {
       {/* SECTION SEARCH & FILTER */}
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2 text-left">
-          <h3 className="text-sm font-semibold text-black-900">Telusuri</h3>
+          <h3 className="text-sm font-semibold text-black-900">{t('courseSearch.searchLabel')}</h3>
           <div className="flex items-center gap-4">
             <div className="flex-1">
               <TextInput
-                placeholder="Masukkan nama mata kuliah"
+                placeholder={t('courseSearch.searchPlaceholder')}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 appearance="outline"
@@ -129,28 +131,28 @@ export default function StandarListPage() {
           <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-top-2 duration-300">
             <div className="flex items-center gap-4">
               <span className="text-[11px] font-bold text-white-400 uppercase tracking-widest whitespace-nowrap">
-                Advanced Search
+                {t('courseSearch.advancedSearch')}
               </span>
               <div className="h-[1px] w-full bg-white-100" />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-6 text-left">
               <TextInput
-                label="Judul"
-                placeholder="Masukkan judul mata kuliah"
+                label={t('courseSearch.titleLbl')}
+                placeholder={t('courseSearch.titlePlaceholder')}
                 appearance="outline"
                 variant="primary"
               />
               <TextInput
-                label="Kode"
-                placeholder="Masukkan kode mata kuliah"
+                label={t('courseSearch.codeLbl')}
+                placeholder={t('courseSearch.codePlaceholder')}
                 appearance="outline"
                 variant="primary"
               />
 
               <SelectField
-                label="Kategori Mata Kuliah"
-                placeholder="Pilih kategori mata kuliah"
+                label={t('courseSearch.categoryLbl')}
+                placeholder={t('courseSearch.categoryPlaceholder')}
                 options={[{ label: "Programming", value: "prog" }]}
                 value={filters.kategori}
                 onChange={(v) =>
@@ -160,8 +162,8 @@ export default function StandarListPage() {
               />
 
               <SelectField
-                label="Bahasa Mata Kuliah"
-                placeholder="Semua"
+                label={t('courseSearch.languageLbl')}
+                placeholder={t('courseSearch.all')}
                 options={[
                   { label: "Indonesia", value: "id" },
                   { label: "English", value: "en" },
@@ -174,24 +176,24 @@ export default function StandarListPage() {
               />
 
               <SelectField
-                label="Akses Mata Kuliah"
-                placeholder="Semua"
+                label={t('courseSearch.accessLbl')}
+                placeholder={t('courseSearch.all')}
                 options={[]}
                 onChange={() => {}}
                 variant="outline"
               />
 
               <SelectField
-                label="Pendaftaran"
-                placeholder="Semua"
+                label={t('courseSearch.registrationLbl')}
+                placeholder={t('courseSearch.all')}
                 options={[]}
                 onChange={() => {}}
                 variant="outline"
               />
 
               <SelectField
-                label="Berhenti Berlangganan"
-                placeholder="Semua"
+                label={t('courseSearch.unsubscribeLbl')}
+                placeholder={t('courseSearch.all')}
                 options={[]}
                 onChange={() => {}}
                 variant="outline"
@@ -201,7 +203,7 @@ export default function StandarListPage() {
             <div className="flex justify-end items-center gap-8 mt-2">
               <button className="flex items-center gap-2 text-sm font-semibold text-white-400 hover:text-primary-500 transition-colors">
                 <FontAwesomeIcon icon={faRotateRight} className="text-xs" />
-                Atur Ulang
+                {t('courseSearch.resetFilters')}
               </button>
 
               <Button
@@ -212,7 +214,7 @@ export default function StandarListPage() {
                 }
                 className="px-10 rounded-xl py-3"
               >
-                Telusuri
+                {t('courseSearch.search')}
               </Button>
             </div>
           </div>
@@ -222,9 +224,9 @@ export default function StandarListPage() {
       {/* TABLE SECTION */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-black-900">List</h3>
+          <h3 className="text-sm font-semibold text-black-900">{t('courseSearch.list')}</h3>
           <div className="flex items-center gap-2 text-xs text-white-400 cursor-pointer hover:text-primary-500 transition-colors">
-            <span>Tampilkan 10 Data</span>
+            <span>{t('courseSearch.showData')}</span>
             <FontAwesomeIcon icon={faChevronDown} className="text-[10px]" />
           </div>
         </div>
@@ -243,6 +245,7 @@ export default function StandarListPage() {
  * Komponen Kecil untuk Badge Ya/Tidak sesuai screenshot
  */
 function Badge({ value }: { value: boolean }) {
+  const { t } = useTranslation();
   return (
     <div
       className={`
@@ -254,7 +257,7 @@ function Badge({ value }: { value: boolean }) {
         }
       `}
     >
-      {value ? "Ya" : "Tidak"}
+      {value ? t('courseSearch.badgeYes') : t('courseSearch.badgeNo')}
     </div>
   );
 }

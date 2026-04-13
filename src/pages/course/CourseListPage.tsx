@@ -4,11 +4,13 @@ import Button from "@/components/shared/Buttons";
 import Tabs from "@/components/shared/Tabs";
 import StandarListPage from "./StandarListPage";
 import ManajemenListPage from "./ManajemenListPage";
+import { useTranslation } from 'react-i18next';
 
 export default function CourseListPage() {
+  const { t } = useTranslation();
   const myTabs = [
-    { label: "List Standar", key: "standar" },
-    { label: "List Manajemen", key: "manajemen" },
+    { label: t('courseListPage.tabStandar'), key: "standar" },
+    { label: t('courseListPage.tabManajemen'), key: "manajemen" },
   ];
 
   const [activeTab, setActiveTab] = useState("standar");
@@ -21,8 +23,8 @@ export default function CourseListPage() {
     <div className="space-y-6">
       <div className="w-full flex">
         <PageHeader
-          title="Daftar Mata Kuliah"
-          description="Kelola seluruh mata kuliah di Smart Exam."
+          title={t('courseListPage.title')}
+          description={t('courseListPage.description')}
         />
       </div>
 
@@ -37,7 +39,7 @@ export default function CourseListPage() {
           />
 
           <Button variant="primary" className="mb-2">
-            Tambah Mata Kuliah
+            {t('courseListPage.addCourse')}
           </Button>
         </div>
 

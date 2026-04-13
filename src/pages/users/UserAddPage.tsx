@@ -3,17 +3,14 @@ import { useNavigate } from '@tanstack/react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowLeft, faPlus } from '@fortawesome/free-solid-svg-icons';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 
 import Button from '@/components/shared/Buttons';
 import TextInput from '@/components/shared/TextInput';
 import SelectField from '@/components/shared/SelectField';
 import RadioButton from '@/components/shared/RadioButton';
 
-const ROLE_OPTIONS = [
-  { label: 'Admin', value: 'admin' },
-  { label: 'Guru / Pengajar', value: 'teacher' },
-  { label: 'Siswa', value: 'student' },
-];
+// Role options moved inside component for i18n
 
 const TIMEZONE_OPTIONS = [
   { label: '(GMT+07:00) Jakarta, Bangkok, Hanoi', value: 'Asia/Jakarta' },
@@ -23,6 +20,13 @@ const TIMEZONE_OPTIONS = [
 
 export default function UserAddPage() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
+
+  const ROLE_OPTIONS = [
+    { label: t('userAdd.roleAdmin'), value: 'admin' },
+    { label: t('userAdd.roleTeacher'), value: 'teacher' },
+    { label: t('userAdd.roleStudent'), value: 'student' },
+  ];
 
   const [form, setForm] = useState({
     name: '',
@@ -48,7 +52,7 @@ export default function UserAddPage() {
     setIsSubmitting(true);
     try {
       // TODO: Replace with actual POST /api/v1/users API call
-      toast.info('Fitur tambah pengguna via admin akan segera tersedia.');
+      toast.info(t('userAdd.toastInfo'));
       navigate({ to: '/users/list' });
     } finally {
       setIsSubmitting(false);
@@ -64,14 +68,14 @@ export default function UserAddPage() {
         >
           <FontAwesomeIcon icon={faArrowLeft} className="text-white-400" />
         </button>
-        <h1 className="text-2xl font-bold text-gray-900">Tambah Pengguna</h1>
+        <h1 className="text-2xl font-bold text-gray-900">{t('userAdd.title')}</h1>
       </div>
 
       <div className="bg-white rounded-4xl p-10 border border-white-100 shadow-sm">
         <form className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8" onSubmit={handleSubmit}>
           <TextInput
-            label="Nama Lengkap"
-            placeholder="Masukkan nama lengkap"
+            label={t('userAdd.fullName')}
+            placeholder={t('userAdd.fullNamePlaceholder')}
             required
             appearance="outline"
             inputClassName="rounded-2xl"
@@ -79,9 +83,9 @@ export default function UserAddPage() {
             onChange={(e) => updateField('name', e.target.value)}
           />
           <TextInput
-            label="Email"
+            label={t('userAdd.email')}
             type="email"
-            placeholder="Masukkan email"
+            placeholder={t('userAdd.emailPlaceholder')}
             required
             appearance="outline"
             inputClassName="rounded-2xl"
@@ -89,16 +93,16 @@ export default function UserAddPage() {
             onChange={(e) => updateField('email', e.target.value)}
           />
           <TextInput
-            label="Nomor Telepon"
-            placeholder="Masukkan nomor telepon"
+            label={t('userAdd.phone')}
+            placeholder={t('userAdd.phonePlaceholder')}
             appearance="outline"
             inputClassName="rounded-2xl"
             value={form.phone}
             onChange={(e) => updateField('phone', e.target.value)}
           />
           <SelectField
-            label="Role"
-            placeholder="Pilih role..."
+            label={t('userAdd.role')}
+            placeholder={t('userAdd.rolePlaceholder')}
             options={ROLE_OPTIONS}
             value={form.role}
             onChange={(v) => updateField('role', v)}
@@ -106,9 +110,9 @@ export default function UserAddPage() {
             required
           />
           <TextInput
-            label="Password"
+            label={t('userAdd.password')}
             type="password"
-            placeholder="Minimal 8 karakter, huruf besar, kecil, dan angka"
+            placeholder={t('userAdd.passwordPlaceholder')}
             required
             appearance="outline"
             inputClassName="rounded-2xl"
@@ -116,7 +120,7 @@ export default function UserAddPage() {
             onChange={(e) => updateField('password', e.target.value)}
           />
           <SelectField
-            label="Zona Waktu"
+            label={t('userAdd.timezone')}
             options={TIMEZONE_OPTIONS}
             value={form.timezone}
             onChange={(v) => updateField('timezone', v)}
@@ -124,10 +128,10 @@ export default function UserAddPage() {
           />
 
           <div className="flex flex-col gap-3">
-            <label className="text-sm font-semibold text-gray-900">Status Akun</label>
+            <label className="text-sm font-semibold text-gray-900">{t('userAdd.accountStatus')}</label>
             <div className="flex items-center gap-8">
-              <RadioButton label="Aktif" name="account_status" checked={form.status === 'active'} onChange={() => updateField('status', 'active')} />
-              <RadioButton label="Tidak Aktif" name="account_status" checked={form.status === 'inactive'} onChange={() => updateField('status', 'inactive')} />
+              <RadioButton label={t('userAdd.statusActive')} name="account_status" checked={form.status === 'active'} onChange={() => updateField('status', 'active')} />
+              <RadioButton label={t('userAdd.statusInactive')} name="account_status" checked={form.status === 'inactive'} onChange={() => updateField('status', 'inactive')} />
             </div>
           </div>
 
@@ -139,7 +143,7 @@ export default function UserAddPage() {
               disabled={!isFormValid || isSubmitting}
               leftIcon={<FontAwesomeIcon icon={faPlus} className="text-xs" />}
             >
-              {isSubmitting ? 'Menyimpan...' : 'Simpan'}
+              {isSubmitting ? t('userAdd.saving') : t('userAdd.save')}
             </Button>
             <Button
               type="button"
@@ -148,7 +152,7 @@ export default function UserAddPage() {
               className="px-10 py-3 rounded-full"
               onClick={() => navigate({ to: '/users/list' })}
             >
-              Batal
+              {t('userAdd.cancel')}
             </Button>
           </div>
         </form>

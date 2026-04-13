@@ -3,11 +3,13 @@ import { cn } from '@/lib/utils';
 import Button from '@/components/shared/Buttons';
 import { useNavigate } from '@tanstack/react-router';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 
 import { DUMMY_QUESTIONS } from '@/data/exam_test.data';
 
 export default function ExamTestPage() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const [answers, setAnswers] = useState<Record<number, string>>({
     1: 'b',
@@ -87,7 +89,7 @@ export default function ExamTestPage() {
             appearance="solid" 
             className="!bg-orange-500 hover:!bg-orange-600 !text-white-00 px-12 py-2.5 shadow-sm transform hover:scale-105 active:scale-95"
             onClick={() => {
-              toast.success("Tes berhasil diakhiri! Data tersimpan.");
+              toast.success(t('examTest.toastSuccess'));
               
               navigate({ 
                 to: '/my-exams/available/$examId/$testId', 
@@ -98,7 +100,7 @@ export default function ExamTestPage() {
               });
             }}
           >
-            Akhiri Tes
+            {t('examTest.endTest')}
           </Button>
         </div>
 
