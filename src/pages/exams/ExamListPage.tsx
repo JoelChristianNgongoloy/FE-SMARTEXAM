@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { useAuthStore } from '@/stores/auth.store';
+import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEllipsisVertical, faUsers } from '@fortawesome/free-solid-svg-icons';
 import PageHeader from '@/components/shared/PageHeader';
@@ -13,6 +14,7 @@ import type { Exam } from '@/data/exams.data';
 import { DEFAULT_EXAMS, CATEGORY_OPTIONS } from '@/data/exams.data';
 
 export default function ExamListPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
 
@@ -45,8 +47,8 @@ export default function ExamListPage() {
     <div className="space-y-6 rounded-2xl border border-white-200 bg-white-00 p-6">
       {/* Page Header */}
       <PageHeader
-        title="Daftar Ujian"
-        description={`Buat dan kelola jadwal ujian, ${user?.name}.`}
+        title={t('examList.title')}
+        description={t('examList.description', { name: user?.name })}
       />
 
       {/* Filter Section */}
@@ -55,8 +57,8 @@ export default function ExamListPage() {
           {/* Search Input */}
           <div className="md:col-span-2">
             <TextInput
-              label="Nama Ujian"
-              placeholder="Masukkan nama ujian"
+              label={t('examList.searchLabel')}
+              placeholder={t('examList.searchPlaceholder')}
               value={filters.search}
               onChange={(e) =>
                 setFilters((prev) => ({ ...prev, search: e.target.value }))
@@ -68,8 +70,8 @@ export default function ExamListPage() {
           {/* Category Select */}
           <div>
             <SelectField
-              label="Kategori"
-              placeholder="Pilih kategori"
+              label={t('examList.category')}
+              placeholder={t('examList.categoryPlaceholder')}
               options={CATEGORY_OPTIONS}
               value={filters.category}
               onChange={(value) =>
@@ -85,9 +87,9 @@ export default function ExamListPage() {
           <div className="flex gap-3">
             <div className="flex-1">
               <SelectField
-                label="Urutkan"
-                placeholder="Pilih urutan"
-                options={[{ label: 'Tidak Ada', value: '' }]}
+                label={t('examList.sort')}
+                placeholder={t('examList.sortPlaceholder')}
+                options={[{ label: t('examList.noOption'), value: '' }]}
                 value={filters.sort}
                 onChange={(value) =>
                   setFilters((prev) => ({ ...prev, sort: value as string }))
@@ -99,7 +101,7 @@ export default function ExamListPage() {
               appearance="soft"
               className="mt-7 h-10"
             >
-              Telusuri
+              {t('common.searchAction')}
             </Button>
           </div>
         </div>
@@ -107,8 +109,8 @@ export default function ExamListPage() {
 
       {/* Info Section */}
       <div className="flex items-center justify-between text-sm text-white-500">
-        <span>List</span>
-        <span>Menampilkan {filteredExams.length} data</span>
+        <span>{t('common.list')}</span>
+        <span>{t('common.showing', { count: filteredExams.length })}</span>
       </div>
 
       {/* Exam Cards Grid */}
@@ -135,7 +137,7 @@ export default function ExamListPage() {
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   <span className="flex items-center gap-1 text-xs text-white-500">
                     <FontAwesomeIcon icon={faUsers} className="w-3 h-3" />
-                    {exam.students} Peserta
+                    {t('examList.participants', { count: exam.students })}
                   </span>
                   <Badge
                     variant={exam.category === 'Teori' ? 'primary' : 'neutral'}
@@ -171,10 +173,10 @@ export default function ExamListPage() {
         <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white-200 bg-white-50 py-12">
           <div className="mb-3 text-4xl">📋</div>
           <h3 className="font-semibold text-black-900">
-            Tidak ada ujian yang ditemukan
+            {t('examList.emptyTitle')}
           </h3>
           <p className="text-sm text-white-500">
-            Coba ubah filter pencarian anda
+            {t('examList.emptyDesc')}
           </p>
         </div>
       )}

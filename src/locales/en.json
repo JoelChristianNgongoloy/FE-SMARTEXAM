@@ -1,12 +1,13 @@
 {
   "app": {
     "name": "SmartExam",
-    "copyright": "© 2026 SmartExam. All rights reserved."
+    "copyright": "© {{year}} {{company}} | All rights reserved."
   },
   "auth": {
     "login": {
       "title": "Welcome!",
       "subtitle": "Manage exams more easily and organized with <bold>SmartExam</bold>. Start now, free.",
+      "subtitlePlain": "Manage exams more easily and organized with",
       "email": "Email",
       "emailPlaceholder": "name@email.com",
       "password": "Password",
@@ -15,12 +16,20 @@
       "forgotPasswordToast": "Forgot password feature coming soon.",
       "submit": "Sign In",
       "submitting": "Processing...",
-      "noAccount": "Don't have an account? Contact <bold>Administrator</bold> to register.",
-      "success": "Login successful! Welcome, {{name}}."
+      "noAccount": "Don't have an account? Contact",
+      "noAccountAdmin": "Administrator",
+      "noAccountSuffix": "to register.",
+      "success": "Login successful! Welcome, {{name}}.",
+      "hero1Title": "Exams made easier\nand organized",
+      "hero1Desc": "Create exams, manage participants, and monitor results — all in one platform.",
+      "hero2Title": "Easy to use\nfor everyone",
+      "hero2Desc": "An intuitive interface designed for teachers, lecturers, and exam administrators.",
+      "hero3Title": "Secure and\ntrusted",
+      "hero3Desc": "Exam data is encrypted and securely stored on our servers."
     },
     "register": {
       "title": "Create new account",
-      "subtitle": "Register now and start your journey with <bold>SmartExam</bold>.",
+      "subtitle": "Register now and start your journey with",
       "name": "Full Name",
       "namePlaceholder": "John Doe",
       "email": "Email",
@@ -33,7 +42,13 @@
       "submitting": "Processing...",
       "hasAccount": "Already have an account?",
       "loginLink": "Sign In",
-      "success": "Registration successful! Please login."
+      "success": "Registration successful! Please login.",
+      "hero1Title": "Start your journey\ntoday",
+      "hero1Desc": "Create and manage exams easily. Register and reach your best potential.",
+      "hero2Title": "Free forever",
+      "hero2Desc": "Enjoy all core features at no cost. Upgrade anytime.",
+      "hero3Title": "Join thousands\nof users",
+      "hero3Desc": "A growing educator community across Indonesia."
     },
     "logout": {
       "confirmTitle": "Confirm Logout",
@@ -85,7 +100,11 @@
     "next": "Next",
     "previous": "Previous",
     "submit": "Submit",
-    "close": "Close"
+    "close": "Close",
+    "list": "List",
+    "showing": "Showing {{count}} data",
+    "searchAction": "Search",
+    "online": "Online"
   },
   "error": {
     "generic": "An error occurred. Please try again.",
@@ -102,5 +121,176 @@
     "passwordLower": "Password must contain a lowercase letter",
     "passwordUpper": "Password must contain an uppercase letter",
     "passwordDigit": "Password must contain a number"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back, {{name}}!",
+    "chartTitleStudent": "Your Score Progress",
+    "chartTitleDefault": "Monthly Average Score",
+    "chartSubtitle": "Last 12 months",
+    "donutTitleStudent": "Exam Status",
+    "donutTitleDefault": "Subject Distribution",
+    "donutSubtitleStudent": "Based on results",
+    "donutSubtitleDefault": "Based on exam count",
+    "activityTitleStudent": "Recent Exams",
+    "activityTitleDefault": "Recent Activity",
+    "activitySubtitle": "Last 5 entries",
+    "colTitle": "Title",
+    "colSubject": "Subject",
+    "colDate": "Date",
+    "colStatus": "Status",
+    "progressTitle": "Study Progress",
+    "progressSubtitle": "Current semester",
+    "examsCompleted": "Exams Completed",
+    "averageScore": "Average Score",
+    "examAttendance": "Exam Attendance",
+    "passTarget": "Pass Target",
+    "passTargetCount": "{{count}} passed",
+    "leaderboardTitle": "Student Rankings",
+    "leaderboardSubtitle": "Top 5 by average score",
+    "examsCount": "{{count}} exams",
+    "trendText": "{{value}} from previous period",
+    "chartScore": "Score",
+    "chartTarget": "Target",
+    "examUnit": "exams"
+  },
+  "forbidden": {
+    "code": "403",
+    "title": "Access Denied",
+    "description": "You don't have permission to access this page. Contact Administrator if this is a mistake.",
+    "backToDashboard": "Back to Dashboard"
+  },
+  "reports": {
+    "title": "Reports",
+    "description": "View exam reports and statistics, {{name}}.",
+    "emptyTitle": "Reports ready to build",
+    "emptyDesc": "This page will show score trends, exam participation, and overall performance in a more detailed report format."
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Configure SmartExam platform, {{name}}.",
+    "emptyTitle": "Platform settings coming here",
+    "emptyDesc": "This module will be used to manage branding, exam policies, user access, and system preferences centrally."
+  },
+  "examList": {
+    "title": "Exam List",
+    "description": "Create and manage exam schedules, {{name}}.",
+    "searchLabel": "Exam Name",
+    "searchPlaceholder": "Enter exam name",
+    "category": "Category",
+    "categoryPlaceholder": "Select category",
+    "sort": "Sort By",
+    "sortPlaceholder": "Select order",
+    "noOption": "None",
+    "participants": "{{count}} Participants",
+    "emptyTitle": "No exams found",
+    "emptyDesc": "Try changing your search filters"
+  },
+  "questionBank": {
+    "title": "Question Bank",
+    "description": "Manage question collections for various exams, {{name}}.",
+    "addQuestion": "Add Question",
+    "selectSession": "Select session...",
+    "subject": "Subject",
+    "subjectPlaceholder": "Select subject...",
+    "categoryLabel": "Select question category...",
+    "categoryPlaceholder": "Select question category...",
+    "testLabel": "Test",
+    "testPlaceholder": "All Exercises",
+    "difficulty": "Difficulty",
+    "difficultyPlaceholder": "All",
+    "answerType": "Answer Type",
+    "answerTypePlaceholder": "All",
+    "questionId": "Question ID",
+    "questionIdPlaceholder": "Enter question ID...",
+    "questionDesc": "Question Description",
+    "questionDescPlaceholder": "Enter question description..."
+  },
+  "availableExams": {
+    "title": "Course Management",
+    "description": "Find classes you can join, {{name}}.",
+    "searchLabel": "Course Name",
+    "searchPlaceholder": "Enter course name",
+    "category": "Category",
+    "filteredBy": "Filtered by:",
+    "emptyTitle": "No courses found",
+    "emptyDesc": "Try adjusting your search keywords or category filter.",
+    "joinClass": "Join Class",
+    "students": "{{count}} Students"
+  },
+  "examHistory": {
+    "title": "Exam History",
+    "description": "View your exam history and results, {{name}}.",
+    "emptyTitle": "Exam history is empty",
+    "emptyDesc": "After you complete exams, scores, pass status, and completion time will be summarized on this page."
+  },
+  "teachers": {
+    "title": "Teachers",
+    "description": "Manage teacher and instructor data, {{name}}.",
+    "emptyTitle": "No teacher data available",
+    "emptyDesc": "This page will be used to manage instructor profiles, subjects, and class distribution and responsibilities."
+  },
+  "userList": {
+    "title": "User List",
+    "description": "Manage all platform user accounts.",
+    "addUser": "Add User",
+    "searchLabel": "Search",
+    "searchPlaceholder": "Enter user name or email",
+    "advancedSearch": "Advanced Search",
+    "firstName": "First Name",
+    "firstNamePlaceholder": "Enter first name",
+    "lastName": "Last Name",
+    "lastNamePlaceholder": "Enter last name",
+    "registeredName": "Registered Name",
+    "registeredNamePlaceholder": "Enter registered name",
+    "email": "Email",
+    "emailPlaceholder": "Enter email",
+    "userCode": "User Code",
+    "userCodePlaceholder": "Enter code",
+    "group": "Group/Class",
+    "groupPlaceholder": "Select group...",
+    "profile": "Profile",
+    "profilePlaceholder": "All",
+    "accountStatus": "Account Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "weakPassword": "Search for weak passwords",
+    "showData": "Show 10 Data",
+    "colName": "Name",
+    "colStatus": "Status",
+    "colProfile": "Profile",
+    "colEmail": "Email",
+    "colRegDate": "Registration Date",
+    "colLastLogin": "Last Login",
+    "courseList": "Course List",
+    "courseSessions": "Course Sessions",
+    "loginAs": "Login As",
+    "activityReport": "Activity Report",
+    "editProfile": "Edit Profile",
+    "addSkill": "Add Skill",
+    "calendarSchedule": "Calendar Schedule",
+    "anonymizeData": "Anonymize Data",
+    "deleteUser": "Delete User"
+  },
+  "header": {
+    "searchPlaceholder": "Search menus, pages, or features...",
+    "searchLabel": "Search menus, pages, or features"
+  },
+  "sidebar": {
+    "closeSidebar": "Close Sidebar",
+    "openSidebar": "Open Sidebar",
+    "logout": "Logout"
+  },
+  "footer": {
+    "howItWorks": "How it works",
+    "helpCenter": "Help Center",
+    "contactUs": "Contact Us"
+  },
+  "errorBoundary": {
+    "oops": "Oops",
+    "title": "Page Error",
+    "description": "An error occurred while loading this page. Try again or reload.",
+    "retry": "Try Again",
+    "reload": "Reload"
   }
 }

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useAuthStore } from '@/stores/auth.store';
+import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlus, faArrowsRotate, faPencil, faTrash, faListCheck, faFilePen } from "@fortawesome/free-solid-svg-icons";
 import PageHeader from '@/components/shared/PageHeader';
@@ -19,6 +20,7 @@ interface BankSoal {
 }
 
 export default function QuestionBankPage() {
+  const { t } = useTranslation();
   const [isEmpty] = useState(false);
   const [sortField, setSortField] = useState<string>("id");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
@@ -118,11 +120,11 @@ export default function QuestionBankPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Bank Soal"
-        description={`Kelola kumpulan soal untuk berbagai ujian, ${user?.name}.`}
+        title={t('questionBank.title')}
+        description={t('questionBank.description', { name: user?.name })}
         actions={
           <Buttons variant={"primary"} leftIcon={<span className="text-xs"><FontAwesomeIcon icon={faPlus} /></span>}>
-            Tambah Soal
+            {t('questionBank.addQuestion')}
           </Buttons>
         }
       />
@@ -130,30 +132,30 @@ export default function QuestionBankPage() {
         <div className="bg-white p-4 rounded-xl shadow-sm mb-6">
           <div className="grid grid-cols-3 gap-4">
         
-            <SelectField label='Pilih sesi ...' placeholder='Pilih sesi ...' options={[{ value: '1', label: 'Sesi 1' }, { value: '2', label: 'Sesi 2' }]} onChange={() => {}} />
+            <SelectField label={t('questionBank.selectSession')} placeholder={t('questionBank.selectSession')} options={[{ value: '1', label: 'Sesi 1' }, { value: '2', label: 'Sesi 2' }]} onChange={() => {}} />
 
-            <SelectField label='Mata Kuliah' placeholder='Pilih mata kuliah ...' options={[{ value: 'matematika', label: 'Matematika' }, { value: 'fisika', label: 'Fisika' }, { value: 'kimia', label: 'Kimia' }, { value: 'logika', label: 'Logika' }, { value: 'teologi', label: 'Teologi' }]} onChange={() => {}} />
+            <SelectField label={t('questionBank.subject')} placeholder={t('questionBank.subjectPlaceholder')} options={[{ value: 'matematika', label: 'Matematika' }, { value: 'fisika', label: 'Fisika' }, { value: 'kimia', label: 'Kimia' }, { value: 'logika', label: 'Logika' }, { value: 'teologi', label: 'Teologi' }]} onChange={() => {}} />
             
-            <SelectField label='Pilih kategori soal ...' placeholder='Pilih kategori soal ...' options={[{ value: '1', label: 'Kategori 1' }, { value: '2', label: 'Kategori 2' }]} onChange={() => {}} />
+            <SelectField label={t('questionBank.categoryLabel')} placeholder={t('questionBank.categoryPlaceholder')} options={[{ value: '1', label: 'Kategori 1' }, { value: '2', label: 'Kategori 2' }]} onChange={() => {}} />
             
-            <SelectField label='Tes' placeholder='Seluruh Latihan' options={[{ value: '1', label: 'Seluruh Latihan' }, { value: '2', label: 'Tes' }, { value: '3', label: 'Tes' }]} onChange={() => {}} />
+            <SelectField label={t('questionBank.testLabel')} placeholder={t('questionBank.testPlaceholder')} options={[{ value: '1', label: 'Seluruh Latihan' }, { value: '2', label: 'Tes' }, { value: '3', label: 'Tes' }]} onChange={() => {}} />
 
-            <SelectField label='Kesulitan' placeholder='Semua' options={[{ value: '1', label: '1' }, { value: '2', label: '2' }, { value: '3', label: '3' }]} onChange={() => {}} />
+            <SelectField label={t('questionBank.difficulty')} placeholder={t('questionBank.difficultyPlaceholder')} options={[{ value: '1', label: '1' }, { value: '2', label: '2' }, { value: '3', label: '3' }]} onChange={() => {}} />
 
-            <SelectField label='Tipe Jawaban' placeholder='Semua' options={[{ value: '1', label: 'Esai' }, { value: '2', label: 'Pilihan Ganda' }]} onChange={() => {}} />
+            <SelectField label={t('questionBank.answerType')} placeholder={t('questionBank.answerTypePlaceholder')} options={[{ value: '1', label: 'Esai' }, { value: '2', label: 'Pilihan Ganda' }]} onChange={() => {}} />
             
-            <TextInput label='ID Soal' placeholder='Masukkan id soal ...' />
+            <TextInput label={t('questionBank.questionId')} placeholder={t('questionBank.questionIdPlaceholder')} />
 
-            <TextInput label='Deskripsi Soal' placeholder='Masukkan deskripsi soal ...' />
+            <TextInput label={t('questionBank.questionDesc')} placeholder={t('questionBank.questionDescPlaceholder')} />
 
           </div>
 
           <div className="flex justify-end mt-4 gap-2">
             <Buttons variant={"neutral"} leftIcon={<span className="text-sm"><FontAwesomeIcon icon={faArrowsRotate} /></span>}>
-              Atur Ulang
+              {t('common.reset')}
             </Buttons>
             <Buttons variant={"primary"}>
-              Filter
+              {t('common.filter')}
             </Buttons>
           </div>
         </div>

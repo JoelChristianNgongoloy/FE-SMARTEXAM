@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import { 
   faPlus, faSearch, faSlidersH, faEye, faChevronDown, 
   faBookOpen, faChartPie, faUserCircle, faFileAlt, 
@@ -55,6 +56,7 @@ function DropdownItem({ icon, label, variant = 'default', onClick }: DropdownIte
 }
 
 export default function UserListPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
@@ -69,7 +71,7 @@ export default function UserListPage() {
     },
     {
       key: 'name',
-      header: <span className="text-primary-500 font-bold">Nama</span>,
+      header: <span className="text-primary-500 font-bold">{t('userList.colName')}</span>,
       render: (item) => (
         <div className="flex items-center gap-3">
           <img 
@@ -86,7 +88,7 @@ export default function UserListPage() {
     },
     { 
       key: 'status', 
-      header: <HeaderWithArrow title="Status" />, 
+      header: <HeaderWithArrow title={t('userList.colStatus')} />, 
       render: (item) => (
         <Badge 
           text={item.status} 
@@ -97,26 +99,26 @@ export default function UserListPage() {
     },
     { 
       key: 'role', 
-      header: <HeaderWithArrow title="Profil" />, 
+      header: <HeaderWithArrow title={t('userList.colProfile')} />, 
       render: (item) => <span className="text-black-700">{item.role}</span> 
     },
-    { key: 'email', header: <HeaderWithArrow title="Email" />, render: (item) => <span className="text-primary-500 underline text-xs">{item.email}</span> },
-    { key: 'registrationDate', header: <HeaderWithArrow title="Tanggal Registrasi" />, render: (item) => <span className="text-white-500 text-[11px]">{item.registrationDate}</span> },
-    { key: 'lastLogin', header: <HeaderWithArrow title="Login Terakhir" />, render: (item) => <span className="text-white-500 text-[11px]">{item.lastLogin}</span> },
+    { key: 'email', header: <HeaderWithArrow title={t('userList.colEmail')} />, render: (item) => <span className="text-primary-500 underline text-xs">{item.email}</span> },
+    { key: 'registrationDate', header: <HeaderWithArrow title={t('userList.colRegDate')} />, render: (item) => <span className="text-white-500 text-[11px]">{item.registrationDate}</span> },
+    { key: 'lastLogin', header: <HeaderWithArrow title={t('userList.colLastLogin')} />, render: (item) => <span className="text-white-500 text-[11px]">{item.lastLogin}</span> },
   ];
 
   return (
     <div className="space-y-8 p-6 bg-gray-50 min-h-screen font-sans">
       <PageHeader
-        title="Daftar Pengguna"
-        description="Kelola seluruh akun pengguna platform."
+        title={t('userList.title')}
+        description={t('userList.description')}
         actions={
           <Button 
             onClick={() => navigate({ to: '/users/add' })} 
             leftIcon={<FontAwesomeIcon icon={faPlus} className="text-[10px]" />} 
             className="px-5 py-2.5 h-fit active:scale-100 hover:shadow-sm transition-all duration-200"
           >
-            Tambah Pengguna
+            {t('userList.addUser')}
           </Button>
         }
       />
@@ -126,11 +128,11 @@ export default function UserListPage() {
         
         {/* BAGIAN TELUSURI */}
         <div className="flex flex-col gap-2">
-          <p className="text-xs font-bold text-black-900 opacity-60 ml-1">Telusuri</p>
+          <p className="text-xs font-bold text-black-900 opacity-60 ml-1">{t('userList.searchLabel')}</p>
           <div className="flex items-center gap-3">
             <div className="w-full max-w-xl">
               <TextInput 
-                placeholder="Masukkan nama atau email pengguna" 
+                placeholder={t('userList.searchPlaceholder')} 
                 value={searchTerm} 
                 onChange={(e) => setSearchTerm(e.target.value)} 
                 appearance="outline" 
@@ -154,7 +156,7 @@ export default function UserListPage() {
               className="flex items-center gap-2 px-6 py-2.5 rounded-2xl font-bold text-sm transition-all active:scale-95 shadow-sm hover:brightness-95 bg-primary-50 text-primary-500"
             >
               <FontAwesomeIcon icon={faSearch} />
-              <span>Telusuri</span>
+              <span>{t('common.searchAction')}</span>
             </button>
           </div>
         </div>
@@ -163,34 +165,34 @@ export default function UserListPage() {
         {isAdvancedOpen && (
           <div className="bg-gray-50/50 p-6 rounded-2xl animate-in fade-in slide-in-from-top-2 duration-300 border border-white-100">
              <div className="flex items-center gap-4 mb-6">
-               <span className="text-xs font-bold text-white-400 shrink-0 uppercase tracking-widest">Advanced Search</span>
+               <span className="text-xs font-bold text-white-400 shrink-0 uppercase tracking-widest">{t('userList.advancedSearch')}</span>
                <div className="h-px w-full bg-white-100" />
              </div>
              <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-6">
-              <TextInput label="Nama Depan" placeholder="Masukkan nama depan" appearance="outline" inputClassName="rounded-2xl bg-white-00" />
-              <TextInput label="Nama Belakang" placeholder="Masukkan nama belakang" appearance="outline" inputClassName="rounded-2xl bg-white-00" />
-              <TextInput label="Nama Terdaftar" placeholder="Masukkan nama terdaftar" appearance="outline" inputClassName="rounded-2xl bg-white-00" />
-              <TextInput label="Email" placeholder="Masukkan email" appearance="outline" inputClassName="rounded-2xl bg-white-00" />
-              <TextInput label="Kode Pengguna" placeholder="Masukkan kode" appearance="outline" inputClassName="rounded-2xl bg-white-00" />
-              <SelectField label="Grup/Kelas" placeholder="Pilih grup..." options={[]} onChange={() => {}} variant="outline" className="max-w-full" />
-              <SelectField label="Profil" placeholder="Semua" options={[]} onChange={() => {}} variant="outline" className="max-w-full" />
+              <TextInput label={t('userList.firstName')} placeholder={t('userList.firstNamePlaceholder')} appearance="outline" inputClassName="rounded-2xl bg-white-00" />
+              <TextInput label={t('userList.lastName')} placeholder={t('userList.lastNamePlaceholder')} appearance="outline" inputClassName="rounded-2xl bg-white-00" />
+              <TextInput label={t('userList.registeredName')} placeholder={t('userList.registeredNamePlaceholder')} appearance="outline" inputClassName="rounded-2xl bg-white-00" />
+              <TextInput label={t('userList.email')} placeholder={t('userList.emailPlaceholder')} appearance="outline" inputClassName="rounded-2xl bg-white-00" />
+              <TextInput label={t('userList.userCode')} placeholder={t('userList.userCodePlaceholder')} appearance="outline" inputClassName="rounded-2xl bg-white-00" />
+              <SelectField label={t('userList.group')} placeholder={t('userList.groupPlaceholder')} options={[]} onChange={() => {}} variant="outline" className="max-w-full" />
+              <SelectField label={t('userList.profile')} placeholder={t('userList.profilePlaceholder')} options={[]} onChange={() => {}} variant="outline" className="max-w-full" />
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-semibold text-black-900">Status Akun</label>
+                <label className="text-sm font-semibold text-black-900">{t('userList.accountStatus')}</label>
                 <div className="flex items-center gap-6 mt-1">
-                  <RadioButton label="Aktif" name="status_adv" />
-                  <RadioButton label="Nonaktif" name="status_adv" />
+                  <RadioButton label={t('userList.active')} name="status_adv" />
+                  <RadioButton label={t('userList.inactive')} name="status_adv" />
                 </div>
               </div>
             </div>
             <div className="flex items-center justify-between mt-10 border-t border-white-100 pt-6">
-              <Checkbox label="Cari kata sandi yang lemah" shape="sm" />
+              <Checkbox label={t('userList.weakPassword')} shape="sm" />
               <div className="flex items-center gap-6">
                 <button className="flex items-center gap-2 text-white-400 hover:text-black-900 font-bold text-sm transition-colors">
                   <FontAwesomeIcon icon={faUndo} className="text-xs" />
-                  <span>Atur Ulang</span>
+                  <span>{t('common.reset')}</span>
                 </button>
                 <button className="px-8 py-2.5 rounded-2xl font-bold text-sm bg-primary-50 text-primary-500 hover:brightness-95 transition-all shadow-sm">
-                  Telusuri
+                  {t('common.searchAction')}
                 </button>
               </div>
             </div>
@@ -199,10 +201,10 @@ export default function UserListPage() {
 
         {/* GARIS PEMISAH LIST */}
         <div className="flex items-center gap-4 pt-2">
-          <span className="text-sm font-bold text-white-400 shrink-0 uppercase tracking-widest">List</span>
+          <span className="text-sm font-bold text-white-400 shrink-0 uppercase tracking-widest">{t('common.list')}</span>
           <div className="h-px w-full bg-white-100" />
           <div className="flex items-center gap-2 shrink-0 cursor-pointer group">
-            <span className="text-xs font-bold text-black-700">Tampilkan 10 Data</span>
+            <span className="text-xs font-bold text-black-700">{t('userList.showData')}</span>
             <FontAwesomeIcon icon={faChevronDown} className="text-[10px] text-white-400" />
           </div>
         </div>
@@ -226,20 +228,20 @@ export default function UserListPage() {
                   <FontAwesomeIcon icon={faChevronDown} size="sm" />
                 </button>
                 <div className="invisible group-hover:visible opacity-0 group-hover:opacity-100 absolute right-0 top-full mt-2 z-999 w-56 bg-white-00 rounded-2xl shadow-2xl border border-white-100 p-2 transition-all duration-300">
-                  <DropdownItem icon={faBookOpen} label="Daftar Mata Kuliah" />
-                  <DropdownItem icon={faChartPie} label="Sesi Mata Kuliah" />
-                  <DropdownItem icon={faUserCircle} label="Masuk Sebagai" />
-                  <DropdownItem icon={faFileAlt} label="Laporan Aktivitas" />
+                  <DropdownItem icon={faBookOpen} label={t('userList.courseList')} />
+                  <DropdownItem icon={faChartPie} label={t('userList.courseSessions')} />
+                  <DropdownItem icon={faUserCircle} label={t('userList.loginAs')} />
+                  <DropdownItem icon={faFileAlt} label={t('userList.activityReport')} />
                   <DropdownItem 
                     icon={faEdit} 
-                    label="Ubah Profil" 
+                    label={t('userList.editProfile')} 
                     onClick={() => navigate({ to: `/users/edit/${item.id}` })}
                   />
-                  <DropdownItem icon={faKey} label="Tambah Keahlian" />
-                  <DropdownItem icon={faCalendarAlt} label="Jadwal Kalender" />
-                  <DropdownItem icon={faEyeSlash} label="Anonimkan Data" />
+                  <DropdownItem icon={faKey} label={t('userList.addSkill')} />
+                  <DropdownItem icon={faCalendarAlt} label={t('userList.calendarSchedule')} />
+                  <DropdownItem icon={faEyeSlash} label={t('userList.anonymizeData')} />
                   <div className="my-2 border-t border-white-100 mx-2" />
-                  <DropdownItem icon={faTrashAlt} label="Hapus Pengguna" variant="danger" />
+                  <DropdownItem icon={faTrashAlt} label={t('userList.deleteUser')} variant="danger" />
                 </div>
               </div>
             </div>

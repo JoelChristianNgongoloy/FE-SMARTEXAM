@@ -1,12 +1,13 @@
 {
   "app": {
     "name": "SmartExam",
-    "copyright": "© 2026 SmartExam. All rights reserved."
+    "copyright": "© {{year}} {{company}} | All rights reserved."
   },
   "auth": {
     "login": {
       "title": "Selamat datang!",
       "subtitle": "Kelola ujian lebih mudah dan terorganisir dengan <bold>SmartExam</bold>. Mulai sekarang, gratis.",
+      "subtitlePlain": "Kelola ujian lebih mudah dan terorganisir dengan",
       "email": "Email",
       "emailPlaceholder": "nama@email.com",
       "password": "Password",
@@ -15,12 +16,20 @@
       "forgotPasswordToast": "Fitur lupa password akan segera hadir.",
       "submit": "Masuk",
       "submitting": "Memproses...",
-      "noAccount": "Belum punya akun? Hubungi <bold>Administrator</bold> untuk registrasi.",
-      "success": "Login berhasil! Selamat datang, {{name}}."
+      "noAccount": "Belum punya akun? Hubungi",
+      "noAccountAdmin": "Administrator",
+      "noAccountSuffix": "untuk registrasi.",
+      "success": "Login berhasil! Selamat datang, {{name}}.",
+      "hero1Title": "Ujian jadi lebih mudah\ndan terorganisir",
+      "hero1Desc": "Buat ujian, kelola peserta, dan pantau hasil — semuanya dalam satu platform.",
+      "hero2Title": "Mudah digunakan\nuntuk siapa saja",
+      "hero2Desc": "Antarmuka intuitif yang dirancang untuk guru, dosen, dan pengelola ujian.",
+      "hero3Title": "Aman dan\nterpercaya",
+      "hero3Desc": "Data ujian terenkripsi dan tersimpan aman di server kami."
     },
     "register": {
       "title": "Buat akun baru",
-      "subtitle": "Daftar sekarang dan mulai perjalanan bersama <bold>SmartExam</bold>.",
+      "subtitle": "Daftar sekarang dan mulai perjalanan bersama",
       "name": "Nama Lengkap",
       "namePlaceholder": "John Doe",
       "email": "Email",
@@ -33,7 +42,13 @@
       "submitting": "Memproses...",
       "hasAccount": "Sudah punya akun?",
       "loginLink": "Masuk",
-      "success": "Registrasi berhasil! Silakan login."
+      "success": "Registrasi berhasil! Silakan login.",
+      "hero1Title": "Mulai perjalananmu\nhari ini",
+      "hero1Desc": "Buat dan kelola ujian dengan mudah. Daftar dan raih potensi terbaikmu.",
+      "hero2Title": "Gratis untuk\nselamanya",
+      "hero2Desc": "Nikmati semua fitur utama tanpa biaya. Upgrade kapan saja.",
+      "hero3Title": "Bergabung dengan\nribuan pengguna",
+      "hero3Desc": "Komunitas pendidik yang terus berkembang di seluruh Indonesia."
     },
     "logout": {
       "confirmTitle": "Konfirmasi Logout",
@@ -85,7 +100,11 @@
     "next": "Selanjutnya",
     "previous": "Sebelumnya",
     "submit": "Kirim",
-    "close": "Tutup"
+    "close": "Tutup",
+    "list": "List",
+    "showing": "Menampilkan {{count}} data",
+    "searchAction": "Telusuri",
+    "online": "Online"
   },
   "error": {
     "generic": "Terjadi kesalahan. Silakan coba lagi.",
@@ -102,5 +121,176 @@
     "passwordLower": "Password harus mengandung huruf kecil",
     "passwordUpper": "Password harus mengandung huruf besar",
     "passwordDigit": "Password harus mengandung angka"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Selamat datang kembali, {{name}}!",
+    "chartTitleStudent": "Perkembangan Nilaimu",
+    "chartTitleDefault": "Rata-rata Nilai Bulanan",
+    "chartSubtitle": "12 bulan terakhir",
+    "donutTitleStudent": "Status Ujian",
+    "donutTitleDefault": "Distribusi Mata Pelajaran",
+    "donutSubtitleStudent": "Berdasarkan hasil",
+    "donutSubtitleDefault": "Berdasarkan jumlah ujian",
+    "activityTitleStudent": "Ujian Terbaru",
+    "activityTitleDefault": "Aktivitas Terkini",
+    "activitySubtitle": "5 data terakhir",
+    "colTitle": "Judul",
+    "colSubject": "Mata Pelajaran",
+    "colDate": "Tanggal",
+    "colStatus": "Status",
+    "progressTitle": "Progres Belajar",
+    "progressSubtitle": "Semester berjalan",
+    "examsCompleted": "Ujian Selesai",
+    "averageScore": "Rata-rata Nilai",
+    "examAttendance": "Kehadiran Ujian",
+    "passTarget": "Target Tuntas",
+    "passTargetCount": "{{count}} lulus",
+    "leaderboardTitle": "Peringkat Siswa",
+    "leaderboardSubtitle": "Top 5 berdasarkan rata-rata nilai",
+    "examsCount": "{{count}} ujian",
+    "trendText": "{{value}} dari periode sebelumnya",
+    "chartScore": "Nilai",
+    "chartTarget": "Target",
+    "examUnit": "ujian"
+  },
+  "forbidden": {
+    "code": "403",
+    "title": "Akses Ditolak",
+    "description": "Anda tidak memiliki izin untuk mengakses halaman ini. Hubungi Administrator jika ini adalah kesalahan.",
+    "backToDashboard": "Kembali ke Dashboard"
+  },
+  "reports": {
+    "title": "Laporan",
+    "description": "Lihat laporan dan statistik ujian, {{name}}.",
+    "emptyTitle": "Laporan siap dibangun",
+    "emptyDesc": "Halaman ini akan menampilkan tren nilai, partisipasi ujian, dan performa keseluruhan dalam format laporan yang lebih detail."
+  },
+  "settings": {
+    "title": "Pengaturan",
+    "description": "Konfigurasi platform SmartExam, {{name}}.",
+    "emptyTitle": "Pengaturan platform akan hadir di sini",
+    "emptyDesc": "Modul ini nanti dipakai untuk mengelola branding, kebijakan ujian, akses pengguna, dan preferensi sistem secara terpusat."
+  },
+  "examList": {
+    "title": "Daftar Ujian",
+    "description": "Buat dan kelola jadwal ujian, {{name}}.",
+    "searchLabel": "Nama Ujian",
+    "searchPlaceholder": "Masukkan nama ujian",
+    "category": "Kategori",
+    "categoryPlaceholder": "Pilih kategori",
+    "sort": "Urutkan",
+    "sortPlaceholder": "Pilih urutan",
+    "noOption": "Tidak Ada",
+    "participants": "{{count}} Peserta",
+    "emptyTitle": "Tidak ada ujian yang ditemukan",
+    "emptyDesc": "Coba ubah filter pencarian anda"
+  },
+  "questionBank": {
+    "title": "Bank Soal",
+    "description": "Kelola kumpulan soal untuk berbagai ujian, {{name}}.",
+    "addQuestion": "Tambah Soal",
+    "selectSession": "Pilih sesi ...",
+    "subject": "Mata Kuliah",
+    "subjectPlaceholder": "Pilih mata kuliah ...",
+    "categoryLabel": "Pilih kategori soal ...",
+    "categoryPlaceholder": "Pilih kategori soal ...",
+    "testLabel": "Tes",
+    "testPlaceholder": "Seluruh Latihan",
+    "difficulty": "Kesulitan",
+    "difficultyPlaceholder": "Semua",
+    "answerType": "Tipe Jawaban",
+    "answerTypePlaceholder": "Semua",
+    "questionId": "ID Soal",
+    "questionIdPlaceholder": "Masukkan id soal ...",
+    "questionDesc": "Deskripsi Soal",
+    "questionDescPlaceholder": "Masukkan deskripsi soal ..."
+  },
+  "availableExams": {
+    "title": "Pengelolaan Mata Kuliah",
+    "description": "Temukan kelas yang bisa kamu ikuti, {{name}}.",
+    "searchLabel": "Nama Mata Kuliah",
+    "searchPlaceholder": "Masukkan nama mata kuliah",
+    "category": "Kategori",
+    "filteredBy": "Difilter berdasarkan :",
+    "emptyTitle": "Mata kuliah tidak ditemukan",
+    "emptyDesc": "Coba sesuaikan kata kunci pencarian atau filter kategori.",
+    "joinClass": "Masuk Kelas",
+    "students": "{{count}} Mahasiswa"
+  },
+  "examHistory": {
+    "title": "Riwayat Ujian",
+    "description": "Lihat riwayat dan hasil ujianmu, {{name}}.",
+    "emptyTitle": "Riwayat ujian masih kosong",
+    "emptyDesc": "Setelah kamu menyelesaikan ujian, nilai, status kelulusan, dan waktu pengerjaan akan dirangkum di halaman ini."
+  },
+  "teachers": {
+    "title": "Guru / Pengajar",
+    "description": "Kelola data guru dan pengajar, {{name}}.",
+    "emptyTitle": "Data guru belum tersedia",
+    "emptyDesc": "Halaman ini akan dipakai untuk mengatur profil pengajar, mata pelajaran, serta distribusi kelas dan tanggung jawabnya."
+  },
+  "userList": {
+    "title": "Daftar Pengguna",
+    "description": "Kelola seluruh akun pengguna platform.",
+    "addUser": "Tambah Pengguna",
+    "searchLabel": "Telusuri",
+    "searchPlaceholder": "Masukkan nama atau email pengguna",
+    "advancedSearch": "Advanced Search",
+    "firstName": "Nama Depan",
+    "firstNamePlaceholder": "Masukkan nama depan",
+    "lastName": "Nama Belakang",
+    "lastNamePlaceholder": "Masukkan nama belakang",
+    "registeredName": "Nama Terdaftar",
+    "registeredNamePlaceholder": "Masukkan nama terdaftar",
+    "email": "Email",
+    "emailPlaceholder": "Masukkan email",
+    "userCode": "Kode Pengguna",
+    "userCodePlaceholder": "Masukkan kode",
+    "group": "Grup/Kelas",
+    "groupPlaceholder": "Pilih grup...",
+    "profile": "Profil",
+    "profilePlaceholder": "Semua",
+    "accountStatus": "Status Akun",
+    "active": "Aktif",
+    "inactive": "Nonaktif",
+    "weakPassword": "Cari kata sandi yang lemah",
+    "showData": "Tampilkan 10 Data",
+    "colName": "Nama",
+    "colStatus": "Status",
+    "colProfile": "Profil",
+    "colEmail": "Email",
+    "colRegDate": "Tanggal Registrasi",
+    "colLastLogin": "Login Terakhir",
+    "courseList": "Daftar Mata Kuliah",
+    "courseSessions": "Sesi Mata Kuliah",
+    "loginAs": "Masuk Sebagai",
+    "activityReport": "Laporan Aktivitas",
+    "editProfile": "Ubah Profil",
+    "addSkill": "Tambah Keahlian",
+    "calendarSchedule": "Jadwal Kalender",
+    "anonymizeData": "Anonimkan Data",
+    "deleteUser": "Hapus Pengguna"
+  },
+  "header": {
+    "searchPlaceholder": "Cari menu, halaman, atau fitur...",
+    "searchLabel": "Cari menu, halaman, atau fitur"
+  },
+  "sidebar": {
+    "closeSidebar": "Tutup Sidebar",
+    "openSidebar": "Buka Sidebar",
+    "logout": "Logout"
+  },
+  "footer": {
+    "howItWorks": "How it works",
+    "helpCenter": "Help Center",
+    "contactUs": "Contact Us"
+  },
+  "errorBoundary": {
+    "oops": "Oops",
+    "title": "Halaman Mengalami Kesalahan",
+    "description": "Terjadi kesalahan saat memuat halaman ini. Coba kembali atau muat ulang.",
+    "retry": "Coba Lagi",
+    "reload": "Muat Ulang"
   }
 }

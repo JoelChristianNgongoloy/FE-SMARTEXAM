@@ -9,12 +9,14 @@ import {
   faArrowRightFromBracket,
 } from '@fortawesome/free-solid-svg-icons';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/auth.store';
 import { SIDEBAR_MENU, isMenuGroup } from '@/lib/rbac';
 import type { SidebarItem, MenuGroup, MenuItem } from '@/lib/rbac';
 import { logout as logoutApi } from '@/services/auth.service';
 
 export default function Sidebar() {
+  const { t } = useTranslation();
   const [isExpanded, setIsExpanded] = useState(() => {
     const saved = localStorage.getItem('smartexam-sidebar-expanded');
     return saved !== null ? saved === 'true' : true;
@@ -137,7 +139,7 @@ export default function Sidebar() {
           localStorage.setItem('smartexam-sidebar-expanded', String(next));
         }}
         className="absolute top-4 -right-3 z-10 w-6 h-6 rounded-full bg-white-00 border border-white-200 shadow-sm flex items-center justify-center text-primary-500 hover:text-primary-800 hover:border-primary-300 transition-colors focus:outline-none"
-        title={isExpanded ? 'Tutup Sidebar' : 'Buka Sidebar'}
+        title={isExpanded ? t('sidebar.closeSidebar') : t('sidebar.openSidebar')}
       >
         <FontAwesomeIcon icon={isExpanded ? faAnglesLeft : faAnglesRight} className="w-3 h-3" />
       </button>
@@ -174,7 +176,7 @@ export default function Sidebar() {
                 type="button"
                 onClick={() => setShowLogoutConfirm(true)}
                 className="w-9 h-9 rounded-lg flex items-center justify-center text-white-400 hover:text-error-500 hover:bg-error-50 transition-colors flex-shrink-0"
-                title="Logout"
+                title={t('sidebar.logout')}
               >
                 <FontAwesomeIcon icon={faArrowRightFromBracket} className="w-4 h-4" />
               </button>
@@ -187,15 +189,15 @@ export default function Sidebar() {
       {showLogoutConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black-900/40">
           <div className="bg-white-00 rounded-2xl p-6 shadow-xl max-w-sm w-full mx-4 animate-fade-up">
-            <h3 className="text-lg font-bold text-black-900 mb-2">Konfirmasi Logout</h3>
-            <p className="text-sm text-white-500 mb-6">Apakah Anda yakin ingin keluar dari akun ini?</p>
+            <h3 className="text-lg font-bold text-black-900 mb-2">{t('auth.logout.confirmTitle')}</h3>
+            <p className="text-sm text-white-500 mb-6">{t('auth.logout.confirmMessage')}</p>
             <div className="flex justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setShowLogoutConfirm(false)}
                 className="px-4 py-2 text-sm font-medium text-white-500 hover:text-black-900 rounded-lg transition-colors"
               >
-                Batal
+                {t('auth.logout.cancel')}
               </button>
               <button
                 type="button"
@@ -203,12 +205,12 @@ export default function Sidebar() {
                   setShowLogoutConfirm(false);
                   try { await logoutApi(); } catch { /* ignore */ }
                   logout();
-                  toast.success('Berhasil logout.');
+                  toast.success(t('auth.logout.success'));
                   navigate({ to: '/login' });
                 }}
                 className="px-4 py-2 text-sm font-medium text-white-00 bg-error-500 hover:bg-error-600 rounded-lg transition-colors"
               >
-                Ya, Logout
+                {t('auth.logout.confirm')}
               </button>
             </div>
           </div>

@@ -2,6 +2,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/auth.store';
 import { useNavigate } from '@tanstack/react-router';
 import Button from '@/components/shared/Buttons';
@@ -18,15 +19,16 @@ const loginSchema = z.object({
 
 type LoginForm = z.infer<typeof loginSchema>;
 
-const LOGIN_HERO_SLIDES = [
-  { title: 'Ujian jadi lebih mudah\ndan terorganisir', desc: 'Buat ujian, kelola peserta, dan pantau hasil — semuanya dalam satu platform.' },
-  { title: 'Mudah digunakan\nuntuk siapa saja', desc: 'Antarmuka intuitif yang dirancang untuk guru, dosen, dan pengelola ujian.' },
-  { title: 'Aman dan\nterpercaya', desc: 'Data ujian terenkripsi dan tersimpan aman di server kami.' },
-];
-
 export default function LoginPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const login = useAuthStore((s) => s.login);
+
+  const heroSlides = [
+    { title: t('auth.login.hero1Title'), desc: t('auth.login.hero1Desc') },
+    { title: t('auth.login.hero2Title'), desc: t('auth.login.hero2Desc') },
+    { title: t('auth.login.hero3Title'), desc: t('auth.login.hero3Desc') },
+  ];
 
   const {
     register,
@@ -41,7 +43,7 @@ export default function LoginPage() {
       const response = await loginApi(data);
       const user = mapUserResponseToStoreUser(response.user);
       login(user, response.token, response.refreshToken);
-      toast.success(`Login berhasil! Selamat datang, ${user.name}.`);
+      toast.success(t('auth.login.success', { name: user.name }));
       navigate({ to: '/dashboard' });
     } catch (error) {
       const message = await getErrorMessage(error);
@@ -66,21 +68,20 @@ export default function LoginPage() {
           {/* Heading */}
           <div className="mb-9">
             <h1 className="text-3xl sm:text-[2.5rem] font-extrabold text-black-900 leading-tight tracking-tight">
-              Selamat datang!
+              {t('auth.login.title')}
             </h1>
             <p className="mt-4 text-[15px] text-white-500 leading-relaxed">
-              Kelola ujian lebih mudah dan terorganisir dengan{' '}
-              <span className="font-bold text-primary-500">SmartExam</span>.
-              Mulai sekarang, gratis.
+              {t('auth.login.subtitlePlain')}{' '}
+              <span className="font-bold text-primary-500">{t('app.name')}</span>.
             </p>
           </div>
 
           {/* Form */}
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <TextInput
-              label="Email"
+              label={t('auth.login.email')}
               type="email"
-              placeholder="nama@email.com"
+              placeholder={t('auth.login.emailPlaceholder')}
               required
               errorMessage={errors.email?.message}
               {...register('email')}
@@ -88,9 +89,9 @@ export default function LoginPage() {
 
             <div>
               <TextInput
-                label="Password"
+                label={t('auth.login.password')}
                 type="password"
-                placeholder="Masukkan password"
+                placeholder={t('auth.login.passwordPlaceholder')}
                 required
                 errorMessage={errors.password?.message}
                 {...register('password')}
@@ -98,10 +99,10 @@ export default function LoginPage() {
               <div className="flex justify-end mt-2">
                 <button
                   type="button"
-                  onClick={() => toast.info('Fitur lupa password akan segera hadir.')}
+                  onClick={() => toast.info(t('auth.login.forgotPasswordToast'))}
                   className="text-xs font-semibold text-primary-500 hover:text-primary-600 transition-colors cursor-pointer"
                 >
-                  Lupa Password?
+                  {t('auth.login.forgotPassword')}
                 </button>
               </div>
             </div>
@@ -112,24 +113,24 @@ export default function LoginPage() {
               disabled={isSubmitting}
               className="!py-3.5 !rounded-full !text-base !font-bold !shadow-[0_4px_20px_rgba(0,118,210,0.3)] hover:!shadow-[0_6px_28px_rgba(0,118,210,0.45)] !transition-all !duration-200"
             >
-              {isSubmitting ? 'Memproses...' : 'Masuk'}
+              {isSubmitting ? t('auth.login.submitting') : t('auth.login.submit')}
             </Button>
           </form>
 
           {/* Info registrasi */}
           <p className="mt-10 text-center text-sm text-white-500">
-            Belum punya akun? Hubungi <span className="font-bold text-primary-500">Administrator</span> untuk registrasi.
+            {t('auth.login.noAccount')} <span className="font-bold text-primary-500">{t('auth.login.noAccountAdmin')}</span> {t('auth.login.noAccountSuffix')}
           </p>
         </div>
 
         {/* Footer */}
         <p className="absolute bottom-6 left-8 sm:left-16 xl:left-24 text-xs text-white-400">
-          © 2026 SmartExam. All rights reserved.
+          {t('app.copyright', { year: new Date().getFullYear(), company: t('app.name') })}
         </p>
       </div>
 
       {/* ── Right Panel: Hero ───────────────────────────────── */}
-      <AuthHeroPanel slides={LOGIN_HERO_SLIDES} />
+      <AuthHeroPanel slides={heroSlides} />
     </div>
   );
 }

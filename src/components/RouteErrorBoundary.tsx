@@ -1,5 +1,6 @@
 import { Component } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
+import i18n from '@/lib/i18n';
 
 interface Props {
   children: ReactNode;
@@ -39,10 +40,10 @@ export default class RouteErrorBoundary extends Component<Props, State> {
 
       return (
         <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-6">
-          <p className="text-5xl font-extrabold text-error-500">Oops</p>
-          <h1 className="mt-4 text-xl font-bold text-black-900">Halaman Mengalami Kesalahan</h1>
+          <p className="text-5xl font-extrabold text-error-500">{i18n.t('errorBoundary.oops')}</p>
+          <h1 className="mt-4 text-xl font-bold text-black-900">{i18n.t('errorBoundary.title')}</h1>
           <p className="mt-2 text-sm text-white-500 max-w-sm">
-            Terjadi kesalahan saat memuat halaman ini. Coba kembali atau muat ulang.
+            {i18n.t('errorBoundary.description')}
           </p>
           <div className="mt-6 flex gap-3">
             <button
@@ -50,14 +51,14 @@ export default class RouteErrorBoundary extends Component<Props, State> {
               onClick={this.handleReset}
               className="px-5 py-2.5 rounded-lg border border-white-200 text-black-900 font-medium hover:bg-white-100 transition-colors"
             >
-              Coba Lagi
+              {i18n.t('errorBoundary.retry')}
             </button>
             <button
               type="button"
               onClick={() => window.location.reload()}
               className="px-5 py-2.5 rounded-lg bg-primary-500 text-white font-semibold hover:bg-primary-600 transition-colors"
             >
-              Muat Ulang
+              {i18n.t('errorBoundary.reload')}
             </button>
           </div>
         </div>
