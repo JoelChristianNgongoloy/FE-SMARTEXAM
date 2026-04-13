@@ -14,6 +14,7 @@ export default function CourseListPage() {
   ];
 
   const [activeTab, setActiveTab] = useState("standar");
+  const navigate = useNavigate();
 
   const handleTabChange = (key: string) => {
     setActiveTab(key);
@@ -45,7 +46,11 @@ export default function CourseListPage() {
 
         {/* 4. Render konten berdasarkan tab yang aktif */}
         <div className="mt-4">
-          {activeTab === "standar" ? <StandarListPage /> : <ManajemenListPage />}
+          {activeTab === "standar" ? (
+            <StandarListPage />
+          ) : (
+            <ManajemenListPage />
+          )}
 
           {/* Atau jika datanya kosong, tampilkan EmptyState secara global atau per view */}
           {/* <EmptyState
