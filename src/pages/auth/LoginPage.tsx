@@ -11,10 +11,11 @@ import AuthHeroPanel from '@/components/shared/AuthHeroPanel';
 import { login as loginApi } from '@/services/auth.service';
 import { mapUserResponseToStoreUser } from '@/types/auth.types';
 import { getErrorMessage } from '@/lib/error';
+import i18n from '@/lib/i18n';
 
 const loginSchema = z.object({
-  email: z.string().email('Email tidak valid'),
-  password: z.string().min(1, 'Password wajib diisi'),
+  email: z.string().email(i18n.t('validation.email')),
+  password: z.string().min(1, i18n.t('validation.required', { field: 'Password' })),
 });
 
 type LoginForm = z.infer<typeof loginSchema>;

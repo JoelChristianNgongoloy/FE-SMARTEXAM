@@ -9,21 +9,22 @@ import TextInput from '@/components/shared/TextInput';
 import AuthHeroPanel from '@/components/shared/AuthHeroPanel';
 import { register as registerApi } from '@/services/auth.service';
 import { getErrorMessage } from '@/lib/error';
+import i18n from '@/lib/i18n';
 
 const registerSchema = z
   .object({
-    name: z.string().min(2, 'Nama minimal 2 karakter'),
-    email: z.string().email('Email tidak valid'),
+    name: z.string().min(2, i18n.t('validation.minLength', { field: 'Nama', min: 2 })),
+    email: z.string().email(i18n.t('validation.email')),
     password: z
       .string()
-      .min(8, 'Password minimal 8 karakter')
-      .regex(/[a-z]/, 'Password harus mengandung huruf kecil')
-      .regex(/[A-Z]/, 'Password harus mengandung huruf besar')
-      .regex(/\d/, 'Password harus mengandung angka'),
+      .min(8, i18n.t('validation.minLength', { field: 'Password', min: 8 }))
+      .regex(/[a-z]/, i18n.t('validation.passwordLower'))
+      .regex(/[A-Z]/, i18n.t('validation.passwordUpper'))
+      .regex(/\d/, i18n.t('validation.passwordDigit')),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Password tidak cocok',
+    message: i18n.t('validation.passwordMismatch'),
     path: ['confirmPassword'],
   });
 

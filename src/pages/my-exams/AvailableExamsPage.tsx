@@ -96,7 +96,7 @@ export default function AvailableExamsPage() {
           <div className="w-full md:w-64">
              <SelectField
               label={t('availableExams.category')}
-              placeholder="Semua"
+              placeholder={t('courseSearch.all')}
               value={selectedCategory}
               onChange={setSelectedCategory}
               options={CATEGORY_OPTIONS}
