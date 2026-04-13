@@ -60,7 +60,7 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     roles: ['admin', 'teacher'],
     children: [
       { label: 'Daftar Ujian', path: '/exams/list', icon: faFileLines, roles: ['admin', 'teacher'] },
-      { label: 'Katalog', path: '/exams/list', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Katalog', path: '/course/list', icon: faFileLines, roles: ['admin', 'teacher'] },
     ],
   },
 

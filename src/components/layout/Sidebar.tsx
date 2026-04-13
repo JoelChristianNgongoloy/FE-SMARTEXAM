@@ -17,6 +17,7 @@ import { logout as logoutApi } from '@/services/auth.service';
 export default function Sidebar() {
   const [isExpanded, setIsExpanded] = useState(true);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const navigate = useNavigate();
@@ -152,12 +153,7 @@ export default function Sidebar() {
               </div>
               <button
                 type="button"
-                onClick={async () => {
-                  try { await logoutApi(); } catch { /* ignore — clear local state regardless */ }
-                  logout();
-                  toast.success('Berhasil logout.');
-                  navigate({ to: '/login' });
-                }}
+                onClick={() => setShowLogoutConfirm(true)}
                 className="w-9 h-9 rounded-lg flex items-center justify-center text-white-400 hover:text-error-500 hover:bg-error-50 transition-colors flex-shrink-0"
                 title="Logout"
               >
@@ -167,6 +163,38 @@ export default function Sidebar() {
           )}
         </div>
       </div>
+
+      {/* Logout confirmation dialog */}
+      {showLogoutConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black-900/40">
+          <div className="bg-white-00 rounded-2xl p-6 shadow-xl max-w-sm w-full mx-4 animate-fade-up">
+            <h3 className="text-lg font-bold text-black-900 mb-2">Konfirmasi Logout</h3>
+            <p className="text-sm text-white-500 mb-6">Apakah Anda yakin ingin keluar dari akun ini?</p>
+            <div className="flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setShowLogoutConfirm(false)}
+                className="px-4 py-2 text-sm font-medium text-white-500 hover:text-black-900 rounded-lg transition-colors"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  setShowLogoutConfirm(false);
+                  try { await logoutApi(); } catch { /* ignore */ }
+                  logout();
+                  toast.success('Berhasil logout.');
+                  navigate({ to: '/login' });
+                }}
+                className="px-4 py-2 text-sm font-medium text-white-00 bg-error-500 hover:bg-error-600 rounded-lg transition-colors"
+              >
+                Ya, Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </aside>
   );
 }

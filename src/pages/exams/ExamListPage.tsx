@@ -7,7 +7,7 @@ import PageHeader from '@/components/shared/PageHeader';
 import TextInput from '@/components/shared/TextInput';
 import SelectField from '@/components/shared/SelectField';
 import Button from '@/components/shared/Buttons';
-import Toggle_button from '@/components/shared/ToggleButton';
+import ToggleButton from '@/components/shared/ToggleButton';
 import Badge from '@/components/shared/Badge';
 import type { Exam } from '@/data/exams.data';
 import { DEFAULT_EXAMS, CATEGORY_OPTIONS } from '@/data/exams.data';
@@ -149,7 +149,7 @@ export default function ExamListPage() {
             {/* Right Actions */}
             <div className="ml-4 flex flex-shrink-0 items-center gap-4">
               {/* Toggle */}
-              <Toggle_button
+              <ToggleButton
                 checked={exam.active}
                 onChange={() => handleToggleExam(exam.id)}
               />

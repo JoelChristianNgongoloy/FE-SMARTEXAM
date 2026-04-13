@@ -37,6 +37,36 @@ const RichTextEditor = ({
   const resize = useAutoResize(textareaRef, { minLines: 5, maxLines: 30, paddingY: 32 });
   const [internalValue, setInternalValue] = useState(value);
 
+  const wrapSelection = (before: string, after: string) => {
+    const ta = textareaRef.current;
+    if (!ta) return;
+    const start = ta.selectionStart;
+    const end = ta.selectionEnd;
+    const selected = internalValue.slice(start, end);
+    const newVal = internalValue.slice(0, start) + before + selected + after + internalValue.slice(end);
+    setInternalValue(newVal);
+    onChange?.(newVal);
+    // Restore cursor position after wrap
+    requestAnimationFrame(() => {
+      ta.focus();
+      ta.setSelectionRange(start + before.length, end + before.length);
+    });
+  };
+
+  const insertPrefix = (prefix: string) => {
+    const ta = textareaRef.current;
+    if (!ta) return;
+    const start = ta.selectionStart;
+    const lineStart = internalValue.lastIndexOf('\n', start - 1) + 1;
+    const newVal = internalValue.slice(0, lineStart) + prefix + internalValue.slice(lineStart);
+    setInternalValue(newVal);
+    onChange?.(newVal);
+    requestAnimationFrame(() => {
+      ta.focus();
+      ta.setSelectionRange(start + prefix.length, start + prefix.length);
+    });
+  };
+
   return (
     <div className={cn("flex flex-col w-full gap-1.5 mb-6 text-left", className)}>
       {label && (
@@ -55,20 +85,22 @@ const RichTextEditor = ({
         <div className="flex items-center justify-between px-3 py-2 border-b border-white-100 bg-white-00">
           <div className="flex items-center gap-4 text-white-500">
             <div className="flex gap-3 border-r pr-3 border-white-200">
-              <FontAwesomeIcon icon={faBold} className="cursor-pointer hover:text-black-900" />
-              <FontAwesomeIcon icon={faItalic} className="cursor-pointer hover:text-black-900" />
-              <FontAwesomeIcon icon={faUnderline} className="cursor-pointer hover:text-black-900" />
+              <button type="button" onClick={() => wrapSelection('**', '**')} title="Bold"><FontAwesomeIcon icon={faBold} className="cursor-pointer hover:text-black-900" /></button>
+              <button type="button" onClick={() => wrapSelection('*', '*')} title="Italic"><FontAwesomeIcon icon={faItalic} className="cursor-pointer hover:text-black-900" /></button>
+              <button type="button" onClick={() => wrapSelection('<u>', '</u>')} title="Underline"><FontAwesomeIcon icon={faUnderline} className="cursor-pointer hover:text-black-900" /></button>
             </div>
             <div className="flex gap-3 border-r pr-3 border-white-200 text-xs font-bold">
-              <span>H1</span> <span>H2</span> <span>H3</span>
+              <button type="button" onClick={() => insertPrefix('# ')} title="Heading 1">H1</button>
+              <button type="button" onClick={() => insertPrefix('## ')} title="Heading 2">H2</button>
+              <button type="button" onClick={() => insertPrefix('### ')} title="Heading 3">H3</button>
             </div>
             <div className="flex gap-3 border-r pr-3 border-white-200">
-              <FontAwesomeIcon icon={faListUl} className="cursor-pointer hover:text-black-900" />
-              <FontAwesomeIcon icon={faListOl} className="cursor-pointer hover:text-black-900" />
+              <button type="button" onClick={() => insertPrefix('- ')} title="Bullet List"><FontAwesomeIcon icon={faListUl} className="cursor-pointer hover:text-black-900" /></button>
+              <button type="button" onClick={() => insertPrefix('1. ')} title="Numbered List"><FontAwesomeIcon icon={faListOl} className="cursor-pointer hover:text-black-900" /></button>
             </div>
             <div className="flex gap-3">
-              <FontAwesomeIcon icon={faLink} className="cursor-pointer hover:text-black-900" />
-              <FontAwesomeIcon icon={faImage} className="cursor-pointer hover:text-black-900" />
+              <button type="button" onClick={() => wrapSelection('[', '](url)')} title="Link"><FontAwesomeIcon icon={faLink} className="cursor-pointer hover:text-black-900" /></button>
+              <button type="button" onClick={() => wrapSelection('![alt](', ')')} title="Image"><FontAwesomeIcon icon={faImage} className="cursor-pointer hover:text-black-900" /></button>
             </div>
           </div>
           <FontAwesomeIcon icon={faExpand} className="text-white-400 cursor-pointer hover:text-black-900" />
