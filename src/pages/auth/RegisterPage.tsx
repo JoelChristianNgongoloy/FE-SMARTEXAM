@@ -7,7 +7,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { useLottie } from 'lottie-react';
 import { useEffect, useState } from 'react';
 import Button from '@/components/shared/Buttons';
-import TextInput from '@/components/shared/Text_input';
+import TextInput from '@/components/shared/TextInput';
 import SlideCarousel from '@/components/shared/SlideCarousel';
 import { register as registerApi } from '@/services/auth.service';
 import { getErrorMessage } from '@/lib/error';
@@ -16,7 +16,12 @@ const registerSchema = z
   .object({
     name: z.string().min(2, 'Nama minimal 2 karakter'),
     email: z.string().email('Email tidak valid'),
-    password: z.string().min(6, 'Password minimal 6 karakter'),
+    password: z
+      .string()
+      .min(8, 'Password minimal 8 karakter')
+      .regex(/[a-z]/, 'Password harus mengandung huruf kecil')
+      .regex(/[A-Z]/, 'Password harus mengandung huruf besar')
+      .regex(/\d/, 'Password harus mengandung angka'),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {

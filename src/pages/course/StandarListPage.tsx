@@ -11,10 +11,10 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { useAuthStore } from "@/stores/auth.store";
 import type { CourseData } from "@/data/courseList.data";
-import TextInput from "@/components/shared/Text_input";
+import TextInput from "@/components/shared/TextInput";
 import Button from "@/components/shared/Buttons";
 import { useState } from "react";
-import SelectField from "@/components/shared/Select_field";
+import SelectField from "@/components/shared/SelectField";
 import { cn } from "@/lib/utils";
 
 export default function StandarListPage() {

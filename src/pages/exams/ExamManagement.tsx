@@ -20,8 +20,8 @@ import {
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import PageHeader from '@/components/shared/PageHeader';
 import Button from '@/components/shared/Buttons';
-import TextInput from '@/components/shared/Text_input';
-import Checkbox from '@/components/shared/Check_box';
+import TextInput from '@/components/shared/TextInput';
+import Checkbox from '@/components/shared/Checkbox';
 import { cn } from '@/lib/utils';
 import type { Exercise } from '@/data/exammanage.data';
 import { DEFAULT_EXERCISES, ACTION_MENU_ITEMS } from '@/data/exammanage.data';

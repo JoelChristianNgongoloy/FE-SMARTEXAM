@@ -3,11 +3,11 @@ import { useNavigate } from '@tanstack/react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSlidersH } from '@fortawesome/free-solid-svg-icons';
 import PageHeader from '@/components/shared/PageHeader';
-import TextInput from '@/components/shared/Text_input';
-import SelectField from '@/components/shared/Select_field';
-import RadioButton from '@/components/shared/Radio_button';
-import Checkbox from '@/components/shared/Check_box';
-import RichTextEditor from '@/components/shared/Rich_text_editor';
+import TextInput from '@/components/shared/TextInput';
+import SelectField from '@/components/shared/SelectField';
+import RadioButton from '@/components/shared/RadioButton';
+import Checkbox from '@/components/shared/Checkbox';
+import RichTextEditor from '@/components/shared/RichTextEditor';
 import Button from '@/components/shared/Buttons';
 
 // ============================================================================

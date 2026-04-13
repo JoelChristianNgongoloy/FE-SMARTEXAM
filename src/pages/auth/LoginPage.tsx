@@ -8,7 +8,7 @@ import { useNavigate } from '@tanstack/react-router';
 import { useLottie } from 'lottie-react';
 import { useEffect, useState } from 'react';
 import Button from '@/components/shared/Buttons';
-import TextInput from '@/components/shared/Text_input';
+import TextInput from '@/components/shared/TextInput';
 import SlideCarousel from '@/components/shared/SlideCarousel';
 import { login as loginApi } from '@/services/auth.service';
 import { mapUserResponseToStoreUser } from '@/types/auth.types';
@@ -16,7 +16,7 @@ import { getErrorMessage } from '@/lib/error';
 
 const loginSchema = z.object({
   email: z.string().email('Email tidak valid'),
-  password: z.string().min(6, 'Password minimal 6 karakter'),
+  password: z.string().min(1, 'Password wajib diisi'),
 });
 
 type LoginForm = z.infer<typeof loginSchema>;

@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheck, faXmark, faPenToSquare } from '@fortawesome/free-solid-svg-icons';
 import Button from '@/components/shared/Buttons';
 import Badge from '@/components/shared/Badge';
+import { toast } from 'sonner';
 
 import { RESULT_DATA } from '@/data/result_exam.data';
 
@@ -180,7 +181,7 @@ export default function ResultExamPage() {
             appearance="soft"
             leftIcon={<FontAwesomeIcon icon={faPenToSquare} />}
             className="!px-5 !py-2.5 rounded-full"
-            onClick={() => alert("Mengulangi ujian...")}
+            onClick={() => toast.info("Fitur ulangi ujian akan segera hadir.")}
           >
             Coba Lagi
           </Button>

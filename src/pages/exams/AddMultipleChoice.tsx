@@ -3,11 +3,11 @@ import { useAuthStore } from '@/stores/auth.store';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus, faTrash } from '@fortawesome/free-solid-svg-icons';
 import PageHeader from '@/components/shared/PageHeader';
-import TextInput from '@/components/shared/Text_input';
-import SelectField from '@/components/shared/Select_field';
-import RichTextEditor from '@/components/shared/Rich_text_editor';
+import TextInput from '@/components/shared/TextInput';
+import SelectField from '@/components/shared/SelectField';
+import RichTextEditor from '@/components/shared/RichTextEditor';
 import Button from '@/components/shared/Buttons';
-import type { SelectOption } from '@/components/shared/Select_field';
+import type { SelectOption } from '@/components/shared/SelectField';
 
 interface AnswerOption {
   id: string;

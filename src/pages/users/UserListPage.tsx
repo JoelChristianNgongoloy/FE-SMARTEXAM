@@ -15,12 +15,12 @@ import { DUMMY_USERS, type UserData } from '@/data/admin.data';
 
 import PageHeader from '@/components/shared/PageHeader';
 import Button from '@/components/shared/Buttons';
-import TextInput from '@/components/shared/Text_input';
+import TextInput from '@/components/shared/TextInput';
 import Table, { type TableColumn } from '@/components/shared/Table';
 import Badge from '@/components/shared/Badge';
-import Checkbox from '@/components/shared/Check_box';
-import RadioButton from '@/components/shared/Radio_button';
-import SelectField from '@/components/shared/Select_field';
+import Checkbox from '@/components/shared/Checkbox';
+import RadioButton from '@/components/shared/RadioButton';
+import SelectField from '@/components/shared/SelectField';
 
 const HeaderWithArrow = ({ title }: { title: string }) => (
   <div className="flex items-center gap-2 group cursor-pointer text-primary-500 font-bold">

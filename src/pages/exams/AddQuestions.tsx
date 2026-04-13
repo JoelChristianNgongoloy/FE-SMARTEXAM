@@ -4,10 +4,10 @@ import { useAuthStore } from '@/stores/auth.store';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import PageHeader from '@/components/shared/PageHeader';
-import SelectField from '@/components/shared/Select_field';
-import Checkbox from '@/components/shared/Check_box';
+import SelectField from '@/components/shared/SelectField';
+import Checkbox from '@/components/shared/Checkbox';
 import Button from '@/components/shared/Buttons';
-import type { SelectOption } from '@/components/shared/Select_field';
+import type { SelectOption } from '@/components/shared/SelectField';
 
 interface AddQuestionFormState {
   questionType: string | number;

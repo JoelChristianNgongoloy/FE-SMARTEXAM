@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 import Badge from '@/components/shared/Badge';
 import PageHeader from '@/components/shared/PageHeader';
 import StatCard from '@/components/shared/StatCard';
-import ProgressBar from '@/components/shared/Progress_bar';
+import ProgressBar from '@/components/shared/ProgressBar';
 import TextClamp from '@/components/shared/TextClamp';
 import {
   AreaChart,

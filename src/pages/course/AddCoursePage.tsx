@@ -1,9 +1,9 @@
 import { useAuthStore } from "@/stores/auth.store";
 import PageHeader from "@/components/shared/PageHeader";
-import TextInput from "@/components/shared/Text_input";
-import SelectField from "@/components/shared/Select_field";
+import TextInput from "@/components/shared/TextInput";
+import SelectField from "@/components/shared/SelectField";
 import Badge from "@/components/shared/Badge";
-import RadioButton from "@/components/shared/Radio_button";
+import RadioButton from "@/components/shared/RadioButton";
 import Button from "@/components/shared/Buttons";
 import { faTimes } from "@fortawesome/free-solid-svg-icons";
 import { useState } from "react";

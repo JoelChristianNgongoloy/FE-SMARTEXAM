@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import Button from '@/components/shared/Buttons';
 import { useNavigate } from '@tanstack/react-router';
+import { toast } from 'sonner';
 
 import { DUMMY_QUESTIONS } from '@/data/exam_test.data';
 
@@ -86,7 +87,7 @@ export default function ExamTestPage() {
             appearance="solid" 
             className="!bg-orange-500 hover:!bg-orange-600 !text-white-00 px-12 py-2.5 shadow-sm transform hover:scale-105 active:scale-95"
             onClick={() => {
-              alert("Tes diakhiri! Data tersimpan: " + JSON.stringify(answers));
+              toast.success("Tes berhasil diakhiri! Data tersimpan.");
               
               navigate({ 
                 to: '/my-exams/available/$examId/$testId', 

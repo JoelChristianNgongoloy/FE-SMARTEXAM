@@ -9,9 +9,9 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 import Button from '@/components/shared/Buttons';
-import TextInput from '@/components/shared/Text_input';
-import SelectField from '@/components/shared/Select_field';
-import RadioButton from '@/components/shared/Radio_button';
+import TextInput from '@/components/shared/TextInput';
+import SelectField from '@/components/shared/SelectField';
+import RadioButton from '@/components/shared/RadioButton';
 
 export default function UserAddPage() {
   const navigate = useNavigate();

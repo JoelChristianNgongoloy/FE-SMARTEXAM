@@ -10,8 +10,8 @@ import {
   faCode, 
   faLaptopCode
 } from '@fortawesome/free-solid-svg-icons';
-import TextInput from '@/components/shared/Text_input';
-import SelectField from '@/components/shared/Select_field';
+import TextInput from '@/components/shared/TextInput';
+import SelectField from '@/components/shared/SelectField';
 import Buttons from '@/components/shared/Buttons';
 import PageHeader from '@/components/shared/PageHeader';
 import Badge from '@/components/shared/Badge';
