@@ -1,13 +1,11 @@
-import { useAuthStore } from "@/stores/auth.store";
-import PageHeader from "@/components/shared/PageHeader";
-import Table from "@/components/shared/Table";
-import type { TableColumn } from "@/components/shared/Table";
-import Badge from "@/components/shared/Badge";
-import { REPORT_LIST, type ReportData } from "@/data/report.data";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
+import { useAuthStore } from '@/stores/auth.store';
+import { useTranslation } from 'react-i18next';
+import { faChartColumn } from '@fortawesome/free-solid-svg-icons';
+import EmptyState from '@/components/shared/EmptyState';
+import PageHeader from '@/components/shared/PageHeader';
 
 export default function ReportsPage() {
+  const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const role = user?.role || "admin";
   const data = REPORT_LIST[role as keyof typeof REPORT_LIST] || [];
@@ -80,8 +78,13 @@ export default function ReportsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Laporan Perusahaan"
-        description="Lorem ipsum dolor sit amet consectetur. Porttitor penatibus felis integer eget aliquam aliquam. Natoque blandit id tellus risus in consectetur justo sit. Nulla et molestie in maecenas aliquet et. Vitae at tellus nunc non viverra placerat pulvinar amet massa."
+        title={t('reports.title')}
+        description={t('reports.description', { name: user?.name })}
+      />
+      <EmptyState
+        icon={faChartColumn}
+        title={t('reports.emptyTitle')}
+        description={t('reports.emptyDesc')}
       />
 
       <div className="w-full border border-white-100 h-auto bg-white-00 p-8 shadow-sm rounded-2xl space-y-4">

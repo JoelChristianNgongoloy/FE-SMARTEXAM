@@ -1,9 +1,10 @@
 import { useAuthStore } from '@/stores/auth.store';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import Badge from '@/components/shared/Badge';
 import PageHeader from '@/components/shared/PageHeader';
 import StatCard from '@/components/shared/StatCard';
-import ProgressBar from '@/components/shared/Progress_bar';
+import ProgressBar from '@/components/shared/ProgressBar';
 import TextClamp from '@/components/shared/TextClamp';
 import {
   AreaChart,
@@ -33,6 +34,7 @@ import {
 // ---------------------------------------------------------------------------
 
 export default function DashboardPage() {
+  const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const role = user?.role ?? 'student';
   const stats = STATS_BY_ROLE[role];
@@ -44,8 +46,8 @@ export default function DashboardPage() {
     <div className="space-y-6">
       {/* Header */}
       <PageHeader
-        title="Dashboard"
-        description={`Selamat datang kembali, ${user?.name ?? 'User'}!`}
+        title={t('dashboard.title')}
+        description={t('dashboard.welcome', { name: user?.name ?? 'User' })}
         badge={
           <Badge
             {...ROLE_BADGE_STYLES[role]}
@@ -67,7 +69,7 @@ export default function DashboardPage() {
             accent={
               stat.trend ? (
                 <TextClamp
-                  text={`${stat.trend.value} dari periode sebelumnya`}
+                  text={`${stat.trend.value} ${t('dashboard.trendText', { value: stat.trend.value }).split(stat.trend.value + ' ')[1]}`}
                   maxLines={1}
                   showToggle={false}
                   lineHeight={16}
@@ -85,7 +87,7 @@ export default function DashboardPage() {
         {/* Area chart — 2/3 */}
         <div className="lg:col-span-2 rounded-2xl border border-white-100 bg-white-00 p-6 shadow-sm">
           <TextClamp
-            text={role === 'student' ? 'Perkembangan Nilaimu' : 'Rata-rata Nilai Bulanan'}
+            text={role === 'student' ? t('dashboard.chartTitleStudent') : t('dashboard.chartTitleDefault')}
             maxLines={1}
             showToggle={false}
             lineHeight={24}
@@ -93,7 +95,7 @@ export default function DashboardPage() {
             textClassName="!text-base !font-semibold !text-black-900"
             className="mb-1"
           />
-          <TextClamp text="12 bulan terakhir" maxLines={1} showToggle={false} lineHeight={16} font="400 12px Inter" textClassName="!text-xs !text-white-400" className="mb-4" />
+          <TextClamp text={t('dashboard.chartSubtitle')} maxLines={1} showToggle={false} lineHeight={16} font="400 12px Inter" textClassName="!text-xs !text-white-400" className="mb-4" />
           <ResponsiveContainer width="100%" height={260}>
             <AreaChart data={chartData} margin={{ top: 5, right: 10, left: -15, bottom: 0 }}>
               <defs>
@@ -109,8 +111,8 @@ export default function DashboardPage() {
                 contentStyle={{ borderRadius: 12, border: '1px solid var(--color-white-100)', fontSize: 12, boxShadow: '0 4px 12px rgba(0,0,0,.08)' }}
                 labelStyle={{ fontWeight: 600 }}
               />
-              <Area type="monotone" dataKey="nilai" stroke="var(--color-primary-500)" strokeWidth={2} fillOpacity={1} fill="url(#gradNilai)" name="Nilai" />
-              <Area type="monotone" dataKey="target" stroke="var(--color-warning-400)" strokeWidth={2} strokeDasharray="6 3" fill="none" name="Target" />
+              <Area type="monotone" dataKey="nilai" stroke="var(--color-primary-500)" strokeWidth={2} fillOpacity={1} fill="url(#gradNilai)" name={t('dashboard.chartScore')} />
+              <Area type="monotone" dataKey="target" stroke="var(--color-warning-400)" strokeWidth={2} strokeDasharray="6 3" fill="none" name={t('dashboard.chartTarget')} />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -118,7 +120,7 @@ export default function DashboardPage() {
         {/* Donut chart — 1/3 */}
         <div className="rounded-2xl border border-white-100 bg-white-00 p-6 shadow-sm flex flex-col">
           <TextClamp
-            text={role === 'student' ? 'Status Ujian' : 'Distribusi Mata Pelajaran'}
+            text={role === 'student' ? t('dashboard.donutTitleStudent') : t('dashboard.donutTitleDefault')}
             maxLines={1}
             showToggle={false}
             lineHeight={24}
@@ -127,7 +129,7 @@ export default function DashboardPage() {
             className="mb-1"
           />
           <TextClamp
-            text={role === 'student' ? 'Berdasarkan hasil' : 'Berdasarkan jumlah ujian'}
+            text={role === 'student' ? t('dashboard.donutSubtitleStudent') : t('dashboard.donutSubtitleDefault')}
             maxLines={1}
             showToggle={false}
             lineHeight={16}
@@ -154,7 +156,7 @@ export default function DashboardPage() {
                 </Pie>
                 <Tooltip
                   contentStyle={{ borderRadius: 12, border: '1px solid var(--color-white-100)', fontSize: 12, boxShadow: '0 4px 12px rgba(0,0,0,.08)' }}
-                  formatter={(value, name) => [`${value} ujian`, name]}
+                  formatter={(value, name) => [`${value} ${t('dashboard.examUnit')}`, name]}
                 />
                 <Legend
                   iconType="circle"
@@ -173,23 +175,23 @@ export default function DashboardPage() {
         <div className="lg:col-span-2 rounded-2xl border border-white-100 bg-white-00 shadow-sm overflow-hidden">
           <div className="px-6 pt-5 pb-3">
             <TextClamp
-              text={role === 'student' ? 'Ujian Terbaru' : 'Aktivitas Terkini'}
+              text={role === 'student' ? t('dashboard.activityTitleStudent') : t('dashboard.activityTitleDefault')}
               maxLines={1}
               showToggle={false}
               lineHeight={24}
               font="600 16px Inter"
               textClassName="!text-base !font-semibold !text-black-900"
             />
-            <TextClamp text="5 data terakhir" maxLines={1} showToggle={false} lineHeight={16} font="400 12px Inter" textClassName="!text-xs !text-white-400" className="mt-0.5" />
+            <TextClamp text={t('dashboard.activitySubtitle')} maxLines={1} showToggle={false} lineHeight={16} font="400 12px Inter" textClassName="!text-xs !text-white-400" className="mt-0.5" />
           </div>
           <div className="overflow-x-auto">
             <table className="min-w-full text-sm">
               <thead>
                 <tr className="border-y border-white-100 bg-white-50 text-xs uppercase tracking-wide text-white-400">
-                  <th className="py-2.5 px-6 text-left font-semibold">Judul</th>
-                  <th className="py-2.5 px-6 text-left font-semibold">Mata Pelajaran</th>
-                  <th className="py-2.5 px-6 text-left font-semibold">Tanggal</th>
-                  <th className="py-2.5 px-6 text-left font-semibold">Status</th>
+                  <th className="py-2.5 px-6 text-left font-semibold">{t('dashboard.colTitle')}</th>
+                  <th className="py-2.5 px-6 text-left font-semibold">{t('dashboard.colSubject')}</th>
+                  <th className="py-2.5 px-6 text-left font-semibold">{t('dashboard.colDate')}</th>
+                  <th className="py-2.5 px-6 text-left font-semibold">{t('dashboard.colStatus')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -219,34 +221,34 @@ export default function DashboardPage() {
           {role === 'student' ? (
             // Student: progress summary
             <>
-              <TextClamp text="Progres Belajar" maxLines={1} showToggle={false} lineHeight={24} font="600 16px Inter" textClassName="!text-base !font-semibold !text-black-900" className="mb-1" />
-              <TextClamp text="Semester berjalan" maxLines={1} showToggle={false} lineHeight={16} font="400 12px Inter" textClassName="!text-xs !text-white-400" className="mb-5" />
+              <TextClamp text={t('dashboard.progressTitle')} maxLines={1} showToggle={false} lineHeight={24} font="600 16px Inter" textClassName="!text-base !font-semibold !text-black-900" className="mb-1" />
+              <TextClamp text={t('dashboard.progressSubtitle')} maxLines={1} showToggle={false} lineHeight={16} font="400 12px Inter" textClassName="!text-xs !text-white-400" className="mb-5" />
               <div className="space-y-5">
                 <div>
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className="font-medium text-black-800">Ujian Selesai</span>
+                    <span className="font-medium text-black-800">{t('dashboard.examsCompleted')}</span>
                     <span className="text-white-400">8 / 12</span>
                   </div>
                   <ProgressBar progress={67} />
                 </div>
                 <div>
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className="font-medium text-black-800">Rata-rata Nilai</span>
+                    <span className="font-medium text-black-800">{t('dashboard.averageScore')}</span>
                     <span className="text-white-400">85 / 100</span>
                   </div>
                   <ProgressBar progress={85} />
                 </div>
                 <div>
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className="font-medium text-black-800">Kehadiran Ujian</span>
+                    <span className="font-medium text-black-800">{t('dashboard.examAttendance')}</span>
                     <span className="text-white-400">8 / 8</span>
                   </div>
                   <ProgressBar progress={100} />
                 </div>
                 <div>
                   <div className="flex justify-between text-xs mb-1.5">
-                    <span className="font-medium text-black-800">Target Tuntas</span>
-                    <span className="text-white-400">6 / 8 lulus</span>
+                    <span className="font-medium text-black-800">{t('dashboard.passTarget')}</span>
+                    <span className="text-white-400">6 / 8 {t('dashboard.passTargetCount', { count: 6 }).split('6 ')[1]}</span>
                   </div>
                   <ProgressBar progress={75} />
                 </div>
@@ -255,8 +257,8 @@ export default function DashboardPage() {
           ) : (
             // Admin & Teacher: leaderboard
             <>
-              <TextClamp text="Peringkat Siswa" maxLines={1} showToggle={false} lineHeight={24} font="600 16px Inter" textClassName="!text-base !font-semibold !text-black-900" className="mb-1" />
-              <TextClamp text="Top 5 berdasarkan rata-rata nilai" maxLines={1} showToggle={false} lineHeight={16} font="400 12px Inter" textClassName="!text-xs !text-white-400" className="mb-5" />
+              <TextClamp text={t('dashboard.leaderboardTitle')} maxLines={1} showToggle={false} lineHeight={24} font="600 16px Inter" textClassName="!text-base !font-semibold !text-black-900" className="mb-1" />
+              <TextClamp text={t('dashboard.leaderboardSubtitle')} maxLines={1} showToggle={false} lineHeight={16} font="400 12px Inter" textClassName="!text-xs !text-white-400" className="mb-5" />
               <div className="space-y-3">
                 {LEADERBOARD.map((entry) => (
                   <div key={entry.rank} className="flex items-center gap-3">
@@ -270,7 +272,7 @@ export default function DashboardPage() {
                     </span>
                     <div className="flex-1 min-w-0">
                       <TextClamp text={entry.name} maxLines={1} showToggle={false} lineHeight={20} font="500 14px Inter" textClassName="!text-sm !font-medium !text-black-900" />
-                      <TextClamp text={`${entry.exams} ujian`} maxLines={1} showToggle={false} lineHeight={14} font="400 11px Inter" textClassName="!text-[11px] !text-white-400" />
+                      <TextClamp text={t('dashboard.examsCount', { count: entry.exams })} maxLines={1} showToggle={false} lineHeight={14} font="400 11px Inter" textClassName="!text-[11px] !text-white-400" />
                     </div>
                     <span className="text-sm font-bold text-primary-600">{entry.score}</span>
                   </div>

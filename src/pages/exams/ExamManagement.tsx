@@ -20,12 +20,12 @@ import {
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import PageHeader from '@/components/shared/PageHeader';
 import Button from '@/components/shared/Buttons';
-import TextInput from '@/components/shared/Text_input';
-import Checkbox from '@/components/shared/Check_box';
+import TextInput from '@/components/shared/TextInput';
+import Checkbox from '@/components/shared/Checkbox';
 import { cn } from '@/lib/utils';
 import type { Exercise } from '@/data/exammanage.data';
 import { DEFAULT_EXERCISES, ACTION_MENU_ITEMS } from '@/data/exammanage.data';
-import Tabs from '@/components/shared/Tabs';
+import { useTranslation } from 'react-i18next';
 
 
 // ============================================================================
@@ -131,6 +131,7 @@ export default function ExamManagementPage() {
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const { t } = useTranslation();
 
   const itemsPerPage = 10;
 
@@ -173,7 +174,6 @@ export default function ExamManagementPage() {
     if (actionId === 'delete') {
       setExercises(exercises.filter((ex) => ex.id !== exerciseId));
     } else {
-      console.log(`Action ${actionId} for exercise ${exerciseId}`);
       // Handle other actions here
     }
   };
@@ -184,25 +184,25 @@ export default function ExamManagementPage() {
     <div className="space-y-6">
       {/* Page Header */}
       <PageHeader
-        title="Manajemen Latihan"
-        description="Jelajahi berbagai latihan dan soal yang ingin Anda kelola hari ini."
+        title={t('examManagement.title')}
+        description={t('examManagement.description')}
       />
 
       {/* Main Card */}
       <div className="rounded-2xl border border-white-200 bg-white-00 p-6 space-y-6">
         {/* Action Buttons - Responsive Grid */}
         <div className="grid grid-cols-1 gap-3 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
-          <ActionButton icon={faPlus} onClick={() => navigate({ to: '/exams/add-new' })}>Latihan Baru</ActionButton>
-          <ActionButton icon={faPlus}>Tambah Pertanyaan</ActionButton>
-          <ActionButton icon={faLayerGroup}>Kategori Pertanyaan</ActionButton>
-          <ActionButton icon={faDatabase}>Bank Soal</ActionButton>
-          <ActionButton icon={faUpload}>Impor HotPotatoes</ActionButton>
-          <ActionButton icon={faUpload}>Impor QTI2</ActionButton>
-          <ActionButton icon={faUpload}>Impor Aiken</ActionButton>
-          <ActionButton icon={faUpload}>Impor Excel</ActionButton>
-          <ActionButton icon={faUpload}>Ekspor Hasil</ActionButton>
+          <ActionButton icon={faPlus} onClick={() => navigate({ to: '/exams/add-new' })}>{t('examManagement.newExercise')}</ActionButton>
+          <ActionButton icon={faPlus}>{t('examManagement.addQuestion')}</ActionButton>
+          <ActionButton icon={faLayerGroup}>{t('examManagement.questionCategory')}</ActionButton>
+          <ActionButton icon={faDatabase}>{t('examManagement.questionBank')}</ActionButton>
+          <ActionButton icon={faUpload}>{t('examManagement.importHotPotatoes')}</ActionButton>
+          <ActionButton icon={faUpload}>{t('examManagement.importQti2')}</ActionButton>
+          <ActionButton icon={faUpload}>{t('examManagement.importAiken')}</ActionButton>
+          <ActionButton icon={faUpload}>{t('examManagement.importExcel')}</ActionButton>
+          <ActionButton icon={faUpload}>{t('examManagement.exportResults')}</ActionButton>
           <ActionButton icon={faTrash} isDanger>
-            Hapus Hasil
+            {t('examManagement.deleteResults')}
           </ActionButton>
         </div>
 
@@ -211,14 +211,14 @@ export default function ExamManagementPage() {
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="flex-1">
             <TextInput
-              placeholder="Masukkan nama latihan"
+              placeholder={t('examManagement.searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => handleSearch(e.target.value)}
               appearance="outline"
             />
           </div>
           <Button variant="primary" appearance="soft" leftIcon={<FontAwesomeIcon icon={faSearch} />}>
-            Telusuri
+            {t('examManagement.search')}
           </Button>
         </div>
 
@@ -233,9 +233,9 @@ export default function ExamManagementPage() {
                 className="scale-90"
               />
             </div>
-            <div>Nama Latihan</div>
-            <div>Pertanyaan</div>
-            <div className="text-right">Aksi</div>
+            <div>{t('examManagement.colExerciseName')}</div>
+            <div>{t('examManagement.colQuestions')}</div>
+            <div className="text-right">{t('examManagement.colAction')}</div>
           </div>
 
           {/* Table Rows */}
@@ -275,7 +275,7 @@ export default function ExamManagementPage() {
             ))
           ) : (
             <div className="px-4 py-8 text-center text-white-500">
-              Tidak ada latihan ditemukan
+              {t('examManagement.emptyMessage')}
             </div>
           )}
         </div>
@@ -283,7 +283,7 @@ export default function ExamManagementPage() {
         {/* Footer with Pagination */}
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
           <div className="text-sm text-white-500">
-            Menampilkan {filteredExercises.length > 0 ? startIndex + 1 : 0} s.d. {Math.min(startIndex + itemsPerPage, filteredExercises.length)} dari total {filteredExercises.length}
+            {t('examManagement.showing', { start: filteredExercises.length > 0 ? startIndex + 1 : 0, end: Math.min(startIndex + itemsPerPage, filteredExercises.length), total: filteredExercises.length })}
           </div>
 
           {/* Pagination Controls */}

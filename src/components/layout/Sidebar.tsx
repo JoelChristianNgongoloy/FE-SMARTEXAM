@@ -8,13 +8,26 @@ import {
   faAnglesRight,
   faArrowRightFromBracket,
 } from '@fortawesome/free-solid-svg-icons';
+import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/auth.store';
 import { SIDEBAR_MENU, isMenuGroup } from '@/lib/rbac';
 import type { SidebarItem, MenuGroup, MenuItem } from '@/lib/rbac';
+import { logout as logoutApi } from '@/services/auth.service';
 
 export default function Sidebar() {
-  const [isExpanded, setIsExpanded] = useState(true);
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+  const { t } = useTranslation();
+  const [isExpanded, setIsExpanded] = useState(() => {
+    const saved = localStorage.getItem('smartexam-sidebar-expanded');
+    return saved !== null ? saved === 'true' : true;
+  });
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
+    try {
+      const saved = localStorage.getItem('smartexam-sidebar-groups');
+      return saved ? JSON.parse(saved) : {};
+    } catch { return {}; }
+  });
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const navigate = useNavigate();
@@ -26,8 +39,15 @@ export default function Sidebar() {
   const visibleMenu = SIDEBAR_MENU.filter((item) => role && item.roles.includes(role));
 
   const toggleGroup = (label: string) => {
-    if (!isExpanded) setIsExpanded(true);
-    setOpenGroups((prev) => ({ ...prev, [label]: !prev[label] }));
+    if (!isExpanded) {
+      setIsExpanded(true);
+      localStorage.setItem('smartexam-sidebar-expanded', 'true');
+    }
+    setOpenGroups((prev) => {
+      const next = { ...prev, [label]: !prev[label] };
+      localStorage.setItem('smartexam-sidebar-groups', JSON.stringify(next));
+      return next;
+    });
   };
 
   const isActive = (path: string) => currentPath === path;
@@ -113,9 +133,13 @@ export default function Sidebar() {
       {/* Toggle button — on the border line */}
       <button
         type="button"
-        onClick={() => setIsExpanded(!isExpanded)}
+        onClick={() => {
+          const next = !isExpanded;
+          setIsExpanded(next);
+          localStorage.setItem('smartexam-sidebar-expanded', String(next));
+        }}
         className="absolute top-4 -right-3 z-10 w-6 h-6 rounded-full bg-white-00 border border-white-200 shadow-sm flex items-center justify-center text-primary-500 hover:text-primary-800 hover:border-primary-300 transition-colors focus:outline-none"
-        title={isExpanded ? 'Tutup Sidebar' : 'Buka Sidebar'}
+        title={isExpanded ? t('sidebar.closeSidebar') : t('sidebar.openSidebar')}
       >
         <FontAwesomeIcon icon={isExpanded ? faAnglesLeft : faAnglesRight} className="w-3 h-3" />
       </button>
@@ -150,9 +174,9 @@ export default function Sidebar() {
               </div>
               <button
                 type="button"
-                onClick={() => { logout(); navigate({ to: '/login' }); }}
+                onClick={() => setShowLogoutConfirm(true)}
                 className="w-9 h-9 rounded-lg flex items-center justify-center text-white-400 hover:text-error-500 hover:bg-error-50 transition-colors flex-shrink-0"
-                title="Logout"
+                title={t('sidebar.logout')}
               >
                 <FontAwesomeIcon icon={faArrowRightFromBracket} className="w-4 h-4" />
               </button>
@@ -160,6 +184,38 @@ export default function Sidebar() {
           )}
         </div>
       </div>
+
+      {/* Logout confirmation dialog */}
+      {showLogoutConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black-900/40">
+          <div className="bg-white-00 rounded-2xl p-6 shadow-xl max-w-sm w-full mx-4 animate-fade-up">
+            <h3 className="text-lg font-bold text-black-900 mb-2">{t('auth.logout.confirmTitle')}</h3>
+            <p className="text-sm text-white-500 mb-6">{t('auth.logout.confirmMessage')}</p>
+            <div className="flex justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setShowLogoutConfirm(false)}
+                className="px-4 py-2 text-sm font-medium text-white-500 hover:text-black-900 rounded-lg transition-colors"
+              >
+                {t('auth.logout.cancel')}
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  setShowLogoutConfirm(false);
+                  try { await logoutApi(); } catch { /* ignore */ }
+                  logout();
+                  toast.success(t('auth.logout.success'));
+                  navigate({ to: '/login' });
+                }}
+                className="px-4 py-2 text-sm font-medium text-white-00 bg-error-500 hover:bg-error-600 rounded-lg transition-colors"
+              >
+                {t('auth.logout.confirm')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </aside>
   );
 }

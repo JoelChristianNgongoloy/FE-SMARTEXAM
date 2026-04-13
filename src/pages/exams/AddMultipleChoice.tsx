@@ -3,11 +3,13 @@ import { useAuthStore } from '@/stores/auth.store';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus, faTrash } from '@fortawesome/free-solid-svg-icons';
 import PageHeader from '@/components/shared/PageHeader';
-import TextInput from '@/components/shared/Text_input';
-import SelectField from '@/components/shared/Select_field';
-import RichTextEditor from '@/components/shared/Rich_text_editor';
+import TextInput from '@/components/shared/TextInput';
+import SelectField from '@/components/shared/SelectField';
+import RichTextEditor from '@/components/shared/RichTextEditor';
 import Button from '@/components/shared/Buttons';
-import type { SelectOption } from '@/components/shared/Select_field';
+import type { SelectOption } from '@/components/shared/SelectField';
+import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 
 interface AnswerOption {
   id: string;
@@ -25,24 +27,25 @@ interface MultipleChoiceFormState {
   answers: AnswerOption[];
 }
 
-const DIFFICULTY_OPTIONS: SelectOption[] = [
-  { label: 'Mudah', value: 'easy' },
-  { label: 'Sedang', value: 'medium' },
-  { label: 'Sulit', value: 'hard' },
-];
-
-const CATEGORY_OPTIONS: SelectOption[] = [
-  { label: 'Matematika', value: 'math' },
-  { label: 'Bahasa Indonesia', value: 'bahasa' },
-  { label: 'Bahasa Inggris', value: 'english' },
-  { label: 'Sains', value: 'science' },
-  { label: 'Sosial', value: 'social' },
-];
-
 const generateId = () => `answer-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
 
 export default function AddMultipleChoicePage() {
   const user = useAuthStore((s) => s.user);
+  const { t } = useTranslation();
+
+  const difficultyOptions: SelectOption[] = [
+    { label: t('addMultipleChoice.easy'), value: 'easy' },
+    { label: t('addMultipleChoice.medium'), value: 'medium' },
+    { label: t('addMultipleChoice.hard'), value: 'hard' },
+  ];
+
+  const categoryOptions: SelectOption[] = [
+    { label: 'Matematika', value: 'math' },
+    { label: 'Bahasa Indonesia', value: 'bahasa' },
+    { label: 'Bahasa Inggris', value: 'english' },
+    { label: 'Sains', value: 'science' },
+    { label: 'Sosial', value: 'social' },
+  ];
 
   const [formState, setFormState] = useState<MultipleChoiceFormState>({
     questionText: '',
@@ -108,8 +111,22 @@ export default function AddMultipleChoicePage() {
   };
 
   const handleSubmit = () => {
-    // TODO: Implement submit logic
-    console.log('Form State:', formState);
+    if (!isFormValid) {
+      toast.error(t('addMultipleChoice.validationError'));
+      return;
+    }
+    // TODO: Replace with actual POST API call
+    toast.success(t('addMultipleChoice.successToast'));
+    setFormState({
+      questionText: '',
+      comment: '',
+      difficulty: '',
+      category: '',
+      answers: [
+        { id: generateId(), text: '', comment: '', isCorrect: false, score: 0 },
+        { id: generateId(), text: '', comment: '', isCorrect: false, score: 0 },
+      ],
+    });
   };
 
   const isFormValid =
@@ -123,8 +140,8 @@ export default function AddMultipleChoicePage() {
     <div className="space-y-6">
       {/* Page Header */}
       <PageHeader
-        title="Tambah Soal Pilihan Ganda"
-        description={`Buat soal pilihan ganda baru, ${user?.name}.`}
+        title={t('addMultipleChoice.title')}
+        description={t('addMultipleChoice.descriptionTemplate', { name: user?.name })}
       />
 
       {/* Form Card */}
@@ -132,8 +149,8 @@ export default function AddMultipleChoicePage() {
         <div className="space-y-6">
           {/* Question Text */}
           <TextInput
-            label="Soal"
-            placeholder="Masukkan soal..."
+            label={t('addMultipleChoice.question')}
+            placeholder={t('addMultipleChoice.questionPlaceholder')}
             value={formState.questionText}
             onChange={handleQuestionTextChange}
             required
@@ -141,8 +158,8 @@ export default function AddMultipleChoicePage() {
 
           {/* Comment */}
           <RichTextEditor
-            label="Komentar Opsional"
-            placeholder="Masukkan komentar atau penjelasan tambahan..."
+            label={t('addMultipleChoice.optionalComment')}
+            placeholder={t('addMultipleChoice.commentPlaceholder')}
             value={formState.comment}
             onChange={handleCommentChange}
             maxLength={5000}
@@ -151,18 +168,18 @@ export default function AddMultipleChoicePage() {
           {/* Difficulty & Category */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <SelectField
-              label="Kesulitan"
-              placeholder="Pilih opsi kesulitan..."
-              options={DIFFICULTY_OPTIONS}
+              label={t('addMultipleChoice.difficulty')}
+              placeholder={t('addMultipleChoice.difficultyPlaceholder')}
+              options={difficultyOptions}
               value={formState.difficulty}
               onChange={handleDifficultyChange}
               required
             />
 
             <SelectField
-              label="Kategori"
-              placeholder="Pilih kategori..."
-              options={CATEGORY_OPTIONS}
+              label={t('addMultipleChoice.category')}
+              placeholder={t('addMultipleChoice.categoryPlaceholder')}
+              options={categoryOptions}
               value={formState.category}
               onChange={handleCategoryChange}
               required
@@ -172,16 +189,16 @@ export default function AddMultipleChoicePage() {
           {/* Answer Table */}
           <div className="space-y-3">
             <label className="block text-sm font-semibold text-black-900">
-              Jawaban <span className="text-error-500">*</span>
+              {t('addMultipleChoice.answers')} <span className="text-error-500">*</span>
             </label>
 
             <div className="rounded-xl border border-white-200 overflow-hidden">
               {/* Table Header */}
               <div className="grid grid-cols-[40px_1fr_1fr_80px_40px] bg-primary-50 text-primary-500 text-sm font-semibold px-4 py-3 gap-3">
-                <div className="text-center">Benar</div>
-                <div>Jawaban</div>
-                <div>Komentar</div>
-                <div className="text-center">Nilai</div>
+                <div className="text-center">{t('addMultipleChoice.colCorrect')}</div>
+                <div>{t('addMultipleChoice.colAnswer')}</div>
+                <div>{t('addMultipleChoice.colComment')}</div>
+                <div className="text-center">{t('addMultipleChoice.colScore')}</div>
                 <div />
               </div>
 
@@ -205,7 +222,7 @@ export default function AddMultipleChoicePage() {
                   {/* Answer Text */}
                   <input
                     type="text"
-                    placeholder="Masukkan jawaban..."
+                    placeholder={t('addMultipleChoice.answerPlaceholder')}
                     value={answer.text}
                     onChange={(e) => handleAnswerChange(answer.id, 'text', e.target.value)}
                     className="w-full px-3 py-2 rounded-lg border border-white-200 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
@@ -214,7 +231,7 @@ export default function AddMultipleChoicePage() {
                   {/* Comment */}
                   <input
                     type="text"
-                    placeholder="Komentar opsional..."
+                    placeholder={t('addMultipleChoice.commentFieldPlaceholder')}
                     value={answer.comment}
                     onChange={(e) => handleAnswerChange(answer.id, 'comment', e.target.value)}
                     className="w-full px-3 py-2 rounded-lg border border-white-200 text-sm focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
@@ -239,7 +256,7 @@ export default function AddMultipleChoicePage() {
               {/* Add Answer Button */}
               <div className="px-4 py-3 bg-white-50 border-t border-white-100 text-primary-500 text-sm font-medium cursor-pointer hover:bg-white-100 transition-colors flex items-center gap-2" onClick={handleAddAnswer}>
                 <FontAwesomeIcon icon={faPlus} size="sm" />
-                Tambah Opsi Jawaban
+                {t('addMultipleChoice.addOption')}
               </div>
             </div>
           </div>
@@ -253,7 +270,7 @@ export default function AddMultipleChoicePage() {
               onClick={handleSubmit}
               disabled={!isFormValid}
             >
-              Tambah Soal Ke Latihan
+              {t('addMultipleChoice.addToExercise')}
             </Button>
           </div>
         </div>

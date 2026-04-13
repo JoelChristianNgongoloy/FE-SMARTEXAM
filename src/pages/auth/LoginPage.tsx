@@ -1,39 +1,35 @@
-import { Link } from '@tanstack/react-router';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/auth.store';
 import { useNavigate } from '@tanstack/react-router';
-import { useLottie } from 'lottie-react';
-import { useEffect, useState } from 'react';
 import Button from '@/components/shared/Buttons';
-import TextInput from '@/components/shared/Text_input';
-import SlideCarousel from '@/components/shared/SlideCarousel';
-import { authenticateUser } from '@/lib/rbac';
+import TextInput from '@/components/shared/TextInput';
+import AuthHeroPanel from '@/components/shared/AuthHeroPanel';
+import { login as loginApi } from '@/services/auth.service';
+import { mapUserResponseToStoreUser } from '@/types/auth.types';
+import { getErrorMessage } from '@/lib/error';
+import i18n from '@/lib/i18n';
 
 const loginSchema = z.object({
-  email: z.string().email('Email tidak valid'),
-  password: z.string().min(6, 'Password minimal 6 karakter'),
+  email: z.string().email(i18n.t('validation.email')),
+  password: z.string().min(1, i18n.t('validation.required', { field: 'Password' })),
 });
 
 type LoginForm = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const login = useAuthStore((s) => s.login);
-  const [lottieData, setLottieData] = useState<Record<string, unknown> | null>(null);
 
-  useEffect(() => {
-    fetch('/lottie_examspreparation..json')
-      .then((res) => res.json())
-      .then(setLottieData);
-  }, []);
-
-  const lottieInstance = useLottie(
-    { animationData: lottieData ?? undefined, loop: true, autoplay: true },
-    { width: '100%', height: '100%' },
-  );
+  const heroSlides = [
+    { title: t('auth.login.hero1Title'), desc: t('auth.login.hero1Desc') },
+    { title: t('auth.login.hero2Title'), desc: t('auth.login.hero2Desc') },
+    { title: t('auth.login.hero3Title'), desc: t('auth.login.hero3Desc') },
+  ];
 
   const {
     register,
@@ -44,14 +40,16 @@ export default function LoginPage() {
   });
 
   const onSubmit = async (data: LoginForm) => {
-    const credential = authenticateUser(data.email, data.password);
-    if (!credential) {
-      toast.error('Login gagal. Email atau password salah.');
-      return;
+    try {
+      const response = await loginApi(data);
+      const user = mapUserResponseToStoreUser(response.user);
+      login(user, response.token, response.refreshToken);
+      toast.success(t('auth.login.success', { name: user.name }));
+      navigate({ to: '/dashboard' });
+    } catch (error) {
+      const message = await getErrorMessage(error);
+      toast.error(message);
     }
-    login(credential.user, credential.token);
-    toast.success(`Login berhasil! Selamat datang, ${credential.user.name}.`);
-    navigate({ to: '/dashboard' });
   };
 
   return (
@@ -71,21 +69,20 @@ export default function LoginPage() {
           {/* Heading */}
           <div className="mb-9">
             <h1 className="text-3xl sm:text-[2.5rem] font-extrabold text-black-900 leading-tight tracking-tight">
-              Selamat datang!
+              {t('auth.login.title')}
             </h1>
             <p className="mt-4 text-[15px] text-white-500 leading-relaxed">
-              Kelola ujian lebih mudah dan terorganisir dengan{' '}
-              <span className="font-bold text-primary-500">SmartExam</span>.
-              Mulai sekarang, gratis.
+              {t('auth.login.subtitlePlain')}{' '}
+              <span className="font-bold text-primary-500">{t('app.name')}</span>.
             </p>
           </div>
 
           {/* Form */}
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <TextInput
-              label="Email"
+              label={t('auth.login.email')}
               type="email"
-              placeholder="nama@email.com"
+              placeholder={t('auth.login.emailPlaceholder')}
               required
               errorMessage={errors.email?.message}
               {...register('email')}
@@ -93,17 +90,21 @@ export default function LoginPage() {
 
             <div>
               <TextInput
-                label="Password"
+                label={t('auth.login.password')}
                 type="password"
-                placeholder="Masukkan password"
+                placeholder={t('auth.login.passwordPlaceholder')}
                 required
                 errorMessage={errors.password?.message}
                 {...register('password')}
               />
               <div className="flex justify-end mt-2">
-                <Link to="/login" className="text-xs font-semibold text-primary-500 hover:text-primary-600 transition-colors">
-                  Lupa Password?
-                </Link>
+                <button
+                  type="button"
+                  onClick={() => toast.info(t('auth.login.forgotPasswordToast'))}
+                  className="text-xs font-semibold text-primary-500 hover:text-primary-600 transition-colors cursor-pointer"
+                >
+                  {t('auth.login.forgotPassword')}
+                </button>
               </div>
             </div>
 
@@ -113,58 +114,24 @@ export default function LoginPage() {
               disabled={isSubmitting}
               className="!py-3.5 !rounded-full !text-base !font-bold !shadow-[0_4px_20px_rgba(0,118,210,0.3)] hover:!shadow-[0_6px_28px_rgba(0,118,210,0.45)] !transition-all !duration-200"
             >
-              {isSubmitting ? 'Memproses...' : 'Masuk'}
+              {isSubmitting ? t('auth.login.submitting') : t('auth.login.submit')}
             </Button>
           </form>
 
           {/* Info registrasi */}
           <p className="mt-10 text-center text-sm text-white-500">
-            Belum punya akun? Hubungi <span className="font-bold text-primary-500">Administrator</span> untuk registrasi.
+            {t('auth.login.noAccount')} <span className="font-bold text-primary-500">{t('auth.login.noAccountAdmin')}</span> {t('auth.login.noAccountSuffix')}
           </p>
         </div>
 
         {/* Footer */}
         <p className="absolute bottom-6 left-8 sm:left-16 xl:left-24 text-xs text-white-400">
-          © 2026 SmartExam. All rights reserved.
+          {t('app.copyright', { year: new Date().getFullYear(), company: t('app.name') })}
         </p>
       </div>
 
       {/* ── Right Panel: Hero ───────────────────────────────── */}
-      <div className="hidden lg:flex lg:w-[52%] items-center justify-center p-12 relative overflow-hidden bg-gradient-to-br from-primary-50 via-primary-0 to-primary-100">
-        {/* Animated gradient blobs */}
-        <div className="absolute -top-24 -right-16 w-[420px] h-[420px] bg-gradient-to-br from-primary-200 to-primary-100 opacity-40 blur-3xl animate-blob" />
-        <div className="absolute -bottom-32 -left-20 w-[360px] h-[360px] bg-gradient-to-tr from-secondary-200 to-primary-50 opacity-30 blur-3xl animate-blob-slow" />
-        <div className="absolute top-[38%] left-[18%] w-60 h-60 bg-gradient-to-r from-primary-100 to-primary-200 opacity-25 blur-2xl animate-blob-mid" />
-
-        {/* Decorative dot grids */}
-        <div className="absolute top-14 left-14 grid grid-cols-3 gap-3 opacity-15 pointer-events-none">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <div key={i} className="w-1.5 h-1.5 rounded-full bg-primary-400" />
-          ))}
-        </div>
-        <div className="absolute bottom-14 right-14 grid grid-cols-3 gap-3 opacity-15 pointer-events-none">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <div key={i} className="w-1.5 h-1.5 rounded-full bg-primary-400" />
-          ))}
-        </div>
-
-        {/* Decorative ring */}
-        <div className="absolute top-20 right-24 w-20 h-20 rounded-full border-2 border-primary-200/30 pointer-events-none" />
-        <div className="absolute bottom-28 left-20 w-12 h-12 rounded-full border-2 border-secondary-300/30 pointer-events-none" />
-
-        <div className="relative z-10 text-center max-w-lg animate-fade-up-delay">
-          {/* Lottie Illustration */}
-          <div className="w-80 h-80 mx-auto mb-8">
-            {lottieData && lottieInstance.View}
-          </div>
-
-          <SlideCarousel slides={[
-            { title: 'Ujian jadi lebih mudah\ndan terorganisir', desc: 'Buat ujian, kelola peserta, dan pantau hasil — semuanya dalam satu platform.' },
-            { title: 'Mudah digunakan\nuntuk siapa saja', desc: 'Antarmuka intuitif yang dirancang untuk guru, dosen, dan pengelola ujian.' },
-            { title: 'Aman dan\nterpercaya', desc: 'Data ujian terenkripsi dan tersimpan aman di server kami.' },
-          ]} />
-        </div>
-      </div>
+      <AuthHeroPanel slides={heroSlides} />
     </div>
   );
 }

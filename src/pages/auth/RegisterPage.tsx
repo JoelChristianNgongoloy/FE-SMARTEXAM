@@ -1,43 +1,44 @@
-import { Link } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
-import { useNavigate } from '@tanstack/react-router';
-import { useLottie } from 'lottie-react';
-import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Button from '@/components/shared/Buttons';
-import TextInput from '@/components/shared/Text_input';
-import SlideCarousel from '@/components/shared/SlideCarousel';
+import TextInput from '@/components/shared/TextInput';
+import AuthHeroPanel from '@/components/shared/AuthHeroPanel';
+import { register as registerApi } from '@/services/auth.service';
+import { getErrorMessage } from '@/lib/error';
+import i18n from '@/lib/i18n';
 
 const registerSchema = z
   .object({
-    name: z.string().min(2, 'Nama minimal 2 karakter'),
-    email: z.string().email('Email tidak valid'),
-    password: z.string().min(6, 'Password minimal 6 karakter'),
+    name: z.string().min(2, i18n.t('validation.minLength', { field: 'Nama', min: 2 })),
+    email: z.string().email(i18n.t('validation.email')),
+    password: z
+      .string()
+      .min(8, i18n.t('validation.minLength', { field: 'Password', min: 8 }))
+      .regex(/[a-z]/, i18n.t('validation.passwordLower'))
+      .regex(/[A-Z]/, i18n.t('validation.passwordUpper'))
+      .regex(/\d/, i18n.t('validation.passwordDigit')),
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: 'Password tidak cocok',
+    message: i18n.t('validation.passwordMismatch'),
     path: ['confirmPassword'],
   });
 
 type RegisterForm = z.infer<typeof registerSchema>;
 
 export default function RegisterPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
-  const [lottieData, setLottieData] = useState<Record<string, unknown> | null>(null);
 
-  useEffect(() => {
-    fetch('/lottie_examspreparation..json')
-      .then((res) => res.json())
-      .then(setLottieData);
-  }, []);
-
-  const lottieInstance = useLottie(
-    { animationData: lottieData ?? undefined, loop: true, autoplay: true },
-    { width: '100%', height: '100%' },
-  );
+  const heroSlides = [
+    { title: t('auth.register.hero1Title'), desc: t('auth.register.hero1Desc') },
+    { title: t('auth.register.hero2Title'), desc: t('auth.register.hero2Desc') },
+    { title: t('auth.register.hero3Title'), desc: t('auth.register.hero3Desc') },
+  ];
 
   const {
     register,
@@ -47,13 +48,14 @@ export default function RegisterPage() {
     resolver: zodResolver(registerSchema),
   });
 
-  const onSubmit = async (_data: RegisterForm) => {
+  const onSubmit = async (data: RegisterForm) => {
     try {
-      // TODO: Replace with actual API call
-      toast.success('Registrasi berhasil! Silakan login.');
+      await registerApi({ name: data.name, email: data.email, password: data.password });
+      toast.success(t('auth.register.success'));
       navigate({ to: '/login' });
-    } catch {
-      toast.error('Registrasi gagal. Silakan coba lagi.');
+    } catch (error) {
+      const message = await getErrorMessage(error);
+      toast.error(message);
     }
   };
 
@@ -74,46 +76,46 @@ export default function RegisterPage() {
           {/* Heading */}
           <div className="mb-9">
             <h1 className="text-3xl sm:text-[2.5rem] font-extrabold text-black-900 leading-tight tracking-tight">
-              Buat akun baru
+              {t('auth.register.title')}
             </h1>
             <p className="mt-4 text-[15px] text-white-500 leading-relaxed">
-              Daftar sekarang dan mulai perjalanan bersama{' '}
-              <span className="font-bold text-primary-500">SmartExam</span>.
+              {t('auth.register.subtitle')}{' '}
+              <span className="font-bold text-primary-500">{t('app.name')}</span>.
             </p>
           </div>
 
           {/* Form */}
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <TextInput
-              label="Nama Lengkap"
-              placeholder="John Doe"
+              label={t('auth.register.name')}
+              placeholder={t('auth.register.namePlaceholder')}
               required
               errorMessage={errors.name?.message}
               {...register('name')}
             />
 
             <TextInput
-              label="Email"
+              label={t('auth.register.email')}
               type="email"
-              placeholder="nama@email.com"
+              placeholder={t('auth.register.emailPlaceholder')}
               required
               errorMessage={errors.email?.message}
               {...register('email')}
             />
 
             <TextInput
-              label="Password"
+              label={t('auth.register.password')}
               type="password"
-              placeholder="Minimal 6 karakter"
+              placeholder={t('auth.register.passwordPlaceholder')}
               required
               errorMessage={errors.password?.message}
               {...register('password')}
             />
 
             <TextInput
-              label="Konfirmasi Password"
+              label={t('auth.register.confirmPassword')}
               type="password"
-              placeholder="Ulangi password"
+              placeholder={t('auth.register.confirmPasswordPlaceholder')}
               required
               errorMessage={errors.confirmPassword?.message}
               {...register('confirmPassword')}
@@ -125,61 +127,27 @@ export default function RegisterPage() {
               disabled={isSubmitting}
               className="!py-3.5 !rounded-full !text-base !font-bold !shadow-[0_4px_20px_rgba(0,118,210,0.3)] hover:!shadow-[0_6px_28px_rgba(0,118,210,0.45)] !transition-all !duration-200"
             >
-              {isSubmitting ? 'Memproses...' : 'Daftar'}
+              {isSubmitting ? t('auth.register.submitting') : t('auth.register.submit')}
             </Button>
           </form>
 
           {/* Login link */}
           <p className="mt-10 text-center text-sm text-white-500">
-            Sudah punya akun?{' '}
+            {t('auth.register.hasAccount')}{' '}
             <Link to="/login" className="font-bold text-primary-500 hover:text-primary-600 transition-colors underline underline-offset-4 decoration-primary-200 hover:decoration-primary-400">
-              Masuk
+              {t('auth.register.loginLink')}
             </Link>
           </p>
         </div>
 
         {/* Footer */}
         <p className="absolute bottom-6 left-8 sm:left-16 xl:left-24 text-xs text-white-400">
-          © 2026 SmartExam. All rights reserved.
+          {t('app.copyright', { year: new Date().getFullYear(), company: t('app.name') })}
         </p>
       </div>
 
       {/* ── Right Panel: Hero ───────────────────────────────── */}
-      <div className="hidden lg:flex lg:w-[52%] items-center justify-center p-12 relative overflow-hidden bg-gradient-to-br from-primary-50 via-primary-0 to-primary-100">
-        {/* Animated gradient blobs */}
-        <div className="absolute -top-24 -right-16 w-[420px] h-[420px] bg-gradient-to-br from-primary-200 to-primary-100 opacity-40 blur-3xl animate-blob" />
-        <div className="absolute -bottom-32 -left-20 w-[360px] h-[360px] bg-gradient-to-tr from-secondary-200 to-primary-50 opacity-30 blur-3xl animate-blob-slow" />
-        <div className="absolute top-[38%] left-[18%] w-60 h-60 bg-gradient-to-r from-primary-100 to-primary-200 opacity-25 blur-2xl animate-blob-mid" />
-
-        {/* Decorative dot grids */}
-        <div className="absolute top-14 left-14 grid grid-cols-3 gap-3 opacity-15 pointer-events-none">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <div key={i} className="w-1.5 h-1.5 rounded-full bg-primary-400" />
-          ))}
-        </div>
-        <div className="absolute bottom-14 right-14 grid grid-cols-3 gap-3 opacity-15 pointer-events-none">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <div key={i} className="w-1.5 h-1.5 rounded-full bg-primary-400" />
-          ))}
-        </div>
-
-        {/* Decorative rings */}
-        <div className="absolute top-20 right-24 w-20 h-20 rounded-full border-2 border-primary-200/30 pointer-events-none" />
-        <div className="absolute bottom-28 left-20 w-12 h-12 rounded-full border-2 border-secondary-300/30 pointer-events-none" />
-
-        <div className="relative z-10 text-center max-w-lg animate-fade-up-delay">
-          {/* Lottie Illustration */}
-          <div className="w-80 h-80 mx-auto mb-8">
-            {lottieData && lottieInstance.View}
-          </div>
-
-          <SlideCarousel slides={[
-            { title: 'Mulai perjalananmu\nhari ini', desc: 'Buat dan kelola ujian dengan mudah. Daftar dan raih potensi terbaikmu.' },
-            { title: 'Gratis untuk\nselamanya', desc: 'Nikmati semua fitur utama tanpa biaya. Upgrade kapan saja.' },
-            { title: 'Bergabung dengan\nribuan pengguna', desc: 'Komunitas pendidik yang terus berkembang di seluruh Indonesia.' },
-          ]} />
-        </div>
-      </div>
+      <AuthHeroPanel slides={heroSlides} />
     </div>
   );
 }

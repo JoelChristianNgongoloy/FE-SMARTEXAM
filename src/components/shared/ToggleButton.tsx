@@ -1,16 +1,16 @@
 import type { InputHTMLAttributes } from "react"
 import { cn } from "@/lib/utils";
 
-export interface Toggle_button_props extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
+export interface ToggleButtonProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> {
     label?: string;
 }
 
-export default function Toggle_button ({
+export default function ToggleButton ({
     label,
     className,
     disabled = false,
     ...rest
-}: Toggle_button_props) {
+}: ToggleButtonProps) {
     return (
         <label className={cn("inline-flex items-center", disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer", className)}>
       <div className="relative">

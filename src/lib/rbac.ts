@@ -10,53 +10,9 @@ import {
   faClipboardList,
   faBookOpen,
   faTrophy,
-  faLayerGroup,
-  faPlus,
-  faQuestionCircle,
   faDatabase,
   faPieChart,
 } from '@fortawesome/free-solid-svg-icons';
-
-// ---------------------------------------------------------------------------
-// Dummy Credentials
-// ---------------------------------------------------------------------------
-
-export interface MockCredential {
-  email: string;
-  password: string;
-  user: {
-    id: string;
-    name: string;
-    email: string;
-    role: Role;
-  };
-  token: string;
-}
-
-export const MOCK_CREDENTIALS: MockCredential[] = [
-  {
-    email: 'admin@smartexam.com',
-    password: 'admin123',
-    user: { id: '1', name: 'Super Admin', email: 'admin@smartexam.com', role: 'admin' },
-    token: 'mock-jwt-admin',
-  },
-  {
-    email: 'teacher@smartexam.com',
-    password: 'teacher123',
-    user: { id: '2', name: 'Budi Santoso', email: 'teacher@smartexam.com', role: 'teacher' },
-    token: 'mock-jwt-teacher',
-  },
-  {
-    email: 'student@smartexam.com',
-    password: 'student123',
-    user: { id: '3', name: 'Siti Nurhaliza', email: 'student@smartexam.com', role: 'student' },
-    token: 'mock-jwt-student',
-  },
-];
-
-export function authenticateUser(email: string, password: string): MockCredential | null {
-  return MOCK_CREDENTIALS.find((c) => c.email === email && c.password === password) ?? null;
-}
 
 // ---------------------------------------------------------------------------
 // Sidebar Menu Config
@@ -104,7 +60,7 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     roles: ['admin', 'teacher'],
     children: [
       { label: 'Daftar Ujian', path: '/exams/list', icon: faFileLines, roles: ['admin', 'teacher'] },
-      { label: 'Katalog', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Katalog', path: '/course/list', icon: faFileLines, roles: ['admin', 'teacher'] },
     ],
   },
 
@@ -116,7 +72,7 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     roles: ['admin', 'teacher'],
     children: [
       { label: 'Buat Mata Kuliah', path: '/exams/add-new', icon: faFileLines, roles: ['admin', 'teacher'] },
-      { label: 'Kelola Sesi', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Kelola Sesi', path: '/exams/management', icon: faFileLines, roles: ['admin', 'teacher'] },
     ],
   },
 
@@ -127,9 +83,9 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     icon: faPieChart,
     roles: ['admin', 'teacher'],
     children: [
-      { label: 'Terakhir Dikunjungi', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
-      { label: 'Riwayat Aktivitas', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
-      { label: 'Laporan Aktivitas', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Terakhir Dikunjungi', path: '/dashboard', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Riwayat Aktivitas', path: '/dashboard', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Laporan Aktivitas', path: '/reports', icon: faFileLines, roles: ['admin', 'teacher'] },
     ],
   },
 
@@ -163,7 +119,7 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     roles: ['admin'],
     children: [
       {label: 'Daftar Mata Kuliah', path: '/course/list', icon: faUsers, roles: ['admin']},
-      {label: 'Kategori Mata Kuliah', path: '/', icon: faUsers, roles: ['admin']},
+      {label: 'Kategori Mata Kuliah', path: '/course/list', icon: faUsers, roles: ['admin']},
     ]
   },
 

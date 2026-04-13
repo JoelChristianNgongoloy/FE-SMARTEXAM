@@ -2,17 +2,14 @@ import { useMemo } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBell, faChevronDown, faChevronRight, faHouse, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
+import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@/stores/auth.store';
 import { SIDEBAR_MENU, isMenuGroup } from '@/lib/rbac';
-import Badge from '@/components/shared/Badge';
+import { getLocalAvatar } from '@/lib/avatar';
 
 // ---------------------------------------------------------------------------
-// Avatar — DiceBear identicon (GitHub-style geometric pattern)
+// Avatar — locally generated SVG initials (no external service)
 // ---------------------------------------------------------------------------
-
-function getAvatarUrl(seed: string, size = 80) {
-  return `https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(seed)}&size=${size}&backgroundColor=e0f2fe`;
-}
 
 // ---------------------------------------------------------------------------
 // Breadcrumb helpers
@@ -72,11 +69,12 @@ function useBreadcrumbs(): Crumb[] {
 // ---------------------------------------------------------------------------
 
 export default function Header() {
+  const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const crumbs = useBreadcrumbs();
 
   const avatarUrl = useMemo(
-    () => getAvatarUrl(user?.email ?? user?.name ?? 'user'),
+    () => getLocalAvatar(user?.name ?? user?.email ?? 'User'),
     [user?.email, user?.name],
   );
 
@@ -113,8 +111,8 @@ export default function Header() {
             </span>
             <input
               type="text"
-              placeholder="Cari menu, halaman, atau fitur..."
-              aria-label="Cari menu, halaman, atau fitur"
+              placeholder={t('header.searchPlaceholder')}
+              aria-label={t('header.searchLabel')}
               className="w-full h-9 rounded-lg border border-white-100 bg-white-50 pl-9 pr-4 text-sm text-black-800 placeholder:text-white-300 transition-all focus:border-primary-300 focus:outline-none focus:ring-2 focus:ring-primary-100"
             />
           </div>
@@ -125,13 +123,6 @@ export default function Header() {
           {/* Notification Bell */}
           <button className="relative text-white-400 hover:text-black-900 transition-colors p-1">
             <FontAwesomeIcon icon={faBell} className="w-5 h-5" />
-            <Badge
-              background="bg-error-500"
-              textColor="text-white-00"
-              border="border-white-00"
-              text="99+"
-              className="absolute -top-1 -right-1 min-w-[20px] justify-center px-1.5 py-0 text-[9px] leading-[18px] shadow-sm"
-            />
           </button>
 
           {/* User Profile */}
@@ -148,7 +139,7 @@ export default function Header() {
               <div className="flex items-center space-x-1">
                 <span className="w-2 h-2 rounded-full bg-success-500" />
                 <span className="text-[10px] text-success-700 font-bold bg-success-50 px-1 rounded-sm">
-                  Online
+                  {t('common.online')}
                 </span>
               </div>
             </div>

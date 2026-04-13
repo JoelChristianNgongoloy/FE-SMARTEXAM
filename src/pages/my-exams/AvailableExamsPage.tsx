@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useAuthStore } from '@/stores/auth.store';
+import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faMagnifyingGlass, 
@@ -10,8 +11,8 @@ import {
   faCode, 
   faLaptopCode
 } from '@fortawesome/free-solid-svg-icons';
-import TextInput from '@/components/shared/Text_input';
-import SelectField from '@/components/shared/Select_field';
+import TextInput from '@/components/shared/TextInput';
+import SelectField from '@/components/shared/SelectField';
 import Buttons from '@/components/shared/Buttons';
 import PageHeader from '@/components/shared/PageHeader';
 import Badge from '@/components/shared/Badge';
@@ -21,6 +22,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { DUMMY_COURSES, CATEGORY_OPTIONS } from '@/data/available_exams.data';
 
 export default function AvailableExamsPage() {
+  const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const navigate = useNavigate();
   
@@ -71,8 +73,8 @@ export default function AvailableExamsPage() {
     <div className="space-y-6">
       
       <PageHeader
-        title="Pengelolaan Mata Kuliah"
-        description={`Temukan kelas yang bisa kamu ikuti, ${user?.name || 'Mahasiswa'}.`}
+        title={t('availableExams.title')}
+        description={t('availableExams.description', { name: user?.name || 'Mahasiswa' })}
       />
 
       <div className="bg-white-00 border border-white-100 rounded-2xl p-6 shadow-sm">
@@ -80,8 +82,8 @@ export default function AvailableExamsPage() {
         <div className="flex flex-col md:flex-row gap-4 mb-8 items-end">
           <div className="flex-1 w-full md:max-w-md">
             <TextInput 
-              label="Nama Mata Kuliah"
-              placeholder="Masukkan nama mata kuliah"
+              label={t('availableExams.searchLabel')}
+              placeholder={t('availableExams.searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               variant="neutral"
@@ -93,8 +95,8 @@ export default function AvailableExamsPage() {
 
           <div className="w-full md:w-64">
              <SelectField
-              label="Kategori"
-              placeholder="Semua"
+              label={t('availableExams.category')}
+              placeholder={t('courseSearch.all')}
               value={selectedCategory}
               onChange={setSelectedCategory}
               options={CATEGORY_OPTIONS}
@@ -104,7 +106,7 @@ export default function AvailableExamsPage() {
           </div>
 
           <Buttons variant="primary" appearance="soft" className="h-[46px] px-8">
-            Telusuri
+            {t('common.searchAction')}
           </Buttons>
         </div>
 
@@ -112,7 +114,7 @@ export default function AvailableExamsPage() {
           
           <div className="flex items-center gap-4">
             <span className="text-sm font-medium text-white-500 whitespace-nowrap">
-              Menampilkan {filteredCourses.length} data
+              {t('common.showing', { count: filteredCourses.length })}
             </span>
             
             <div className="flex-1 h-px bg-white-200"></div>
@@ -139,7 +141,7 @@ export default function AvailableExamsPage() {
 
           {activeFilters.length > 0 && (
             <div className="flex items-center gap-3">
-              <span className="text-sm font-medium text-white-400">Difilter berdasarkan :</span>
+              <span className="text-sm font-medium text-white-400">{t('availableExams.filteredBy')}</span>
               <div className="flex flex-wrap gap-2">
                 {activeFilters.map(filter => (
                   <Tag
@@ -158,8 +160,8 @@ export default function AvailableExamsPage() {
         {filteredCourses.length === 0 ? (
           <div className="text-center py-12 border-2 border-dashed border-white-200 rounded-xl">
             <FontAwesomeIcon icon={faBookOpen} className="text-4xl text-white-300 mb-3" />
-            <p className="text-sm font-semibold text-black-700">Mata kuliah tidak ditemukan</p>
-            <p className="text-xs text-white-500 mt-1">Coba sesuaikan kata kunci pencarian atau filter kategori.</p>
+            <p className="text-sm font-semibold text-black-700">{t('availableExams.emptyTitle')}</p>
+            <p className="text-xs text-white-500 mt-1">{t('availableExams.emptyDesc')}</p>
           </div>
         ) : (
           <div className={viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6' : 'flex flex-col gap-4'}>
@@ -182,7 +184,7 @@ export default function AvailableExamsPage() {
                     </div>
                     <div className="flex-grow flex flex-col">
                       <h3 className="text-base font-bold text-black-900 leading-snug mb-1">{course.title}</h3>
-                      <p className="text-xs text-white-500">{course.instructor} | {course.studentsCount} Mahasiswa</p>
+                      <p className="text-xs text-white-500">{course.instructor} | {t('availableExams.students', { count: course.studentsCount })}</p>
                     </div>
                     <div className="mt-6">
                       <Buttons 
@@ -191,7 +193,7 @@ export default function AvailableExamsPage() {
                         className="w-full justify-center" 
                         onClick={() => navigate({ to: `/my-exams/available/${course.id}` })}
                       >
-                        Masuk Kelas
+                        {t('availableExams.joinClass')}
                       </Buttons>
                     </div>
                   </div>
@@ -211,7 +213,7 @@ export default function AvailableExamsPage() {
                     <div className="flex items-center gap-4">
                       <div className="flex items-center gap-1.5 text-xs font-medium text-white-500">
                         <FontAwesomeIcon icon={faUsers} className="w-3.5 h-3.5" />
-                        {course.studentsCount} Mahasiswa
+                        {t('availableExams.students', { count: course.studentsCount })}
                       </div>
                       <Badge 
                         variant={badgeProps.variant}
@@ -228,7 +230,7 @@ export default function AvailableExamsPage() {
                       className="px-8 py-2 text-sm" 
                       onClick={() => navigate({ to: `/my-exams/available/${course.id}` })}
                     >
-                      Masuk Kelas
+                      {t('availableExams.joinClass')}
                     </Buttons>
                   </div>
                 </div>

@@ -2,6 +2,7 @@ import { Outlet } from '@tanstack/react-router';
 import Header from '@/components/layout/Header';
 import Sidebar from '@/components/layout/Sidebar';
 import Footer from '@/components/layout/Footer';
+import RouteErrorBoundary from '@/components/RouteErrorBoundary';
 
 export default function AuthenticatedLayout() {
   return (
@@ -12,7 +13,9 @@ export default function AuthenticatedLayout() {
         <Header />
 
         <main className="flex-1 overflow-y-auto p-6">
-          <Outlet />
+          <RouteErrorBoundary>
+            <Outlet />
+          </RouteErrorBoundary>
         </main>
 
         <Footer />

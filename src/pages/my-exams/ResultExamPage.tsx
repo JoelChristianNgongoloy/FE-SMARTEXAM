@@ -4,12 +4,15 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheck, faXmark, faPenToSquare } from '@fortawesome/free-solid-svg-icons';
 import Button from '@/components/shared/Buttons';
 import Badge from '@/components/shared/Badge';
+import { toast } from 'sonner';
+import { useTranslation } from 'react-i18next';
 
 import { RESULT_DATA } from '@/data/result_exam.data';
 
 export default function ResultExamPage() {
   const navigate = useNavigate();
   const data = RESULT_DATA;
+  const { t } = useTranslation();
 
   return (
     <div className="space-y-6">
@@ -17,7 +20,7 @@ export default function ResultExamPage() {
       <div className="bg-white-00 border border-white-100 rounded-2xl p-8 shadow-sm">
         
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold text-black-900">{data.examTitle}: Hasil</h1>
+          <h1 className="text-2xl font-bold text-black-900">{data.examTitle}{t('resultExam.resultSuffix')}</h1>
           
           <Badge 
             variant="success" 
@@ -37,32 +40,32 @@ export default function ResultExamPage() {
               <Badge 
                 variant="success" 
                 appearance="soft" 
-                text={`${data.student.savedAnswers} Jawaban Tersimpan`} 
+                text={t('resultExam.savedAnswers', { count: data.student.savedAnswers })} 
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm flex-1 max-w-md mx-auto md:ml-8">
             <div className="flex flex-col gap-0.5">
-              <span className="text-black-600 font-medium">Username:</span>
+              <span className="text-black-600 font-medium">{t('resultExam.username')}</span>
               <span className="font-bold text-black-900">{data.student.username}</span>
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="text-black-600 font-medium">IP:</span>
+              <span className="text-black-600 font-medium">{t('resultExam.ip')}</span>
               <span className="font-bold text-black-900">{data.student.ip}</span>
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="text-black-600 font-medium">Durasi:</span>
+              <span className="text-black-600 font-medium">{t('resultExam.duration')}</span>
               <span className="font-bold text-black-900">{data.student.duration}</span>
             </div>
             <div className="flex flex-col gap-0.5">
-              <span className="text-black-600 font-medium">Tanggal Mulai:</span>
+              <span className="text-black-600 font-medium">{t('resultExam.startDate')}</span>
               <span className="font-bold text-black-900">{data.student.startTime}</span>
             </div>
           </div>
 
           <div className="bg-white-00 shadow-[0_4px_24px_rgba(0,0,0,0.06)] border border-white-100 rounded-3xl p-5 text-center min-w-[150px] shrink-0">
-            <p className="text-sm text-black-600 font-medium mb-1">Skor Total Anda</p>
+            <p className="text-sm text-black-600 font-medium mb-1">{t('resultExam.totalScore')}</p>
             <p className="text-4xl font-bold text-black-900 leading-none tracking-tight">
               {data.totalScore}<span className="text-[22px] text-white-400 font-bold tracking-normal">/{data.maxScore}</span>
             </p>
@@ -98,11 +101,11 @@ export default function ResultExamPage() {
                     <Badge 
                       variant={isCorrect ? "success" : "danger"} 
                       appearance="solid" 
-                      text={isCorrect ? "Benar" : "Salah"} 
+                      text={isCorrect ? t('resultExam.correct') : t('resultExam.incorrect')} 
                     />
 
                     <span className="text-sm font-semibold text-black-600">
-                      Skor: {q.score}/{q.maxScore}
+                      {t('resultExam.score', { score: q.score, max: q.maxScore })}
                     </span>
                   </div>
                 </div>
@@ -126,13 +129,13 @@ export default function ResultExamPage() {
                       containerClass = "bg-red-100 border-red-500 text-red-700";
                       circleClass = "bg-red-500 text-white-00 border-red-500";
                       iconOrLetter = <FontAwesomeIcon icon={faXmark} className="w-3.5 h-3.5" />;
-                      rightBadge = "Jawaban Anda";
+                      rightBadge = t('resultExam.yourAnswer');
                     } 
                     else if (!isUserAnswer && isCorrectAnswer) {
                       containerClass = "bg-white-00 border-success-500 text-black-700 shadow-sm"; 
                       circleClass = "bg-success-500 text-white-00 border-success-500";
                       iconOrLetter = <FontAwesomeIcon icon={faCheck} className="w-3.5 h-3.5" />;
-                      rightBadge = "Jawaban Benar";
+                      rightBadge = t('resultExam.correctAnswer');
                     }
 
                     return (
@@ -180,9 +183,9 @@ export default function ResultExamPage() {
             appearance="soft"
             leftIcon={<FontAwesomeIcon icon={faPenToSquare} />}
             className="!px-5 !py-2.5 rounded-full"
-            onClick={() => alert("Mengulangi ujian...")}
+            onClick={() => toast.info(t('resultExam.toastRetry'))}
           >
-            Coba Lagi
+            {t('resultExam.tryAgain')}
           </Button>
 
           <Button 
@@ -195,7 +198,7 @@ export default function ResultExamPage() {
               testId: 'aptitude' } 
             })} 
           >
-            Kembali Ke Beranda Mata Kuliah
+            {t('resultExam.backToHome')}
           </Button>
 
         </div>

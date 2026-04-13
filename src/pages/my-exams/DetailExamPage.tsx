@@ -10,22 +10,24 @@ import {
 
 import PageHeader from '@/components/shared/PageHeader';
 import Badge from '@/components/shared/Badge'; 
+import { useTranslation } from 'react-i18next';
 
 import { DUMMY_COURSES } from '@/data/available_exams.data'; 
 
 export default function DetailExamPage() {
   const { examId } = useParams({ strict: false }) as { examId: string };
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const courseData = DUMMY_COURSES.find(c => c.id === Number(examId));
 
   if (!courseData) {
     return (
       <div className="space-y-6 max-w-7xl mx-auto pb-12">
-        <PageHeader title="Mata Kuliah" description="Detail kelas tidak ditemukan." />
+        <PageHeader title={t('detailExam.pageTitle')} description={t('detailExam.notFoundDesc')} />
         <div className="p-8 text-center bg-white-00 border border-white-100 rounded-2xl shadow-sm">
-          <h2 className="text-xl font-bold text-black-900 mb-2">Mata Kuliah Tidak Ditemukan</h2>
-          <p className="text-white-500">Mata kuliah yang kamu cari mungkin sudah dihapus atau tidak tersedia.</p>
+          <h2 className="text-xl font-bold text-black-900 mb-2">{t('detailExam.notFoundTitle')}</h2>
+          <p className="text-white-500">{t('detailExam.notFoundMessage')}</p>
         </div>
       </div>
     );
@@ -48,8 +50,8 @@ export default function DetailExamPage() {
     <div className="space-y-6">
       
       <PageHeader
-        title="Detail Mata Kuliah"
-        description={`Akses materi dan latihan untuk kelas ${courseData.title}.`}
+        title={t('detailExam.title')}
+        description={t('detailExam.descriptionTemplate', { title: courseData.title })}
       />
 
       <div className="bg-white-00 border border-white-100 rounded-2xl p-8 shadow-sm">
@@ -70,7 +72,7 @@ export default function DetailExamPage() {
             <span>{courseData.instructor}</span>
             <div className="w-[1.5px] h-4 bg-white-200"></div>
             <div className="flex items-center gap-2">
-              <FontAwesomeIcon icon={faUsers} className="w-4 h-4" /> {courseData.studentsCount} Mahasiswa
+              <FontAwesomeIcon icon={faUsers} className="w-4 h-4" /> {t('detailExam.students', { count: courseData.studentsCount })}
             </div>
           </div>
         </div>
@@ -81,8 +83,8 @@ export default function DetailExamPage() {
               <FontAwesomeIcon icon={faBookOpen} />
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-lg font-bold text-black-900 group-hover:text-primary-600 transition-colors">Materi</span>
-              <span className="text-sm text-white-500">Akses semua modul dan referensi pembelajaran di sini.</span>
+              <span className="text-lg font-bold text-black-900 group-hover:text-primary-600 transition-colors">{t('detailExam.materialTitle')}</span>
+              <span className="text-sm text-white-500">{t('detailExam.materialDesc')}</span>
             </div>
           </button>
 
@@ -99,8 +101,8 @@ export default function DetailExamPage() {
               <FontAwesomeIcon icon={faLayerGroup} />
             </div>
             <div className="flex flex-col gap-1">
-              <span className="text-lg font-bold text-black-900 group-hover:text-primary-600 transition-colors">Latihan</span>
-              <span className="text-sm text-white-500">Kerjakan tugas dan ujian untuk menguji pemahamanmu.</span>
+              <span className="text-lg font-bold text-black-900 group-hover:text-primary-600 transition-colors">{t('detailExam.exerciseTitle')}</span>
+              <span className="text-sm text-white-500">{t('detailExam.exerciseDesc')}</span>
             </div>
           </button>
         </div>
