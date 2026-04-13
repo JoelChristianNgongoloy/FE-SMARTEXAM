@@ -1,0 +1,106 @@
+{
+  "app": {
+    "name": "SmartExam",
+    "copyright": "© 2026 SmartExam. All rights reserved."
+  },
+  "auth": {
+    "login": {
+      "title": "Selamat datang!",
+      "subtitle": "Kelola ujian lebih mudah dan terorganisir dengan <bold>SmartExam</bold>. Mulai sekarang, gratis.",
+      "email": "Email",
+      "emailPlaceholder": "nama@email.com",
+      "password": "Password",
+      "passwordPlaceholder": "Masukkan password",
+      "forgotPassword": "Lupa Password?",
+      "forgotPasswordToast": "Fitur lupa password akan segera hadir.",
+      "submit": "Masuk",
+      "submitting": "Memproses...",
+      "noAccount": "Belum punya akun? Hubungi <bold>Administrator</bold> untuk registrasi.",
+      "success": "Login berhasil! Selamat datang, {{name}}."
+    },
+    "register": {
+      "title": "Buat akun baru",
+      "subtitle": "Daftar sekarang dan mulai perjalanan bersama <bold>SmartExam</bold>.",
+      "name": "Nama Lengkap",
+      "namePlaceholder": "John Doe",
+      "email": "Email",
+      "emailPlaceholder": "nama@email.com",
+      "password": "Password",
+      "passwordPlaceholder": "Minimal 8 karakter, huruf besar, kecil, dan angka",
+      "confirmPassword": "Konfirmasi Password",
+      "confirmPasswordPlaceholder": "Ulangi password",
+      "submit": "Daftar",
+      "submitting": "Memproses...",
+      "hasAccount": "Sudah punya akun?",
+      "loginLink": "Masuk",
+      "success": "Registrasi berhasil! Silakan login."
+    },
+    "logout": {
+      "confirmTitle": "Konfirmasi Logout",
+      "confirmMessage": "Apakah Anda yakin ingin keluar dari akun ini?",
+      "cancel": "Batal",
+      "confirm": "Ya, Logout",
+      "success": "Berhasil logout."
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "examManagement": "Manajemen Ujian",
+    "questionBank": "Bank Soal",
+    "courses": "Mata Kuliah",
+    "examList": "Daftar Ujian",
+    "catalog": "Katalog",
+    "management": "Pengelolaan",
+    "createCourse": "Buat Mata Kuliah",
+    "manageSessions": "Kelola Sesi",
+    "activity": "Aktivitas",
+    "recentVisits": "Terakhir Dikunjungi",
+    "activityHistory": "Riwayat Aktivitas",
+    "activityReports": "Laporan Aktivitas",
+    "myExams": "Ujian Saya",
+    "availableExams": "Ujian Tersedia",
+    "examHistory": "Riwayat Ujian",
+    "userManagement": "Manajemen Pengguna",
+    "userList": "Daftar Pengguna",
+    "teachers": "Guru / Pengajar",
+    "courseManagement": "Manajemen Mata Kuliah",
+    "courseList": "Daftar Mata Kuliah",
+    "courseCategory": "Kategori Mata Kuliah",
+    "reports": "Laporan",
+    "settings": "Pengaturan"
+  },
+  "common": {
+    "save": "Simpan",
+    "cancel": "Batal",
+    "delete": "Hapus",
+    "edit": "Ubah",
+    "add": "Tambah",
+    "search": "Cari",
+    "filter": "Filter",
+    "reset": "Atur Ulang",
+    "loading": "Memuat...",
+    "noData": "Tidak ada data",
+    "confirm": "Konfirmasi",
+    "back": "Kembali",
+    "next": "Selanjutnya",
+    "previous": "Sebelumnya",
+    "submit": "Kirim",
+    "close": "Tutup"
+  },
+  "error": {
+    "generic": "Terjadi kesalahan. Silakan coba lagi.",
+    "notFound": "Halaman tidak ditemukan",
+    "forbidden": "Anda tidak memiliki akses ke halaman ini",
+    "rateLimit": "Terlalu banyak permintaan. Coba lagi dalam 1 menit.",
+    "network": "Gagal terhubung ke server. Periksa koneksi internet Anda."
+  },
+  "validation": {
+    "required": "{{field}} wajib diisi",
+    "email": "Email tidak valid",
+    "minLength": "{{field}} minimal {{min}} karakter",
+    "passwordMismatch": "Password tidak cocok",
+    "passwordLower": "Password harus mengandung huruf kecil",
+    "passwordUpper": "Password harus mengandung huruf besar",
+    "passwordDigit": "Password harus mengandung angka"
+  }
+}

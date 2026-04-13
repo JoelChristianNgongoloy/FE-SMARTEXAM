@@ -1,0 +1,106 @@
+{
+  "app": {
+    "name": "SmartExam",
+    "copyright": "© 2026 SmartExam. All rights reserved."
+  },
+  "auth": {
+    "login": {
+      "title": "Welcome!",
+      "subtitle": "Manage exams more easily and organized with <bold>SmartExam</bold>. Start now, free.",
+      "email": "Email",
+      "emailPlaceholder": "name@email.com",
+      "password": "Password",
+      "passwordPlaceholder": "Enter password",
+      "forgotPassword": "Forgot Password?",
+      "forgotPasswordToast": "Forgot password feature coming soon.",
+      "submit": "Sign In",
+      "submitting": "Processing...",
+      "noAccount": "Don't have an account? Contact <bold>Administrator</bold> to register.",
+      "success": "Login successful! Welcome, {{name}}."
+    },
+    "register": {
+      "title": "Create new account",
+      "subtitle": "Register now and start your journey with <bold>SmartExam</bold>.",
+      "name": "Full Name",
+      "namePlaceholder": "John Doe",
+      "email": "Email",
+      "emailPlaceholder": "name@email.com",
+      "password": "Password",
+      "passwordPlaceholder": "Min 8 characters, uppercase, lowercase, and number",
+      "confirmPassword": "Confirm Password",
+      "confirmPasswordPlaceholder": "Repeat password",
+      "submit": "Register",
+      "submitting": "Processing...",
+      "hasAccount": "Already have an account?",
+      "loginLink": "Sign In",
+      "success": "Registration successful! Please login."
+    },
+    "logout": {
+      "confirmTitle": "Confirm Logout",
+      "confirmMessage": "Are you sure you want to sign out?",
+      "cancel": "Cancel",
+      "confirm": "Yes, Logout",
+      "success": "Successfully logged out."
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "examManagement": "Exam Management",
+    "questionBank": "Question Bank",
+    "courses": "Courses",
+    "examList": "Exam List",
+    "catalog": "Catalog",
+    "management": "Management",
+    "createCourse": "Create Course",
+    "manageSessions": "Manage Sessions",
+    "activity": "Activity",
+    "recentVisits": "Recent Visits",
+    "activityHistory": "Activity History",
+    "activityReports": "Activity Reports",
+    "myExams": "My Exams",
+    "availableExams": "Available Exams",
+    "examHistory": "Exam History",
+    "userManagement": "User Management",
+    "userList": "User List",
+    "teachers": "Teachers",
+    "courseManagement": "Course Management",
+    "courseList": "Course List",
+    "courseCategory": "Course Category",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "filter": "Filter",
+    "reset": "Reset",
+    "loading": "Loading...",
+    "noData": "No data available",
+    "confirm": "Confirm",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "close": "Close"
+  },
+  "error": {
+    "generic": "An error occurred. Please try again.",
+    "notFound": "Page not found",
+    "forbidden": "You don't have access to this page",
+    "rateLimit": "Too many requests. Try again in 1 minute.",
+    "network": "Failed to connect to server. Check your internet connection."
+  },
+  "validation": {
+    "required": "{{field}} is required",
+    "email": "Invalid email",
+    "minLength": "{{field}} must be at least {{min}} characters",
+    "passwordMismatch": "Passwords don't match",
+    "passwordLower": "Password must contain a lowercase letter",
+    "passwordUpper": "Password must contain an uppercase letter",
+    "passwordDigit": "Password must contain a number"
+  }
+}

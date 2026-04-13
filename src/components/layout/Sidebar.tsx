@@ -15,8 +15,16 @@ import type { SidebarItem, MenuGroup, MenuItem } from '@/lib/rbac';
 import { logout as logoutApi } from '@/services/auth.service';
 
 export default function Sidebar() {
-  const [isExpanded, setIsExpanded] = useState(true);
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+  const [isExpanded, setIsExpanded] = useState(() => {
+    const saved = localStorage.getItem('smartexam-sidebar-expanded');
+    return saved !== null ? saved === 'true' : true;
+  });
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
+    try {
+      const saved = localStorage.getItem('smartexam-sidebar-groups');
+      return saved ? JSON.parse(saved) : {};
+    } catch { return {}; }
+  });
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
@@ -29,8 +37,15 @@ export default function Sidebar() {
   const visibleMenu = SIDEBAR_MENU.filter((item) => role && item.roles.includes(role));
 
   const toggleGroup = (label: string) => {
-    if (!isExpanded) setIsExpanded(true);
-    setOpenGroups((prev) => ({ ...prev, [label]: !prev[label] }));
+    if (!isExpanded) {
+      setIsExpanded(true);
+      localStorage.setItem('smartexam-sidebar-expanded', 'true');
+    }
+    setOpenGroups((prev) => {
+      const next = { ...prev, [label]: !prev[label] };
+      localStorage.setItem('smartexam-sidebar-groups', JSON.stringify(next));
+      return next;
+    });
   };
 
   const isActive = (path: string) => currentPath === path;
@@ -116,7 +131,11 @@ export default function Sidebar() {
       {/* Toggle button — on the border line */}
       <button
         type="button"
-        onClick={() => setIsExpanded(!isExpanded)}
+        onClick={() => {
+          const next = !isExpanded;
+          setIsExpanded(next);
+          localStorage.setItem('smartexam-sidebar-expanded', String(next));
+        }}
         className="absolute top-4 -right-3 z-10 w-6 h-6 rounded-full bg-white-00 border border-white-200 shadow-sm flex items-center justify-center text-primary-500 hover:text-primary-800 hover:border-primary-300 transition-colors focus:outline-none"
         title={isExpanded ? 'Tutup Sidebar' : 'Buka Sidebar'}
       >
