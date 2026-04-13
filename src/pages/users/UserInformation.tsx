@@ -8,6 +8,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { cn } from '@/lib/utils';
+import { getLocalAvatar } from '@/lib/avatar';
 import Table, { type TableColumn } from '@/components/shared/Table';
 import Badge from '@/components/shared/Badge';
 
@@ -130,7 +131,7 @@ export default function UserInformation() {
             <DropdownItem icon={faBook} label="Daftar Mata Kuliah" />
             <DropdownItem icon={faClock} label="Sesi Mata Kuliah" />
             <DropdownItem icon={faUserCircle} label="Masuk Sebagai" />
-            <DropdownItem icon={faFileAlt} label="Laporan Aktivitas" onClick={() => navigate({ to: `/users/report/${currentUser.id}` })} />
+            <DropdownItem icon={faFileAlt} label="Laporan Aktivitas" />
             <DropdownItem icon={faEdit} label="Ubah Profil" onClick={() => navigate({ to: `/users/edit/${currentUser.id}` })} />
             <DropdownItem icon={faKey} label="Tambah Keahlian" />
             <DropdownItem icon={faCalendarAlt} label="Jadwal Kalender" />
@@ -145,7 +146,7 @@ export default function UserInformation() {
       <div className="bg-white-00 rounded-4xl p-8 border border-white-100 shadow-sm flex flex-col md:flex-row gap-8">
         <div className="flex items-center gap-6 border-r border-white-100 pr-12 shrink-0">
           <div className="relative">
-            <img src={`https://ui-avatars.com/api/?name=${currentUser.name}&background=random`} className="w-24 h-24 rounded-full border-4 border-white-50 shadow-md" alt={currentUser.name} />
+            <img src={getLocalAvatar(currentUser.name)} className="w-24 h-24 rounded-full border-4 border-white-50 shadow-md" alt={currentUser.name} />
             <div className={cn("absolute bottom-1 right-1 w-5 h-5 border-4 border-white-00 rounded-full", currentUser.status === 'Aktif' ? "bg-success-500" : "bg-error-500")}></div>
           </div>
           <div>
@@ -153,9 +154,8 @@ export default function UserInformation() {
               <h2 className="text-2xl font-bold text-black-900">{currentUser.name}</h2>
               <Badge 
                 text={currentUser.status === 'Aktif' ? 'Daring' : 'Luring'} 
-                background={currentUser.status === 'Aktif' ? 'bg-success-50' : 'bg-white-100'} 
-                textColor={currentUser.status === 'Aktif' ? 'text-success-600' : 'text-white-400'} 
-                border={currentUser.status === 'Aktif' ? 'border-success-100' : 'border-white-200'}
+                variant={currentUser.status === 'Aktif' ? 'success' : 'neutral'}
+                appearance="soft"
                 className="px-2 py-0.5 text-[10px]" 
               />
             </div>

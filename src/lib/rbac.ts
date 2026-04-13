@@ -10,9 +10,6 @@ import {
   faClipboardList,
   faBookOpen,
   faTrophy,
-  faLayerGroup,
-  faPlus,
-  faQuestionCircle,
   faDatabase,
   faPieChart,
 } from '@fortawesome/free-solid-svg-icons';
@@ -63,7 +60,7 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     roles: ['admin', 'teacher'],
     children: [
       { label: 'Daftar Ujian', path: '/exams/list', icon: faFileLines, roles: ['admin', 'teacher'] },
-      { label: 'Katalog', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Katalog', path: '/exams/list', icon: faFileLines, roles: ['admin', 'teacher'] },
     ],
   },
 
@@ -75,7 +72,7 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     roles: ['admin', 'teacher'],
     children: [
       { label: 'Buat Mata Kuliah', path: '/exams/add-new', icon: faFileLines, roles: ['admin', 'teacher'] },
-      { label: 'Kelola Sesi', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Kelola Sesi', path: '/exams/management', icon: faFileLines, roles: ['admin', 'teacher'] },
     ],
   },
 
@@ -86,9 +83,9 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     icon: faPieChart,
     roles: ['admin', 'teacher'],
     children: [
-      { label: 'Terakhir Dikunjungi', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
-      { label: 'Riwayat Aktivitas', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
-      { label: 'Laporan Aktivitas', path: '', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Terakhir Dikunjungi', path: '/dashboard', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Riwayat Aktivitas', path: '/dashboard', icon: faFileLines, roles: ['admin', 'teacher'] },
+      { label: 'Laporan Aktivitas', path: '/reports', icon: faFileLines, roles: ['admin', 'teacher'] },
     ],
   },
 
@@ -122,7 +119,7 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     roles: ['admin'],
     children: [
       {label: 'Daftar Mata Kuliah', path: '/course/list', icon: faUsers, roles: ['admin']},
-      {label: 'Kategori Mata Kuliah', path: '/', icon: faUsers, roles: ['admin']},
+      {label: 'Kategori Mata Kuliah', path: '/course/list', icon: faUsers, roles: ['admin']},
     ]
   },
 

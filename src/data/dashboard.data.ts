@@ -196,10 +196,10 @@ export const ROLE_LABELS: Record<Role, string> = {
   student: 'Siswa',
 };
 
-export const ROLE_BADGE_STYLES: Record<Role, { background: string; textColor: string; border: string }> = {
-  admin: { background: 'bg-secondary-50', textColor: 'text-secondary-600', border: 'border-secondary-100' },
-  teacher: { background: 'bg-success-50', textColor: 'text-success-700', border: 'border-success-100' },
-  student: { background: 'bg-primary-50', textColor: 'text-primary-600', border: 'border-primary-100' },
+export const ROLE_BADGE_STYLES: Record<Role, { variant: 'primary' | 'warning' | 'danger' | 'success' | 'neutral'; appearance: 'solid' | 'soft' | 'outline' }> = {
+  admin: { variant: 'neutral', appearance: 'soft' },
+  teacher: { variant: 'success', appearance: 'soft' },
+  student: { variant: 'primary', appearance: 'soft' },
 };
 
 export const STATUS_STYLES: Record<string, string> = {

@@ -9,6 +9,7 @@ import {
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { cn } from '@/lib/utils';
+import { getLocalAvatar } from '@/lib/avatar';
 
 // Import Dummy Data & Interface
 import { DUMMY_USERS, type UserData } from '@/data/admin.data';
@@ -72,7 +73,7 @@ export default function UserListPage() {
       render: (item) => (
         <div className="flex items-center gap-3">
           <img 
-            src={`https://ui-avatars.com/api/?name=${item.name}&background=random`} 
+            src={getLocalAvatar(item.name)} 
             alt="" 
             className="w-10 h-10 rounded-full" 
           />
@@ -89,9 +90,8 @@ export default function UserListPage() {
       render: (item) => (
         <Badge 
           text={item.status} 
-          background={item.status === 'Aktif' ? 'bg-success-50' : 'bg-error-50'} 
-          textColor={item.status === 'Aktif' ? 'text-success-600' : 'text-error-600'} 
-          border={item.status === 'Aktif' ? 'border-success-100' : 'border-error-100'} 
+          variant={item.status === 'Aktif' ? 'success' : 'danger'}
+          appearance="soft"
         />
       )
     },

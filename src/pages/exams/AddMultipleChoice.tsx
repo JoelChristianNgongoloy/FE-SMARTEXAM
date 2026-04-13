@@ -117,11 +117,12 @@ export default function AddMultipleChoicePage() {
     toast.success('Soal berhasil ditambahkan ke latihan.');
     setFormState({
       questionText: '',
+      comment: '',
       difficulty: '',
       category: '',
       answers: [
-        { id: '1', text: '', comment: '', isCorrect: false },
-        { id: '2', text: '', comment: '', isCorrect: false },
+        { id: generateId(), text: '', comment: '', isCorrect: false, score: 0 },
+        { id: generateId(), text: '', comment: '', isCorrect: false, score: 0 },
       ],
     });
   };

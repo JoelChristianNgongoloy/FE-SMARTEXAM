@@ -77,6 +77,8 @@ export interface SessionResponse {
 // Helper: map backend UserResponse → store-compatible User
 // ---------------------------------------------------------------------------
 
+const VALID_ROLES = new Set<string>(['admin', 'teacher', 'student']);
+
 export function mapUserResponseToStoreUser(res: UserResponse): {
   id: string;
   name: string;
@@ -85,13 +87,13 @@ export function mapUserResponseToStoreUser(res: UserResponse): {
   roles: Role[];
   avatarUrl?: string;
 } {
-  const roles = res.roles as Role[];
+  const roles = (res.roles ?? []).filter((r): r is Role => VALID_ROLES.has(r));
   return {
     id: res.id,
     name: res.name,
     email: res.email,
     role: roles[0] ?? 'student',
-    roles,
+    roles: roles.length > 0 ? roles : ['student'],
     avatarUrl: res.picture ?? undefined,
   };
 }

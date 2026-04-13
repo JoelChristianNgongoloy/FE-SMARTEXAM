@@ -138,21 +138,8 @@ export default function ExamListPage() {
                     {exam.students} Peserta
                   </span>
                   <Badge
-                    background={
-                      exam.category === 'Teori'
-                        ? 'bg-primary-50'
-                        : 'bg-secondary-50'
-                    }
-                    textColor={
-                      exam.category === 'Teori'
-                        ? 'text-primary-600'
-                        : 'text-secondary-600'
-                    }
-                    border={
-                      exam.category === 'Teori'
-                        ? 'border-primary-200'
-                        : 'border-secondary-200'
-                    }
+                    variant={exam.category === 'Teori' ? 'primary' : 'neutral'}
+                    appearance="soft"
                     text={exam.category}
                   />
                 </div>

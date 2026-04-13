@@ -1,4 +1,4 @@
-import { useId, useRef } from 'react';
+import { useId, useRef, useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faBold, faItalic, faUnderline, 
@@ -28,12 +28,14 @@ const RichTextEditor = ({
   active, 
   maxLength = 5000, 
   value = "", 
+  onChange,
   required,
   className, 
 }: RichTextEditorProps) => {
   const id = useId();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const resize = useAutoResize(textareaRef, { minLines: 5, maxLines: 30, paddingY: 32 });
+  const [internalValue, setInternalValue] = useState(value);
 
   return (
     <div className={cn("flex flex-col w-full gap-1.5 mb-6 text-left", className)}>
@@ -77,14 +79,18 @@ const RichTextEditor = ({
           id={id}
           className="p-4 min-h-37.5 outline-none text-black-800 resize-none placeholder:text-white-400"
           placeholder={placeholder || "Type here..."}
-          defaultValue={value}
+          value={internalValue}
+          onChange={(e) => {
+            setInternalValue(e.target.value);
+            onChange?.(e.target.value);
+          }}
           onInput={resize}
         />
       </div>
 
       <div className="flex flex-col gap-1 mt-1">
         <span className="text-[11px] text-white-400">
-          {value.length} / {maxLength} characters
+          {internalValue.length} / {maxLength} characters
         </span>
         {helperText && (
           <div className={cn("flex items-center gap-1.5 text-xs", error ? "text-error-500" : "text-white-500")}>

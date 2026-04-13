@@ -15,9 +15,9 @@ export default function Footer() {
 
         {/* Right: links */}
         <div className="flex items-center space-x-5">
-          <a href="#" className="text-xs text-primary-500 hover:underline transition-all">How it works</a>
-          <a href="#" className="text-xs text-primary-500 hover:underline transition-all">Help Center</a>
-          <a href="#" className="text-xs text-primary-500 hover:underline transition-all">Contact Us</a>
+          <span className="text-xs text-white-400">How it works</span>
+          <span className="text-xs text-white-400">Help Center</span>
+          <span className="text-xs text-white-400">Contact Us</span>
         </div>
       </div>
     </footer>

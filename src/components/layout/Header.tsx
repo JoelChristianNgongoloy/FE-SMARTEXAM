@@ -4,15 +4,11 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBell, faChevronDown, faChevronRight, faHouse, faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons';
 import { useAuthStore } from '@/stores/auth.store';
 import { SIDEBAR_MENU, isMenuGroup } from '@/lib/rbac';
-import Badge from '@/components/shared/Badge';
+import { getLocalAvatar } from '@/lib/avatar';
 
 // ---------------------------------------------------------------------------
-// Avatar — DiceBear identicon (GitHub-style geometric pattern)
+// Avatar — locally generated SVG initials (no external service)
 // ---------------------------------------------------------------------------
-
-function getAvatarUrl(seed: string, size = 80) {
-  return `https://api.dicebear.com/9.x/identicon/svg?seed=${encodeURIComponent(seed)}&size=${size}&backgroundColor=e0f2fe`;
-}
 
 // ---------------------------------------------------------------------------
 // Breadcrumb helpers
@@ -76,7 +72,7 @@ export default function Header() {
   const crumbs = useBreadcrumbs();
 
   const avatarUrl = useMemo(
-    () => getAvatarUrl(user?.email ?? user?.name ?? 'user'),
+    () => getLocalAvatar(user?.name ?? user?.email ?? 'User'),
     [user?.email, user?.name],
   );
 
@@ -125,13 +121,6 @@ export default function Header() {
           {/* Notification Bell */}
           <button className="relative text-white-400 hover:text-black-900 transition-colors p-1">
             <FontAwesomeIcon icon={faBell} className="w-5 h-5" />
-            <Badge
-              background="bg-error-500"
-              textColor="text-white-00"
-              border="border-white-00"
-              text="99+"
-              className="absolute -top-1 -right-1 min-w-[20px] justify-center px-1.5 py-0 text-[9px] leading-[18px] shadow-sm"
-            />
           </button>
 
           {/* User Profile */}
