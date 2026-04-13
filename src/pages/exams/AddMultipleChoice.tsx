@@ -8,6 +8,7 @@ import SelectField from '@/components/shared/SelectField';
 import RichTextEditor from '@/components/shared/RichTextEditor';
 import Button from '@/components/shared/Buttons';
 import type { SelectOption } from '@/components/shared/SelectField';
+import { toast } from 'sonner';
 
 interface AnswerOption {
   id: string;
@@ -108,7 +109,21 @@ export default function AddMultipleChoicePage() {
   };
 
   const handleSubmit = () => {
-    // TODO: Implement submit logic
+    if (!isFormValid) {
+      toast.error('Lengkapi semua field yang wajib diisi dan tandai jawaban benar.');
+      return;
+    }
+    // TODO: Replace with actual POST API call
+    toast.success('Soal berhasil ditambahkan ke latihan.');
+    setFormState({
+      questionText: '',
+      difficulty: '',
+      category: '',
+      answers: [
+        { id: '1', text: '', comment: '', isCorrect: false },
+        { id: '2', text: '', comment: '', isCorrect: false },
+      ],
+    });
   };
 
   const isFormValid =

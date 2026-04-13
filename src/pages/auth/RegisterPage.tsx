@@ -113,7 +113,7 @@ export default function RegisterPage() {
             <TextInput
               label="Password"
               type="password"
-              placeholder="Minimal 6 karakter"
+              placeholder="Minimal 8 karakter, huruf besar, kecil, dan angka"
               required
               errorMessage={errors.password?.message}
               {...register('password')}
